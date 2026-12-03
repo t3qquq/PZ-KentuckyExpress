@@ -1,0 +1,10 @@
+{
+    "Tooltip_item_RR_ModelManual_GP7": "기관차 한 형식의 제작사 운전 매뉴얼:<br>조작법, 시동, 주행, 시동이 안 걸릴 때 대처법.<br>읽으면 GP7을 단독으로 운전할 수 있다.",
+    "Tooltip_item_RR_TrainHandlingBook": "회사 규정집: 자동 브레이크, 연결 유격, 경사, 신호.<br>이미 아는 브레이크 손잡이는 기관차만 세운다.<br>열차는 제동관으로 세우며, 이걸 잘못하면<br>내리막에서 열차를 놓친다.<br>여러 번에 나눠 읽어야 할 만큼 길다.<br>열차 다루는 법을 가르친다: 화차 연결과 견인.<br>이 책 없이는 화차를 단 기관차가 출력을 내지 않는다.",
+    "Tooltip_Recipe_RR_Operate_GP7": "GP7을 단독으로 시동 걸고 운전할 수 있다.",
+    "Tooltip_Recipe_RR_TrainHandling": "화차를 연결하고 자동 브레이크로 열차를 다룰 수 있다.",
+    "Tooltip_item_RR_RailFrog": "레일 위에 고정하는 강철 경사대. 탈선한 바퀴를 타고 올려 선로에 되돌린다.",
+    "Tooltip_item_RR_TrackJack": "탈선한 대차를 들어 올려 선로 쪽으로 옮기는 30톤 래칫 잭.",
+    "Tooltip_item_RR_RailSkate": "레일 위에 대는 강철 쐐기. 기관차를 선 자리에 붙잡아 둔다.",
+    "Tooltip_item_RR_SpikeMaul": "레일 못을 박는 긴 자루의 양면 해머. 슬레지해머로도 되지만 원래 이 일에 쓰는 도구다."
+}

@@ -1,0 +1,5 @@
+{
+    "Sandbox_Railroader": "Railroader",
+    "Sandbox_Railroader_DieselConsumption": "디젤 소모량",
+    "Sandbox_Railroader_DieselConsumption_tooltip": "기관차가 연료를 쓰는 속도. 1.0은 기본, 0.5는 절반, 2.0은 두 배, 0이면 연료가 줄지 않는다."
+}

@@ -1,0 +1,10 @@
+{
+    "UI_prof_Railroader": "철도원",
+    "UI_prof_RailroaderDesc": "매뉴얼을 읽지 않아도 모든 기관차를 시동 걸고 운전할 수 있다. 식은 엔진 시동이 더 잘 걸린다.",
+    "UI_trait_RRRailroader": "기관사",
+    "UI_trait_RRRailroader_Desc": "매뉴얼 없이 모든 기관차를 운전할 수 있다.<br>식은 디젤 엔진 시동이 더 잘 걸리고, 시동에 실패해도 배터리 소모가 절반이다.",
+    "UI_RR_Opt_Title": "Railroader",
+    "UI_RR_Opt_Desc": "기관차 음량. 이 소리는 게임 오디오 설정의 영향을 받지 않는다. 디젤 슬라이더는 첫 번째 슬라이더 위에 추가로 적용된다.",
+    "UI_RR_Opt_Master": "기관차: 전체 소리",
+    "UI_RR_Opt_Diesel": "기관차: 디젤 엔진"
+}
