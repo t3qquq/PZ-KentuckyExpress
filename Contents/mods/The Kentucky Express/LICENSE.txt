@@ -1,0 +1,150 @@
+RAILROADER -- a Project Zomboid (Build 42) mod
+Copyright (c) 2026 Vyacheslav Poskonin ("SlavaPo"). All rights reserved.
+
+Steam Workshop item: https://steamcommunity.com/sharedfiles/filedetails/?id=3774360904
+Discord:             https://discord.gg/DXCquYK4xV
+
+This file ships inside the mod folder. The English text is the one that applies; a
+Russian translation follows it for convenience.
+
+----------------------------------------------------------------------------------------
+1. WHAT THIS COVERS
+----------------------------------------------------------------------------------------
+
+Everything in this mod folder: the Lua code, the shaders, the 3D models, the textures and
+liveries, the sounds, the item icons, the in-game texts and the design of the mechanics.
+Where a part belongs to somebody else, section 4 says so and under what terms it is here.
+
+----------------------------------------------------------------------------------------
+2. WHAT YOU MAY DO, WITHOUT ASKING
+----------------------------------------------------------------------------------------
+
+- Subscribe to the mod on the Steam Workshop and play it, in singleplayer, co-op or on a
+  server.
+- Run it on a server you administer, list it in a server's mod list, and put the Workshop
+  item in a Workshop collection. A collection or a mod list REFERS to the item; it does not
+  copy its files.
+- Make and publish an add-on mod that works alongside Railroader WITHOUT COPYING ITS FILES,
+  through the public API described in docs/PUBLIC_API.md (the `RR.API` table). That page
+  is the contract: it tells you what is stable and what is not, and asks nothing of you.
+- Translate the mod into another language through the public translations repository
+  (https://github.com/EthereumWorks/railroader-translations), on the terms stated there.
+- Record and publish videos, streams and screenshots of the mod.
+
+----------------------------------------------------------------------------------------
+3. WHAT YOU MAY NOT DO WITHOUT WRITTEN PERMISSION
+----------------------------------------------------------------------------------------
+
+- Reupload, mirror, repack or otherwise redistribute the mod, or any part of it, anywhere:
+  as another Workshop item, inside a mod pack that bundles the files, on a file host, in a
+  repository, or in a "fixed", "ported", "translated" or "extended" copy.
+- Distribute a modified version of the mod.
+- Take the models, textures, sounds, code or texts out of this mod and use them in another
+  mod, game, project or asset pack.
+- Remove or alter this notice, the credits in the mod's texts, or the build line the mod
+  prints to the game log.
+
+Why this is strict: a reupload is a copy frozen at the version it was taken from, which
+then collects bug reports against code nobody maintains, while the players who subscribed
+to it never get the fixes. Keeping ONE Railroader in the Workshop is the whole point. If
+you need something this file does not allow, ask -- the Discord above is the place.
+
+----------------------------------------------------------------------------------------
+4. THIRD-PARTY WORK INSIDE THIS MOD
+----------------------------------------------------------------------------------------
+
+- The EMD GP7 locomotive model is derived from "EMD GP7 Western Pacific 713" by Jesper
+  Landin (https://sketchfab.com/JesperLandin), licensed CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/). It was decimated, re-cut and retextured
+  into the Knox & Louisville livery for this mod. This attribution must stay with any copy
+  of the derived model that is lawfully made under this notice.
+- The 40-ft boxcar, the caboose and the trucks and couplers the locomotive wears are the work
+  of DrewGoodOne, used in this mod under an exclusive licence within Project Zomboid. They may
+  not be reused in any other mod or project, in whole or in part. Add-ons that work alongside
+  Railroader without copying its files may address these models through the mod, as section
+  2 allows.
+- The multiplayer layer is built on RailroaderMP (Steam Workshop 3776795836) by
+  法克*尤尔*马泽尔, who gave the permission for it in public and in writing. The merged code
+  is part of this mod and covered by this notice.
+- Translations contributed by volunteers are used under the terms of the public
+  translations repository: within Project Zomboid, exclusively by this project; outside
+  it, they remain their authors'.
+- Project Zomboid itself, and every vanilla asset the mod refers to by name, belongs to
+  The Indie Stone. Nothing of theirs is copied into this folder.
+
+----------------------------------------------------------------------------------------
+5. PRE-RELEASE BUILDS
+----------------------------------------------------------------------------------------
+
+A build of this mod handed out before it is published on the Steam Workshop -- to a
+tester, to the author of an add-on, to a server administrator -- is confidential. Whoever
+receives one may install it, play it, test it and develop an add-on against it, and may do
+nothing else with it: no copies to anyone, no uploads, no screenshots or video of content
+that has not been announced. Each such build prints a build line into the game log
+(`console.txt`) that names the person it was cut for.
+
+----------------------------------------------------------------------------------------
+6. NO WARRANTY
+----------------------------------------------------------------------------------------
+
+The mod is provided as is, free of charge, with no warranty of any kind. The author is not
+liable for anything that happens to a save, a server or a computer as a result of using
+it. Bugs are welcome in the Discord's #bug-reports channel, with the game log attached.
+
+========================================================================================
+РУССКИЙ ПЕРЕВОД (для удобства; юридически действует английский текст выше)
+========================================================================================
+
+RAILROADER -- модификация для Project Zomboid (Build 42)
+(c) 2026 Вячеслав Посконин («SlavaPo»). Все права защищены.
+
+1. ЧТО ЭТО ПОКРЫВАЕТ. Всё содержимое папки мода: код на Lua, шейдеры, 3D-модели, текстуры
+и ливреи, звуки, иконки предметов, внутриигровые тексты и дизайн механик. Где часть
+принадлежит кому-то другому, раздел 4 говорит кому и на каких условиях она здесь.
+
+2. ЧТО МОЖНО БЕЗ СПРОСА. Подписаться на мод в Steam Workshop и играть -- в одиночку, в
+кооперативе, на сервере. Запускать его на своём сервере, вносить в список модов сервера и
+в коллекции Workshop (они ссылаются на предмет, а не копируют файлы). Делать и публиковать
+дополнения, которые работают рядом с Railroader, НЕ КОПИРУЯ ЕГО ФАЙЛОВ, через публичный
+API (docs/PUBLIC_API.md, таблица `RR.API`) -- эта страница и есть договор, и она ничего не
+требует взамен. Переводить мод через публичный репозиторий переводов
+(https://github.com/EthereumWorks/railroader-translations) на изложенных там условиях.
+Записывать и публиковать видео, стримы и скриншоты.
+
+3. ЧЕГО НЕЛЬЗЯ БЕЗ ПИСЬМЕННОГО РАЗРЕШЕНИЯ. Перезаливать, зеркалить, перепаковывать и иначе
+распространять мод или любую его часть где бы то ни было: отдельным предметом Workshop,
+внутри модпака с файлами, на файлообменнике, в репозитории, в «исправленной»,
+«портированной», «переведённой» или «расширенной» копии. Распространять изменённую версию.
+Брать модели, текстуры, звуки, код или тексты из этого мода в другой мод, игру, проект или
+набор ассетов. Убирать или менять это уведомление, кредиты в текстах мода и строку сборки,
+которую мод печатает в лог игры.
+
+Почему так строго: перезаливка -- это копия, замороженная на той версии, с которой её
+сняли; она собирает баг-репорты на код, который никто не сопровождает, а подписавшиеся на
+неё игроки не получают исправлений. Держать в Workshop ОДИН Railroader -- в этом весь смысл.
+Если нужно что-то, чего этот файл не разрешает, -- спроси, в Discord выше.
+
+4. ЧУЖАЯ РАБОТА ВНУТРИ МОДА. Модель тепловоза EMD GP7 -- производная от «EMD GP7 Western
+Pacific 713» Jesper Landin (CC BY 4.0), децимированная, перекроенная и перекрашенная в
+ливрею Knox & Louisville; указание авторства обязано сохраняться. 40-футовый крытый вагон,
+кабуз, тележки и автосцепки тепловоза -- работа DrewGoodOne, используются по исключительной лицензии
+в пределах Project Zomboid и не могут быть использованы ни в каком другом моде или проекте,
+целиком или частично; дополнения, работающие рядом с Railroader без копирования файлов,
+могут обращаться к этим моделям через мод, как разрешает раздел 2. Мультиплеерный слой
+построен на RailroaderMP (Steam Workshop 3776795836) автора 法克*尤尔*马泽尔 с его публичного
+и письменного разрешения; объединённый код -- часть этого мода. Переводы волонтёров
+используются на условиях публичного репозитория переводов: внутри Project Zomboid --
+исключительно этим проектом, снаружи -- остаются авторам. Project Zomboid и все ванильные
+ассеты, на которые мод ссылается по имени, принадлежат The Indie Stone; ничего их в этой
+папке не скопировано.
+
+5. ПРЕДРЕЛИЗНЫЕ СБОРКИ. Сборка, выданная до публикации в Steam Workshop -- тестеру, автору
+дополнения, администратору сервера, -- конфиденциальна. Получивший её может поставить,
+играть, тестировать и разрабатывать против неё дополнение -- и ничего больше: ни копий
+кому-либо, ни заливок, ни скриншотов и видео неанонсированного содержимого. Каждая такая
+сборка печатает в лог игры (`console.txt`) строку сборки с именем того, для кого она
+собрана.
+
+6. БЕЗ ГАРАНТИЙ. Мод предоставляется как есть, бесплатно, без каких-либо гарантий. Автор не
+отвечает за то, что случится с сейвом, сервером или компьютером в результате его
+использования. Баги -- в канал #bug-reports в Discord, с логом игры.

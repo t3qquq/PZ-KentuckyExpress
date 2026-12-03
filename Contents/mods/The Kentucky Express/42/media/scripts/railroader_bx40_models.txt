@@ -1,0 +1,272 @@
+module Base
+{
+    /* THE 40-FT BOXCAR TEST SET -- the artist's first delivery (docs/cars/BoxcarTEST.zip) with
+       every technical defect fixed and its proportions stretched to the 40-ft prototype.
+
+       DISPOSABLE. This file, RR_BX40Definitions.lua, RR_SpikeBoxcar.lua, every RR_BX40*.fbx in
+       42/media/models_X/Railroader/ and both copies of RR_BX40.png / RR_BX40_Bogey.png are one
+       set, built by tools/make_boxcar40_test.py, and pack_workshop.ps1 refuses to stage while
+       any of it is in 42/. The real car replaces it when the artist's re-cut arrives.
+
+       Five rows ride (the kind car_bx40: body, one truck, one coupler, and the two sliding
+       doors, RR_CarDoor -- closed in the mesh, slid along the side in game) and eight are the
+       parts of the cut-away stand (RR.SpikeBoxcar.spawn), all eight on ONE origin.
+
+       Settings are the 3.B-1 dummy car's, for the same reasons: shader rr_truck (no headlight
+       key -- the graffiti skin carries magenta) -- rr_car for the body and the eight stand
+       parts since 2026-09-24, i.e. rr_truck with a DITHERED alpha so walls dissolve (rr_car.frag), static = false (a rigid model draws BLANK on
+       the animal path), scale 0.01 + undoCoreScale (one Blender metre = 1.05 tiles at size
+       0.7), cullFace NONE (the stand's walls are single planes facing inward). */
+
+    model RR_BX40_Body
+    {
+        mesh          = Railroader/RR_BX40_Body,
+        texture       = RR_BX40,
+        shader        = rr_car,
+        static        = false,
+        scale         = 0.01,
+        undoCoreScale = true,
+        cullFace      = NONE,
+    }
+    model RR_BX40_Truck
+    {
+        mesh          = Railroader/RR_BX40_Truck,
+        texture       = RR_BX40_Bogey,
+        shader        = rr_truck,
+        static        = false,
+        scale         = 0.01,
+        undoCoreScale = true,
+        cullFace      = NONE,
+    }
+    model RR_BX40_Coupler
+    {
+        mesh          = Railroader/RR_BX40_Coupler,
+        texture       = RR_BX40_Bogey,
+        shader        = rr_truck,
+        static        = false,
+        scale         = 0.01,
+        undoCoreScale = true,
+        cullFace      = NONE,
+    }
+
+    model RR_BX40_LDoor
+    {
+        mesh          = Railroader/RR_BX40_LDoor,
+        texture       = RR_BX40,
+        shader        = rr_car,
+        static        = false,
+        scale         = 0.01,
+        undoCoreScale = true,
+        cullFace      = NONE,
+    }
+    model RR_BX40_RDoor
+    {
+        mesh          = Railroader/RR_BX40_RDoor,
+        texture       = RR_BX40,
+        shader        = rr_car,
+        static        = false,
+        scale         = 0.01,
+        undoCoreScale = true,
+        cullFace      = NONE,
+    }
+
+    /* the NUMBER PLATE (2026-10-03): two quads, one per side; its breed is the number. Shader rr_plate:
+       rr_car's, with the premultiplied alpha divided back out and a hard cut at 0.5 */
+    model RR_BX40_Number
+    {
+        mesh          = Railroader/RR_BX40_Number,
+        texture       = RR_BX40_Num,
+        shader        = rr_plate,
+        static        = false,
+        scale         = 0.01,
+        undoCoreScale = true,
+        cullFace      = NONE,
+    }
+
+    /* HOLLOW BILL (2026-10-06): the chalk moniker, one single-quad decal per placement
+       (tools/make_car_moniker.py), one texture. Shader rr_chalk: rr_plate's, with the texture's
+       alpha DITHERED instead of cut -- soft, worn chalk rather than a crisp sticker */
+    model RR_BX40_Bill1
+    {
+        mesh          = Railroader/RR_BX40_Bill1,
+        texture       = RR_BX40_Bill,
+        shader        = rr_chalk,
+        static        = false,
+        scale         = 0.01,
+        undoCoreScale = true,
+        cullFace      = NONE,
+    }
+    model RR_BX40_Bill2
+    {
+        mesh          = Railroader/RR_BX40_Bill2,
+        texture       = RR_BX40_Bill,
+        shader        = rr_chalk,
+        static        = false,
+        scale         = 0.01,
+        undoCoreScale = true,
+        cullFace      = NONE,
+    }
+    model RR_BX40_Bill3
+    {
+        mesh          = Railroader/RR_BX40_Bill3,
+        texture       = RR_BX40_Bill,
+        shader        = rr_chalk,
+        static        = false,
+        scale         = 0.01,
+        undoCoreScale = true,
+        cullFace      = NONE,
+    }
+    model RR_BX40_Bill4
+    {
+        mesh          = Railroader/RR_BX40_Bill4,
+        texture       = RR_BX40_Bill,
+        shader        = rr_chalk,
+        static        = false,
+        scale         = 0.01,
+        undoCoreScale = true,
+        cullFace      = NONE,
+    }
+    model RR_BX40_Bill5
+    {
+        mesh          = Railroader/RR_BX40_Bill5,
+        texture       = RR_BX40_Bill,
+        shader        = rr_chalk,
+        static        = false,
+        scale         = 0.01,
+        undoCoreScale = true,
+        cullFace      = NONE,
+    }
+    model RR_BX40_Bill6
+    {
+        mesh          = Railroader/RR_BX40_Bill6,
+        texture       = RR_BX40_Bill,
+        shader        = rr_chalk,
+        static        = false,
+        scale         = 0.01,
+        undoCoreScale = true,
+        cullFace      = NONE,
+    }
+    model RR_BX40_Bill7
+    {
+        mesh          = Railroader/RR_BX40_Bill7,
+        texture       = RR_BX40_Bill,
+        shader        = rr_chalk,
+        static        = false,
+        scale         = 0.01,
+        undoCoreScale = true,
+        cullFace      = NONE,
+    }
+    model RR_BX40_Bill8
+    {
+        mesh          = Railroader/RR_BX40_Bill8,
+        texture       = RR_BX40_Bill,
+        shader        = rr_chalk,
+        static        = false,
+        scale         = 0.01,
+        undoCoreScale = true,
+        cullFace      = NONE,
+    }
+
+    model RR_BX40S_Shell
+    {
+        mesh          = Railroader/RR_BX40S_Shell,
+        texture       = RR_BX40,
+        shader        = rr_car,
+        static        = false,
+        scale         = 0.01,
+        undoCoreScale = true,
+        cullFace      = NONE,
+    }
+    model RR_BX40S_Floor
+    {
+        mesh          = Railroader/RR_BX40S_Floor,
+        texture       = RR_BX40,
+        shader        = rr_car,
+        static        = false,
+        scale         = 0.01,
+        undoCoreScale = true,
+        cullFace      = NONE,
+    }
+    model RR_BX40S_Left
+    {
+        mesh          = Railroader/RR_BX40S_Left,
+        texture       = RR_BX40,
+        shader        = rr_car,
+        static        = false,
+        scale         = 0.01,
+        undoCoreScale = true,
+        cullFace      = NONE,
+    }
+    model RR_BX40S_Right
+    {
+        mesh          = Railroader/RR_BX40S_Right,
+        texture       = RR_BX40,
+        shader        = rr_car,
+        static        = false,
+        scale         = 0.01,
+        undoCoreScale = true,
+        cullFace      = NONE,
+    }
+    model RR_BX40S_Front
+    {
+        mesh          = Railroader/RR_BX40S_Front,
+        texture       = RR_BX40,
+        shader        = rr_car,
+        static        = false,
+        scale         = 0.01,
+        undoCoreScale = true,
+        cullFace      = NONE,
+    }
+    model RR_BX40S_Rear
+    {
+        mesh          = Railroader/RR_BX40S_Rear,
+        texture       = RR_BX40,
+        shader        = rr_car,
+        static        = false,
+        scale         = 0.01,
+        undoCoreScale = true,
+        cullFace      = NONE,
+    }
+    model RR_BX40S_LDoor
+    {
+        mesh          = Railroader/RR_BX40S_LDoor,
+        texture       = RR_BX40,
+        shader        = rr_car,
+        static        = false,
+        scale         = 0.01,
+        undoCoreScale = true,
+        cullFace      = NONE,
+    }
+    model RR_BX40S_RDoor
+    {
+        mesh          = Railroader/RR_BX40S_RDoor,
+        texture       = RR_BX40,
+        shader        = rr_car,
+        static        = false,
+        scale         = 0.01,
+        undoCoreScale = true,
+        cullFace      = NONE,
+    }
+    /* the doorway contours (2026-10-11): thin bars outlining an open side doorway whose door has
+       dissolved; one flat-colour texture */
+    model RR_BX40S_LDoorLine
+    {
+        mesh          = Railroader/RR_BX40S_LDoorLine,
+        texture       = RR_BX40_Line,
+        shader        = rr_car,
+        static        = false,
+        scale         = 0.01,
+        undoCoreScale = true,
+        cullFace      = NONE,
+    }
+    model RR_BX40S_RDoorLine
+    {
+        mesh          = Railroader/RR_BX40S_RDoorLine,
+        texture       = RR_BX40_Line,
+        shader        = rr_car,
+        static        = false,
+        scale         = 0.01,
+        undoCoreScale = true,
+        cullFace      = NONE,
+    }
+}

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Railroader (owner, 2026-11-04, MP VP1 finding 6): a passenger STANDING in her cab (seats 2..5,
+     free floor). His z is clamped at RR_Body.SEAT_Z_MAX 0.92 while her cab floor is 0.9975 of a level,
+     so his feet were ~0.19 tiles under the floor. RR_CabStand (media/anims_X/Bob/RR_CabStand.x,
+     tools/make_cab_sit_anim.py \-\-stand) is vanilla's Bob_Idle with Bip01 raised by exactly that.
+     Plays while the Lua variable RR_CabStanding is true (RR_SeatHold.cabPose); priority 20 like
+     RR_CabSeated; the two variables are never true together. No aim node: a passenger who aims
+     is drawn by vanilla's aim clips. -->
+<animNode>
+	<m_Name>RR_CabStanding</m_Name>
+	<m_AnimName>RR_CabStand</m_AnimName>
+	<m_BlendTime>0.25</m_BlendTime>
+	<m_BlendOutTime>0.20</m_BlendOutTime>
+	<m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+	<m_ConditionPriority>20</m_ConditionPriority>
+	<m_Conditions x_name="5b1c0d2e-7a41-4b9e-9c3f-2e8a6d1f0a03">
+		<m_Name>RR_CabStanding</m_Name>
+		<m_Type>BOOL</m_Type>
+		<m_Value>true</m_Value>
+	</m_Conditions>
+</animNode>

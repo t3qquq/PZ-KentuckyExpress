@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Railroader, Task 3.G G-2 spike C (2026-10-30): the same seated loop in vanilla's "aim"
+     anim state, which the seated driver enters while he looks round with the right mouse button
+     (RR_Ride.setLook writes isAiming every frame for the free-look camera). See
+     idle/RR_CabSeated.xml. -->
+<animNode>
+	<m_Name>RR_CabSeatedAim</m_Name>
+	<m_AnimName>RR_CabSit</m_AnimName>
+	<m_BlendTime>0.25</m_BlendTime>
+	<m_BlendOutTime>0.20</m_BlendOutTime>
+	<m_SpeedScale>0.48</m_SpeedScale>
+	<m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+	<m_ConditionPriority>20</m_ConditionPriority>
+	<m_Conditions x_name="5b1c0d2e-7a41-4b9e-9c3f-2e8a6d1f0a02">
+		<m_Name>RR_CabSeated</m_Name>
+		<m_Type>BOOL</m_Type>
+		<m_Value>true</m_Value>
+	</m_Conditions>
+</animNode>

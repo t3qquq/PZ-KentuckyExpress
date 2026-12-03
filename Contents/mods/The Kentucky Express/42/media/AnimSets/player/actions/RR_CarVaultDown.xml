@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Railroader: climbing DOWN out of a car with E - the END of vanilla's low-fence vault only, from the
+     moment he is already over it (owner, 2026-09-24). He is put on the ground outside the doorway
+     when it starts; 0.70 is vanilla's own ClimbFenceFinished, where RR_CarClimbAction ends. -->
+<animNode>
+	<m_Name>RR_CarVaultDown</m_Name>
+	<m_AnimName>Bob_VaultOver_End</m_AnimName>
+	<m_Looped>false</m_Looped>
+	<m_BlendTime>0.05</m_BlendTime>
+	<m_SpeedScale>1.04</m_SpeedScale>
+	<m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+	<m_Conditions x_name="7d39f116-4e0e-4399-86ad-b47640214400">
+		<m_Name>PerformingAction</m_Name>
+		<m_Type>STRING</m_Type>
+		<m_Value>RR_CarVaultDown</m_Value>
+	</m_Conditions>
+	<m_Events x_name="75f986cb-9a96-4b8a-9e23-a532522e84f4">
+		<m_EventName>PlayerVoiceSound</m_EventName>
+		<m_Time>Start</m_Time>
+		<m_ParameterValue>JumpHigh</m_ParameterValue>
+	</m_Events>
+	<m_Events x_name="8b74e938-27a6-4dd9-a2dc-75e6eec33718">
+		<m_EventName>PlaySound</m_EventName>
+		<m_TimePc>0.28</m_TimePc>
+		<m_ParameterValue>LandLight</m_ParameterValue>
+	</m_Events>
+	<m_Events x_name="afc51ed0-4281-4cf7-8c60-046a54503398">
+		<m_EventName>SetVariable</m_EventName>
+		<m_TimePc>0.70</m_TimePc>
+		<m_ParameterValue>RR_CarVaultDone=true</m_ParameterValue>
+	</m_Events>
+</animNode>

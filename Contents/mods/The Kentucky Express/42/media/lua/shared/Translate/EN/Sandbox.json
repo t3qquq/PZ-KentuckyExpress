@@ -1,0 +1,5 @@
+{
+    "Sandbox_Railroader": "Railroader",
+    "Sandbox_Railroader_DieselConsumption": "Diesel consumption",
+    "Sandbox_Railroader_DieselConsumption_tooltip": "How fast a locomotive's diesel engine burns fuel, idling and under load. 1.0 is normal, 0.5 is half, 2.0 is double, 0 means the tank never empties."
+}

@@ -1,0 +1,90 @@
+module Base
+{
+    /* Task 3.G: GLOW PANES for a 3D renderer (RR_Glow, RR_BodyPieces; VIEWPOINT_DESIGN §9).
+       Under a 3D renderer our shaders do not run, so the lit cab glass of the _cab skins does not
+       glow. These are the cab's eight panes as plates just off the walls (tools/make_glow_panes.py),
+       an animal of their own (rr_lglow_cab) whose ORIGIN is the seat -- the cell the dome light
+       already burns in -- so the renderer, which lights a model by its origin's cell, lights them
+       whole while the dome is on. Off, the animal wears RR_LocoHidden (headless).
+       cullFace = FRONT: seen from OUTSIDE only (Viewpoint applies the row's cullFace). MEASURED IN
+       GAME 2026-10-31: the plates are wound outward in mesh space, and Viewpoint draws the mesh
+       MIRRORED, so its GL "back" is our outside -- BACK hid them from outside, NONE showed them
+       outside (and not inside, where the hull's painted glass is nearer the eye). FRONT keeps
+       them out of the cab once the openings are cut.
+       Shrunk ten times in their vertices and drawn at size 7, as every body piece (§7.7). Never
+       spawned under iso. */
+    model RR_LocoGlowCab
+    {
+        mesh          = Railroader/RR_LocoGlowCab,
+        texture       = RR_LocoGlow,
+        shader        = rr_loco,
+        static        = false,
+        scale         = 0.01,
+        undoCoreScale = true,
+        cullFace      = FRONT,
+    }
+
+    /* The headlight LENSES (all four, both ends -- RR_LightsRender's lit skin burns both), origin the
+       body centre, lit by a small light RR_BodyPieces keeps there while the headlight is on. */
+    model RR_LocoGlowLens
+    {
+        mesh          = Railroader/RR_LocoGlowLens,
+        texture       = RR_LocoGlowLens,
+        shader        = rr_loco,
+        static        = false,
+        scale         = 0.01,
+        undoCoreScale = true,
+        cullFace      = FRONT,
+    }
+
+    /* The four number boards ("800"), origin the body centre like the lenses, lit by a small light
+       RR_BodyPieces keeps there while the boards are lit. */
+    model RR_LocoGlowBoards
+    {
+        mesh          = Railroader/RR_LocoGlowBoards,
+        texture       = RR_LocoGlowBoards,
+        shader        = rr_loco,
+        static        = false,
+        scale         = 0.01,
+        undoCoreScale = true,
+        cullFace      = FRONT,
+    }
+
+    /* The caboose's fourteen panes (origin the car centre) and each end door's window (origin the
+       hinge, posed as a piece of the door so it swings with it), lit by a small light of their own
+       while the cabin lamps burn. cullFace NONE (2026-10-31): with FRONT they did not glow from
+       outside in game (the cause is not established; NONE takes the winding out of the question),
+       and from inside the cabin's own inner walls and the door's thickness are nearer the eye. */
+    model RR_CBGlowWin
+    {
+        mesh          = Railroader/RR_CBGlowWin,
+        texture       = RR_LocoGlow,
+        shader        = rr_car,
+        static        = false,
+        scale         = 0.01,
+        undoCoreScale = true,
+        cullFace      = NONE,
+    }
+
+    model RR_CBGlowFDoor
+    {
+        mesh          = Railroader/RR_CBGlowFDoor,
+        texture       = RR_LocoGlow,
+        shader        = rr_car,
+        static        = false,
+        scale         = 0.01,
+        undoCoreScale = true,
+        cullFace      = NONE,
+    }
+
+    model RR_CBGlowRDoor
+    {
+        mesh          = Railroader/RR_CBGlowRDoor,
+        texture       = RR_LocoGlow,
+        shader        = rr_car,
+        static        = false,
+        scale         = 0.01,
+        undoCoreScale = true,
+        cullFace      = NONE,
+    }
+}

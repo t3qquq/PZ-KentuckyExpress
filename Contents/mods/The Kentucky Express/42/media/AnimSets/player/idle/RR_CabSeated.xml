@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Railroader, Task 3.G G-2 spike C (2026-10-30): the driver seated in her cab.
+     Added to vanilla's "idle" anim state (AnimState.Parse merges mod files); plays vanilla's
+     chair loop while the Lua variable RR_CabSeated is true (RR_SeatHold.seatAnim).
+     Since 2026-11-02 the clip is RR_CabSit (media/anims_X/Bob/RR_CabSit.x, tools/make_cab_sit_anim.py):
+     vanilla's Bob_SatChair with its root raised 0.353 tiles, because he stands at SEAT_Z_MAX 0.92 and
+     gets none of vanilla's furniture lift, so he sat under her chair's cushion (owner).
+     m_ConditionPriority 20 > every vanilla node of the state (they use 0, 1 or 10), so this
+     node alone is selected when its condition holds. -->
+<animNode>
+	<m_Name>RR_CabSeated</m_Name>
+	<m_AnimName>RR_CabSit</m_AnimName>
+	<m_BlendTime>0.25</m_BlendTime>
+	<m_BlendOutTime>0.20</m_BlendOutTime>
+	<m_SpeedScale>0.48</m_SpeedScale>
+	<m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+	<m_ConditionPriority>20</m_ConditionPriority>
+	<m_Conditions x_name="5b1c0d2e-7a41-4b9e-9c3f-2e8a6d1f0a01">
+		<m_Name>RR_CabSeated</m_Name>
+		<m_Type>BOOL</m_Type>
+		<m_Value>true</m_Value>
+	</m_Conditions>
+</animNode>

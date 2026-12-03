@@ -1,0 +1,186 @@
+seating
+{
+    VERSION = 3,
+
+    tileset
+    {
+        name = rr_caboose_01,
+
+        /* rr_caboose_01_0 */
+        tile
+        {
+            xy = 0 0,
+
+            position
+            {
+                id = S,
+                translate = 659 12468 353,
+            }
+
+        }
+
+        /* rr_caboose_01_1 */
+        tile
+        {
+            xy = 1 0,
+
+            position
+            {
+                id = E,
+                translate = 1051 12448 0,
+            }
+
+        }
+
+        /* rr_caboose_01_2 */
+        tile
+        {
+            xy = 2 0,
+
+            position
+            {
+                id = N,
+                translate = 0 12372 147,
+            }
+
+        }
+
+        /* rr_caboose_01_3 */
+        tile
+        {
+            xy = 3 0,
+
+            position
+            {
+                id = W,
+                translate = -125 12457 0,
+            }
+
+        }
+
+        /* rr_caboose_01_4 */
+        tile
+        {
+            xy = 4 0,
+
+            position
+            {
+                id = W,
+                translate = -1864 11413 0,
+
+                properties
+                {
+                    BlockLeft = true,
+                    BlockRight = true,
+                }
+            }
+
+            position
+            {
+                id = E,
+                translate = 2919 11413 -372,
+
+                properties
+                {
+                    BlockLeft = true,
+                    BlockRight = true,
+                }
+            }
+
+        }
+
+        /* rr_caboose_01_5 */
+        tile
+        {
+            xy = 5 0,
+
+            position
+            {
+                id = N,
+                translate = 2078 11413 -3389,
+
+                properties
+                {
+                    BlockLeft = true,
+                    BlockRight = true,
+                }
+            }
+
+            position
+            {
+                id = S,
+                translate = 2701 11413 3113,
+
+                properties
+                {
+                    BlockLeft = true,
+                    BlockRight = true,
+                }
+            }
+
+        }
+
+        /* rr_caboose_01_6 */
+        tile
+        {
+            xy = 6 0,
+
+            position
+            {
+                id = W,
+                translate = -1864 11413 0,
+
+                properties
+                {
+                    BlockLeft = true,
+                    BlockRight = true,
+                }
+            }
+
+            position
+            {
+                id = E,
+                translate = 2919 11413 -372,
+
+                properties
+                {
+                    BlockLeft = true,
+                    BlockRight = true,
+                }
+            }
+
+        }
+
+        /* rr_caboose_01_7 */
+        tile
+        {
+            xy = 7 0,
+
+            position
+            {
+                id = N,
+                translate = 2078 11413 -3389,
+
+                properties
+                {
+                    BlockLeft = true,
+                    BlockRight = true,
+                }
+            }
+
+            position
+            {
+                id = S,
+                translate = 2701 11413 3113,
+
+                properties
+                {
+                    BlockLeft = true,
+                    BlockRight = true,
+                }
+            }
+
+        }
+
+    }
+}

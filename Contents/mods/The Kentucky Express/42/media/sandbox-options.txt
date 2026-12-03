@@ -1,0 +1,16 @@
+VERSION = 1,
+
+/* Railroader's world settings (read by zombie/sandbox/CustomSandboxOptions).
+   Lua reads them as SandboxVars.Railroader.<Name>; the engine syncs them to
+   every client. The option NAME is a save format: renaming it resets it to its
+   default in every existing world. */
+
+option Railroader.DieselConsumption
+{
+	type = double,
+	min = 0.0,
+	max = 10.0,
+	default = 1.0,
+	page = Railroader,
+	translation = Railroader_DieselConsumption,
+}

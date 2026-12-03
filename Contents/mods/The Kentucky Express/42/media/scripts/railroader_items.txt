@@ -1,0 +1,392 @@
+module Base
+{
+    /***********************************************************************
+     * Railroader -- RR_EngineerNotebook, "the engineer's notebook".
+     *
+     * The in-lore manual. A character who took the RAILROADER PROFESSION starts
+     * the game carrying his own pocket notebook: eight pages of crib-sheet notes
+     * plus a ninth naming the project's supporters,
+     * one fact per line, ordered by what the survivor needs first -- where the 800
+     * stands and how to board it, cranking it, moving and stopping it, reading the
+     * control stand, signals and lights, fuel and battery, switches and impacts,
+     * derailment and the cab. See shared/Railroader/RR_Manual.lua.
+     *
+     * WHY THIS SHAPE (verified in the B42 decompile + vanilla Lua):
+     *   * CanBeWrite = true is the whole mechanism. It makes the item a written
+     *     notebook: Literature.addPage(i, text) fills a page from Lua, the pages
+     *     (customPages) are serialized by Literature.save/load like any handwritten
+     *     journal, and ISInventoryPaneContextMenu offers "Read/Write ... note",
+     *     which opens the vanilla ISUIWriteJournal. No custom UI, no art.
+     *   * PageToWrite is the page count the journal UI pages through when the
+     *     notebook is EDITABLE (ISUIWriteJournal:new gets it as numberOfPages).
+     *     It MUST be >= the number of pages we prefill, or the later pages are
+     *     unreachable. 16 = our 8 + eight blanks, so the survivor can go on
+     *     keeping the notebook himself (he needs a pen; that is vanilla's gate).
+     *   * We deliberately do NOT setLockedBy(): the notebook is HIS, and a man
+     *     writing in his own notebook should not be locked out of it.
+     *   * A page is capped at 15 lines by the journal UI and 15*80 chars by the
+     *     text box; RR_Manual.MAX_LINES/MAX_COLS keep the authored text inside
+     *     that, and the unit tests check every EN and RU page against it.
+     *
+     * Icon/models are the vanilla notebook's (Icon = Notebook resolves to the
+     * vanilla Item_Notebook texture) -- a mod item may reference them, so the
+     * easter egg still needs no art of its own.
+     ***********************************************************************/
+    item RR_EngineerNotebook
+    {
+        DisplayCategory = Literature,
+        ItemType = base:literature,
+        Weight = 0.3,
+        Icon = Notebook,
+        CanBeWrite = true,
+        PageToWrite = 16,
+        StaticModel = EmptyNotebook,
+        WorldStaticModel = EmptyNotebook,
+        ReadType = newspaper,
+    }
+
+    /***********************************************************************
+     * Railroader -- THE TWO TRAINING BOOKS (see shared/Railroader/RR_Training.lua
+     * and docs/TRAINING_DESIGN.md). They are the road into the cab for a survivor
+     * who did not take the Railroader profession.
+     *
+     * THEY ARE RECIPE MAGAZINES, NOT SKILL BOOKS, AND THAT DISTINCTION IS THE WHOLE
+     * SHAPE OF THIS SCRIPT (owner, 2026-08-09). Vanilla splits its literature in two
+     * and the player has learned the split without being told it:
+     *   * a SKILL BOOK (SkillTrained + LvlSkillTrained) multiplies XP gain -- you
+     *     read it and then go and DO the thing faster. It unlocks nothing.
+     *   * a RECIPE MAGAZINE (LearnedRecipes) unlocks a capability outright, the
+     *     moment you finish it.
+     * Ours unlock a capability, so they are magazines: LearnedRecipes, the
+     * RecipeResource category, the onCreateRecipeMagazine hook, and magazine art. A
+     * player who saw a skill book here would wait for an XP bar that never moves.
+     * Do not add SkillTrained to either of these.
+     *
+     * WHAT LearnedRecipes BUYS US, all vanilla, all verified in the decompile:
+     *   * The grant itself. ISReadABook:complete -> IsoGameCharacter.ReadLiterature
+     *     (:4843-4852) walks getLearnedRecipes() and calls learnRecipe on each. The
+     *     permit is a raw string in knownRecipes, saved with the character (:5358).
+     *     RR_Licence still calls learnRecipe as a backstop, and owns the halo.
+     *   * The CHARACTER SHEET. ISLiteratureUI:setLists (:358-380) scans every
+     *     literature ITEM SCRIPT, files anything with LearnedRecipes under "Recipe
+     *     Books", and puts each recipe id in the "Recipes" tab. So both permits show
+     *     up in the player's own record of what he knows, which is where he will
+     *     look for them.
+     *   * "Show known recipes" on the right-click menu (doLiteratureMenu:1105+).
+     * The precedent is exact: vanilla's "Basic Mechanics" is likewise a raw string
+     * with no recipe script behind it, granted by MechanicMag1's LearnedRecipes and
+     * given a name/icon by hand (Recipes.json + ISLiteratureUI.miscRecipes, which
+     * RR_Licence fills in for ours).
+     *
+     * NO `Tags = base:magazine`, AND THAT IS DELIBERATE. Every vanilla recipe
+     * magazine carries it, but the tag is an INGREDIENT: MakeBodyMagazineArmor /
+     * MakeForearmMagazineArmor (CraftRecipeKey:397,466) consume tagged magazines as
+     * armour padding. Vanilla can afford that because its recipes are duplicated
+     * across many magazines; the train-handling book is the ONLY source of its
+     * permit in the world, and letting a player quietly shred it into a vest is a
+     * way to lose the feature with no message.
+     *
+     * WHY THE PAGE COUNTS DIFFER, and they are the whole difference in feel.
+     * ISReadABook.getDuration spends numPages * MinutesPerPage IN-GAME MINUTES
+     * (MinutesPerPage is a sandbox option, default 2.0), scaled by the reader's
+     * traits -- Fast Reader 0.7, Slow Reader 1.3, reading glasses 0.9. The sitting
+     * 0.9 does NOT apply in the cab: getDuration tests isSitOnGround /
+     * isSittingOnFurniture, and our driver is merely setIsResting.
+     *   * Model journal: 20 pages -> 40 in-game minutes. It was 5 (the numPages
+     *     default you get with NO NumberOfPages at all, Item.java:191 -> -1), i.e.
+     *     ten minutes -- a rounding error next to walking out to the locomotive.
+     *     Raised 2026-08-09 (owner), to 60 first and then settled at 20: long
+     *     enough to be a sitting you notice, short enough that the first-contact
+     *     loop in TRAINING_DESIGN section 2.1 still lands. TEN TIMES shorter than
+     *     the rulebook, which is the ratio the two icons are drawn to.
+     *   * Base manual: 200 pages, but NOT 6 h 40 min: RR_ReadTime scales its pace
+     *     to 4 in-game hours in singleplayer and 2 on a server (owner, 2026-09-26;
+     *     RR_Training.C.CONSIST_READ_MIN_SP / _MP). The page count stays 200 so the
+     *     resume, which is stored in pages, is unchanged.
+     * Both are therefore read over several sittings, which is FREE and per
+     * character: getDuration reads character:getAlreadyReadPages(fullType) back,
+     * start() seeks to it, and IsoGameCharacter.save (:5350) round-trips the
+     * progress. No SkillTrained is needed for any of it -- readBooks is keyed by
+     * item full type alone. (That resume only exists while NumberOfPages > 0, which
+     * is the second reason the journal now declares one.)
+     *
+     * THE ART ENCODES THAT LENGTH, which is the one thing an icon can honestly say
+     * at 32 px:
+     *   * PaperReport1 + the ArmorMag7 models (vanilla, from ArmorMag7): loose typed
+     *     sheets with two seals -- thin, official, one sitting.
+     *   * RR_TrainHandling: OUR OWN 32x32, media/textures/Item_RR_TrainHandling.png,
+     *     drawn by tools/make_item_icons.py -- a dark green softbound manual with a
+     *     printed title band and a deep cream page block. Vanilla models underneath
+     *     (Magazine / MagazineGround), because only the ICON needed replacing.
+     * A CUSTOM ICON IS JUST A FILE: Texture.trygetTexture("Item_" + Icon)
+     * (InventoryItem:2362) misses the .pack atlases and falls through to
+     * media/textures/Item_<Icon>.png via ZomboidFileSystem, which searches the mod's
+     * own media dir -- the same route media/textures/prof_railroader.png already
+     * takes. No WItem_ sprite is needed while WorldStaticModel names a real model.
+     * WHY IT IS OURS AND NOT VANILLA'S: every vanilla recipe-magazine icon carries
+     * cover art for its own subject -- an anvil, a welding mask, a horseshoe -- and
+     * the least-wrong of them (Magazine_Metalworking1) still put an anvil on a
+     * railroad rulebook (owner, 2026-08-09). Ours depicts NOTHING: a title band, a
+     * rule and two text lines, so it cannot depict the wrong thing.
+     * TWO EARLIER PICKS FOR THE BASE MANUAL WERE WRONG AND BOTH ARE WORTH KEEPING
+     * IN MIND. Book_Generic + BookOpenTINT/BookClosedTINT: 50 vanilla users, every
+     * one a SkillBook -- chosen while avoiding Book11, which would have collided
+     * with only five. Then plain Book + BookClosedGround: 46 users, all ordinary
+     * Literature, so not a skill book by the letter -- but still a HARDBACK, and in
+     * this game a hardback is what an XP multiplier looks like. The rule that
+     * survives both mistakes: match the vanilla item that does the same JOB, not
+     * the one that looks nice.
+     ***********************************************************************/
+    item RR_ModelManual_GP7
+    {
+        DisplayCategory = RecipeResource,
+        ItemType = base:literature,
+        Weight = 0.4,
+        Icon = PaperReport1,
+        BoredomChange = -10,
+        StressChange = -5,
+        NumberOfPages = 20,
+        LearnedRecipes = RR_Operate_GP7,
+        Tooltip = Tooltip_item_RR_ModelManual_GP7,
+        StaticModel = ArmorMag7,
+        WorldStaticModel = ArmorMag7,
+        ReadType = newspaper,
+        OnCreate = ItemCodeOnCreate.onCreateRecipeMagazine,
+    }
+
+    item RR_TrainHandlingBook
+    {
+        DisplayCategory = RecipeResource,
+        ItemType = base:literature,
+        Weight = 1.0,
+        Icon = RR_TrainHandling,
+        BoredomChange = -10,
+        StressChange = -5,
+        NumberOfPages = 200,
+        LearnedRecipes = RR_TrainHandling,
+        Tooltip = Tooltip_item_RR_TrainHandlingBook,
+        StaticModel = Magazine,
+        WorldStaticModel = MagazineGround,
+        ReadType = newspaper,
+        OnCreate = ItemCodeOnCreate.onCreateRecipeMagazine,
+    }
+    /***********************************************************************
+     * THE RE-RAILING KIT (task 2.M). Three items the procedure cannot be done
+     * without, and every other tool it needs is vanilla's -- the spike puller,
+     * the sledge, the chain, the ties, the spikes and the shovel all exist and
+     * are named in RR_Rerail.TOOLS by fullType and by tag.
+     *
+     * WEIGHTS ARE ANCHORED ON THE GENERATOR, not on the tie. Base.Generator is
+     * 40.0 for about 45 kg, which is the closest vanilla analogue for "a heavy
+     * single object a survivor lugs". (The tie was the other candidate and is a
+     * bad anchor twice over: Base.LargePlank is 10.0 for a ~90 kg crosstie,
+     * vanilla being generous to builders -- and no player can ever hold one, so
+     * the cribbing is plain Base.Plank since 2026-09-04.) So a 50 kg rerailing
+     * frog is 30 (owner, 2026-09-04; 35 until then -- 30 also puts it on the
+     * jack's own units-per-kilo, 0.60 against 0.63, where 35 sat above it),
+     * a 40 kg track jack is 25, a 9 kg skate is 7.
+     *
+     * The consequence is deliberate and is NOT a mistake to be tuned away: two
+     * frogs cannot be carried at once, so the heavy half of the kit comes to
+     * her by vehicle and the hand tools ride in her cab. Capacity is not a
+     * design input here (owner, 2026-09-02) -- the list came from the
+     * procedure and the weights from the prototype.
+     *
+     * NO 3D MODELS, and that is not a stopgap: WorldStaticModel is optional and
+     * without it IsoWorldInventoryObject draws the item on the ground as a flat
+     * billboard of its own 32x32 icon (:394-400). Only media/textures/Item_<Icon>.png
+     * is mandatory (InventoryItem.java:2362) and a missing one draws a SILENT
+     * question mark -- which is why the suite asserts every `Icon = RR_*` here
+     * has its PNG.
+     *
+     * THE ICONS ARE PLACEHOLDERS (tools/make_rerail_icons.py) until the volunteer
+     * artist delivers against docs/ART_BRIEF_RERAIL_ITEMS.ru.md.
+     ***********************************************************************/
+
+    item RR_RailFrog
+    {
+        DisplayCategory = VehicleMaintenance,
+        ItemType = base:normal,
+        Weight = 30.0,
+        Icon = RR_RailFrog,
+        Tooltip = Tooltip_item_RR_RailFrog,
+        Tags = base:heavyitem;base:hasmetal,
+    }
+
+    item RR_TrackJack
+    {
+        DisplayCategory = VehicleMaintenance,
+        ItemType = base:normal,
+        Weight = 25.0,
+        Icon = RR_TrackJack,
+        Tooltip = Tooltip_item_RR_TrackJack,
+        Tags = base:heavyitem;base:hasmetal,
+    }
+
+    item RR_RailSkate
+    {
+        DisplayCategory = VehicleMaintenance,
+        ItemType = base:normal,
+        Weight = 7.0,
+        Icon = RR_RailSkate,
+        Tooltip = Tooltip_item_RR_RailSkate,
+        Tags = base:hasmetal,
+    }
+
+    /***********************************************************************
+     * THE SPIKE MAUL EXISTS SO THAT VANILLA'S SLEDGEHAMMER DOES NOT HAVE TO
+     * BE HANDED OUT (owner, 2026-09-05). Stage 4 of the re-railing procedure
+     * drives spikes, and it used to ask for a sledgehammer -- the rarest tool
+     * in the game (every ProceduralDistributions row weighs 0.01-0.1 against
+     * neighbours at 2-4: 0.54 % per rail-yard container, 0.03 % per garage
+     * one) and vanilla's own gate on demolishing walls. Guaranteeing one would
+     * have paid for our stage with somebody else's balance. A track crew does
+     * not use one anyway. The argument in full is in RR_Rerail.TOOLS.maul.
+     *
+     * IT MUST NEVER CARRY `base:sledgehammer`, AND THAT IS THE WHOLE POINT OF
+     * THE ITEM. `ISDestroyStuffAction.isSledgehammer` (vanilla, :8) reads
+     * `item:hasTag(ItemTag.SLEDGEHAMMER) or type == "Sledgehammer" or type ==
+     * "Sledgehammer2"`, and ISWorldObjectContextMenu:90 asks the same tag -- so
+     * one word in the line below would turn this into a wall-breaker and put
+     * back, through the back door, the exact balance change the item was
+     * created to avoid. Our own tool row does not need the tag either: the tag
+     * there is an OR over the type list, and this item is matched by TYPE.
+     * A suite test fails if the tag ever appears here.
+     *
+     * WEIGHT 5.0, against the sledgehammer's 6.0: a spike maul's head is
+     * narrow where a sledge's is a block, and the handle is the same length.
+     * It is not a lighter tool by favour, it is a lighter tool.
+     ***********************************************************************/
+    /*******************************************************************
+     * IT IS A WEAPON, AND ITS NUMBERS ARE VANILLA'S OWN (owner, 2026-09-05).
+     * A five-kilo steel head on a ninety-centimetre handle that cannot be
+     * swung is as odd as one that cannot drive a nail, so it is `base:weapon`,
+     * `base:blunt` (long blunt, two-handed -- NOT `base:smallblunt`, which is
+     * ClubHammer's class: a 2 kg one-hander).
+     *
+     * THE HANDLING IS COPIED FROM `RailroadSpikePuller` AND THAT IS THE WHOLE
+     * ARGUMENT. Vanilla already balanced a two-handed railroad hand tool as a
+     * weapon -- KnockdownMod 3.0, Swingtime 2.0, MaxHitcount 3 -- while doing
+     * `DoorDamage = 10` against the sledge's 40. That one number is the same
+     * distinction this item exists for, drawn by TIS rather than by us: full
+     * weapon, no shortcut through anybody's wall. Deviating from a
+     * vanilla-authored answer without a reason would be worse than matching
+     * it, so the weight (5.0: a maul's face is narrow where a sledge's is a
+     * block), the sprite -- and the DAMAGE -- are the only things changed.
+     *
+     * THE DAMAGE IS `Base.StoneMaul`'s, NOT THE PULLER'S: 1.5/2.0, DOWN FROM
+     * 2.0/3.0 (owner, 2026-09-11). NOTE this file is read by the engine's
+     * script parser and every other byte in it is ASCII, so the report is
+     * paraphrased rather than quoted in its own language; the verbatim
+     * Russian is in docs/ROADMAP.md, which is a document.
+     *
+     * WHY: the puller's 2.0/3.0 is the sledgehammer's, i.e. the CEILING of
+     * the game's damage scale, and copying the puller quietly imported a
+     * balance assumption we had already broken. The puller is loot a player
+     * has to find; OUR maul is GUARANTEED -- one in the Muldraugh depot kit,
+     * always, at a place the notebook names. It is the sledgehammer-tag
+     * argument one field along: refusing to hand every world a free
+     * wall-breaker and then handing it a top-club blunt weapon off the same
+     * shelf is refusing the letter of a balance change while shipping its
+     * spirit.
+     *
+     * AND "THE CEILING" IS LITERAL, MEASURED IN THE ENGINE'S OWN TERMS. The
+     * inventory tooltip shows NO NUMBER for damage at all -- only a bar, and
+     * that bar is `(MinDamage + MaxDamage) / 5.0` (HandWeapon.java:298-305,
+     * setLabel + setProgress, no setValue). 2.0/3.0 sums to exactly 5.0, so
+     * it filled the bar dead-on; of 409 vanilla weapons only THIRTEEN fill
+     * it, twelve of them sitting on exactly 2.0/3.0 (the sledges, the
+     * machetes, Sword, both pullers, two kettle maces, BlockMaul) plus the
+     * Katana at 8.0/8.0. So a player reading that bar was reading it right.
+     *
+     * WHY STONEMAUL AND NOT A HANDLE. `Base.LongHandle` ("Large Handle")
+     * was the first answer and is 0.5/0.9 -- bar 28 %, BELOW a baseball bat
+     * and below a plain Hammer, which is not what five kilos of steel on a
+     * ninety-centimetre haft does to a skull. `Base.StoneMaul` is vanilla's
+     * own improvised heavy maul, 1.5/2.0 -- bar 70 %, plainly heavy and
+     * plainly not the best weapon in the county, which is the whole shape of
+     * the decision. Its HANDLING is already ours: AlwaysKnockdown,
+     * KnockdownMod 3.0, MaxHitcount 3, all shared with the puller -- so a
+     * five kilo head still puts a body on the ground, it just no longer
+     * opens it. DO NOT "restore" the damage to the puller's out of tidiness:
+     * the deviation is the decision, and a suite test pins it against the
+     * vanilla item file.
+     *
+     * IN HAND IT IS VANILLA'S SLEDGEHAMMER MESH (`weapons/2handed/SledgeHammer`
+     * via the `SledgeHammer` model script). Naming an asset the game already
+     * ships is not redistributing it, and at character scale the two silhouettes
+     * are the same object -- long handle, steel head across it. The INVENTORY
+     * icon is ours and narrow-headed, which is where a player tells them apart.
+     *
+     * THE TAGS ARE THE POINT OF THE ITEM AND `base:sledgehammer` IS NOT AMONG
+     * THEM. `base:hammer` (197 recipe inputs plus building) and
+     * `base:clubhammer` (51, masonry and chisel work) are common tools -- a
+     * vanilla hammer turns up in 27.8 % of tool-store containers and a club
+     * hammer in 42.3 % of masonry crates -- so granting them takes nothing from
+     * anybody. `base:sledgehammer` is a 0.27 % item BECAUSE it is vanilla's gate
+     * on demolishing structures (ISDestroyStuffAction:8), and one word here
+     * would put back the balance change this item was created instead of.
+     * Note `WeaponSprite = SledgeHammer` contains that word and is not that
+     * tag: the suite reads the Tags LINE, not the block.
+     *
+     * AND NOT `base:heavyitem` EITHER (run 4, 2026-10-21, finding #7). That
+     * tag is what makes a GENERATOR heavy: InventoryItem.isForceDropHeavyItem
+     * answers true for it, and vanilla then drops the item on the floor
+     * whenever the hands change (ISUnequipAction:complete, ISHotbar,
+     * ISEquippedItem) and routes an equip through ISEquipHeavyItem -- which,
+     * for an item already in one hand, queues the unequip that drops it and
+     * then indexes its (now nil) container: `ISEquipHeavyItem.lua:63:
+     * DoRemoveItem of non-table` on the server. Vanilla's own Sledgehammer
+     * (6.0 kg) does not carry it; a five kilo maul is a weapon, not a
+     * generator. The frog and the jack (30 / 25 kg) keep it.
+     *******************************************************************/
+    item RR_SpikeMaul
+    {
+        DisplayCategory = ToolWeapon,
+        ItemType = base:weapon,
+        Weight = 5.0,
+        Icon = RR_SpikeMaul,
+        Tooltip = Tooltip_item_RR_SpikeMaul,
+        AlwaysKnockdown = true,
+        AttachmentType = BigBlade,
+        BaseSpeed = 0.9,
+        BreakSound = CrowbarBreak,
+        CantAttackWithLowestEndurance = true,
+        Categories = base:blunt,
+        ConditionLowerChanceOneIn = 40,
+        ConditionMax = 10,
+        CritDmgMultiplier = 2.0,
+        DoorDamage = 10,
+        DoorHitSound = SledgehammerHit,
+        DropSound = SledgehammerDrop,
+        EnduranceMod = 4.0,
+        HitFloorSound = SledgehammerHit,
+        HitSound = SledgehammerHit,
+        IdleAnim = Idle_Weapon2,
+        KnockBackOnNoDeath = true,
+        KnockdownMod = 3.0,
+        MaxDamage = 2.0,
+        MaxHitcount = 3,
+        MaxRange = 1.35,
+        MetalValue = 100.0,
+        MinAngle = 0.8,
+        MinDamage = 1.5,
+        MinRange = 0.7,
+        MinimumSwingtime = 4.0,
+        PushBackMod = 1.0,
+        RequiresEquippedBothHands = true,
+        RunAnim = Run_Weapon2,
+        SplatBloodOnNoDeath = false,
+        SplatNumber = 3,
+        SubCategory = Swinging,
+        SwingAmountBeforeImpact = 0.04,
+        SwingAnim = Heavy,
+        SwingSound = SledgehammerSwing,
+        Swingtime = 2.0,
+        TreeDamage = 5,
+        TwoHandWeapon = true,
+        WeaponLength = 0.65,
+        WeaponSprite = SledgeHammer,
+        Tags = base:hammer;base:clubhammer;base:hasmetal;base:repairwithglue;base:repairwithtape,
+    }
+}

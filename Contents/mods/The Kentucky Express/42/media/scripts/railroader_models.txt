@@ -1,0 +1,296 @@
+module Base
+{
+    /* Railroader placeholder visual (Task 1.A-art).
+       A SKINNED (static=false) model — the animal render path goes through the
+       skinned AnimatedModel pipeline, so a static/rigid model draws BLANK
+       (skinningData is null; proven in-game, see docs/ENGINE_NOTES.md). This
+       points at a self-contained skinned mesh built by the retopo pipeline:
+         - mesh:    42/media/models_X/Railroader/RR_LocoBody.fbx  (the carbody,
+                    rigged to ONE bone named Bip01, whole mesh weighted 1.0 to it;
+                    cut from the merged loco by tools/split_trucks.py, which also
+                    emits RR_Truck.fbx -- see RR_LocoTruck below).
+         - texture: 42/media/textures/RR_LocoTest.png
+       The mesh carries its OWN skeleton, so NO `animationsMesh` line is needed
+       (ModelMesh: static=false + no animationsMesh -> mesh uses itself as the
+       rig). Reusing animset="cow" only drives an AnimationPlayer; clips that
+       target cow bones we don't have simply no-op -> the box stays at bind pose.
+
+       Scale math (see ModelScript.java): rendered = scale * coreScale(1.5).
+       undoCoreScale multiplies `scale` by 2/3, cancelling the 1.5 -> the box
+       renders at the size you authored in Blender (1 Blender meter ~= 1 tile).
+       Start at scale=1.0; expect 1-2 tuning passes on size/orientation. */
+    /* shader = rr_loco (42/media/shaders/rr_loco.vert + .frag), NOT vanilla animalEffect.
+       The vertex stage is a faithful copy of animalEffect.vert; the FRAGMENT stage adds the
+       one thing PZ will not give a non-vehicle model -- SELF-ILLUMINATION. The twin
+       headlight lenses are painted onto the loco's own texture in key magenta, and
+       rr_loco.frag renders any magenta texel full-bright, ignoring the world lighting. That
+       is the only way to have a headlight that is actually bright at night: animalEffect
+       hard-clamps a lit model to its own albedo, and the vehicle emissive path
+       (TextureLights) is a VehicleModelInstance field we cannot reach.
+       WHAT is lit is chosen by swapping the texture from Lua (RR_LightsRender):
+       RR_LocoTest (nothing -- a flat battery) / RR_LocoTest_boards (the number boards) /
+       RR_LocoTest_bright (the boards AND both sealed beams). The number boards joined the
+       lenses on 2026-08-26 and spent the third slot, which is why the headlight's DIM
+       position no longer exists. Since 2026-10-16 the boards and bright skins each have a
+       _cab twin with the cab glass lit while the dome burns (tools/make_cab_windows.py). */
+    /* SINCE TASK 3.C THIS IS THE CARBODY ALONE -- the trucks left it and became their own
+       entities (RR_LocoTruck below), so the mesh is Railroader/RR_LocoBody and the file
+       Railroader/RR_LocoTest.fbx is gone. The NAME stays RR_LocoTest because it is also the
+       skin name: the animal breed, the three light variants and both texture paths are keyed
+       on it (RR_LocoDefinitions, RR_LightsRender, tools/retopo/install_model.py), and
+       renaming the model would have renamed the texture with it for no gain. */
+    model RR_LocoTest
+    {
+        mesh          = Railroader/RR_LocoBody,
+        texture       = RR_LocoTest,
+        shader        = rr_loco,
+        static        = false,
+        scale         = 0.01,
+        undoCoreScale = true,
+        cullFace      = NONE,
+    }
+
+    /* The TRUCK (bogie), Task 3.C. ONE mesh, rendered TWICE -- the two trucks of a GP7 are
+       the same part, and tools/split_trucks.py proves it every time it runs (it refuses to
+       cut unless the second truck is the first one translated, to 1e-4 m). Each copy is its
+       own rr_truck IsoAnimal, pinned per tick at its own point on the rail with its own
+       heading, which is the only way a sub-part of a skinned model can move in B42: Lua
+       cannot touch a bone (docs/ENGINE_NOTES.md).
+
+       2026-10-25 (owner): THE MESH IS THE ARTIST'S EMD TRUCK (DrewGoodOne, docs/Models/EMDBogey.rar),
+       built by tools/make_loco_truck.py with its own texture RR_LocoTruck.png; split_trucks.py
+       no longer installs the cut-out truck. The paragraph below is the old truck's record.
+
+       texture = RR_LocoTest -- THE SAME ATLAS as the carbody, not a copy. The mesh was cut
+       out of the finished, baked loco, so its UVs already point into that atlas; a second
+       texture would be 4 MB to show the same texels. The engine loads the file once and both
+       models sample it.
+
+       shader = rr_truck, not rr_loco: same lighting, no headlight key (no lens lives on a
+       truck), plus the depth knob that exists in case the near truck sorts in front of the
+       body it belongs under. See 42/media/shaders/rr_truck.vert.
+
+       static = false for the same reason as the loco -- a rigid model draws BLANK on the
+       animal render path, which is what RR_ColliderBlank below exploits and what this must
+       avoid. scale/undoCoreScale are the loco's, so both models take the animal render scale
+       (1.5 * getAnimalSize()) identically and the truck cannot end up a different size from
+       the body it sits under. */
+    model RR_LocoTruck
+    {
+        mesh          = Railroader/RR_Truck,
+        texture       = RR_LocoTruck,
+        shader        = rr_truck,
+        static        = false,
+        scale         = 0.01,
+        undoCoreScale = true,
+        cullFace      = NONE,
+    }
+
+    /* The FRAME (sills, walkway deck, fuel tank, pilots, steps), 2026-09-25. Drawn ONLY while
+       a player stands behind a standing locomotive and her carbody is cut away
+       (RR_CutawayClient) -- the body keeps every triangle it has and this is an EXTRA model on
+       the body's own origin, cut by tools/split_loco_frame.py out of RR_LocoBody. Same atlas,
+       so no texture. shader = rr_car: rr_truck's lighting with the dithered alpha, so it
+       dissolves in as the body dissolves out. */
+    /* Her two COUPLERS (knuckle + shank), 2026-09-27. Cut out of the carbody by
+       tools/split_trucks.py so that, like a car's, they can fade out where the train kinks
+       over a node (RR_ConsistPose) instead of standing in the air past the car's faded one.
+       ONE mesh, drawn twice by RR_Trucks: the front as is, the rear turned 180 degrees
+       (the splitter proves the rear is the front's half-turn). Origin on the knuckle's inner
+       end at the pilot face, mesh -Y outward. Same atlas as the body, so no texture; shader
+       rr_truck, as a car's coupler (it fades through alpha).
+       2026-10-07 (owner): the MESH IS THE CAR'S NOW -- the boxcar's coupler, rebuilt by
+       tools/make_loco_coupler.py with its knuckle face where hers was, and its texture copied
+       as RR_LocoCoupler.png (the RR_BX40* set is dev-only and the packer refuses it). */
+    model RR_LocoCoupler
+    {
+        mesh          = Railroader/RR_LocoCoupler,
+        texture       = RR_LocoCoupler,
+        shader        = rr_truck,
+        static        = false,
+        scale         = 0.01,
+        undoCoreScale = true,
+        cullFace      = NONE,
+    }
+
+    /* Task 3.H W0 (2026-11-01): her cab's inside and its two doors, from the artist's set
+       (docs/3d/RR_LocoCAB.rar, tools/make_loco_cab.py), each its own animal (rr_lcabint,
+       rr_ldoorf, rr_ldoorr; RR_Trucks poses them rigid on her body). Their own texture: a model
+       carries one material and her atlas is full. */
+    model RR_LocoCabInt
+    {
+        mesh          = Railroader/RR_LocoCabInt,
+        texture       = RR_LocoInt,
+        shader        = rr_truck,
+        static        = false,
+        scale         = 0.01,
+        undoCoreScale = true,
+        cullFace      = NONE,
+    }
+
+    model RR_LocoDoorF
+    {
+        mesh          = Railroader/RR_LocoDoorF,
+        texture       = RR_LocoInt,
+        shader        = rr_truck,
+        static        = false,
+        scale         = 0.01,
+        undoCoreScale = true,
+        cullFace      = NONE,
+    }
+
+    model RR_LocoDoorR
+    {
+        mesh          = Railroader/RR_LocoDoorR,
+        texture       = RR_LocoInt,
+        shader        = rr_truck,
+        static        = false,
+        scale         = 0.01,
+        undoCoreScale = true,
+        cullFace      = NONE,
+    }
+
+    /* Task 3.H W3 (2026-11-02): a BROKEN cab door in iso -- a black plate in the doorway's shape just
+       outside her painted door (rr_lgapf / rr_lgapr, RR_Trucks.GAP_PARTS; tools/make_glow_panes.py
+       doorgap). Shrunk and lowered like the cab parts; one flat colour. */
+    model RR_LocoGapF
+    {
+        mesh          = Railroader/RR_LocoGapF,
+        texture       = RR_LocoGap,
+        shader        = rr_truck,
+        static        = false,
+        scale         = 0.01,
+        undoCoreScale = true,
+        cullFace      = NONE,
+    }
+
+    model RR_LocoGapR
+    {
+        mesh          = Railroader/RR_LocoGapR,
+        texture       = RR_LocoGap,
+        shader        = rr_truck,
+        static        = false,
+        scale         = 0.01,
+        undoCoreScale = true,
+        cullFace      = NONE,
+    }
+
+    /* 2026-11-02: the engineer's swivel seat (cushion, post, back, two uprights) cut out of
+       RR_LocoCabInt by make_loco_cab.py, origin on the post (rr_lseate; RR_Trucks turns it round
+       with the reverser). */
+    model RR_LocoSeatE
+    {
+        mesh          = Railroader/RR_LocoSeatE,
+        texture       = RR_LocoInt,
+        shader        = rr_truck,
+        static        = false,
+        scale         = 0.01,
+        undoCoreScale = true,
+        cullFace      = NONE,
+    }
+
+    /* Task 3.G item 1: her carbody cut in four across its length (tools/split_loco_body.py), each
+       piece its own animal (rr_lbody1..4, RR_BodyPieces) so a 3D renderer that draws a model by
+       its ORIGIN keeps the part in view. Same atlas, same shader as the body. Drawn only under a
+       3D renderer (RR.View.caps().splitBody); under iso the whole body is drawn.
+       THE MESHES ARE SHRUNK TEN TIMES IN THEIR VERTICES (split_loco_body.py MESH_SHRINK) AND THE ANIMAL
+       IS SIZE 7 (RR_LocoPieceDefinitions): the same drawn size, but Viewpoint culls a character by a
+       bounds sphere of radius 1.3 * its size (ModelCapture -> ModelPass.frustum.testSphere) -- a man's
+       size on a 5-tile piece otherwise. Not in `scale` here: that came out giant (2026-10-30). */
+    model RR_LocoPiece1
+    {
+        mesh          = Railroader/RR_LocoPiece1,
+        texture       = RR_LocoTest,
+        shader        = rr_loco,
+        static        = false,
+        scale         = 0.01,
+        undoCoreScale = true,
+        cullFace      = NONE,
+    }
+
+    model RR_LocoPiece2
+    {
+        mesh          = Railroader/RR_LocoPiece2,
+        texture       = RR_LocoTest,
+        shader        = rr_loco,
+        static        = false,
+        scale         = 0.01,
+        undoCoreScale = true,
+        cullFace      = NONE,
+    }
+
+    model RR_LocoPiece3
+    {
+        mesh          = Railroader/RR_LocoPiece3,
+        texture       = RR_LocoTest,
+        shader        = rr_loco,
+        static        = false,
+        scale         = 0.01,
+        undoCoreScale = true,
+        cullFace      = NONE,
+    }
+
+    model RR_LocoPiece4
+    {
+        mesh          = Railroader/RR_LocoPiece4,
+        texture       = RR_LocoTest,
+        shader        = rr_loco,
+        static        = false,
+        scale         = 0.01,
+        undoCoreScale = true,
+        cullFace      = NONE,
+    }
+
+    /* The carrier's headless mesh while the pieces draw her (rr_loco.bodyModelHeadless): one
+       millimetre triangle under the deck. Skinned like every animal model (a static one draws
+       blank on the animal path in iso, but nobody has asked a 3D renderer). Its OWN file: the
+       mesh cache is by path (RR_ColliderBlank's lesson). */
+    model RR_LocoHidden
+    {
+        mesh          = Railroader/RR_LocoHidden,
+        texture       = RR_LocoTest,
+        shader        = rr_loco,
+        static        = false,
+        scale         = 0.01,
+        undoCoreScale = true,
+        cullFace      = NONE,
+    }
+
+    model RR_LocoFrame
+    {
+        mesh          = Railroader/RR_LocoFrame,
+        texture       = RR_LocoTest,
+        shader        = rr_car,
+        static        = false,
+        scale         = 0.01,
+        undoCoreScale = true,
+        cullFace      = NONE,
+    }
+
+    /* Collider segment model. Deliberately static=true: on the animal render path
+       a static/rigid model draws BLANK (skinningData is null; see above + ENGINE_
+       NOTES). We WANT that -- the collider segments (rr_collider) must be invisible
+       but still collide (collision uses width, not the model). This is admin/debug-
+       proof (unlike setInvisible, which the debug player still renders).
+       IMPORTANT: uses its OWN mesh FILE (RR_ColliderSeg.fbx), NOT the loco mesh.
+       MeshAssetManager caches a ModelMesh by PATH regardless of the static flag, so
+       pointing this static model at RR_LocoTest loaded the SHARED loco mesh without
+       skinning -> the visible loco went blank too. A separate file = separate cache
+       entry = no interference. (It never renders; it just needs to exist.)
+       Since v1.0.1 that file is a MINIMAL CUBE (18 KB). It used to be a byte-identical
+       copy of the 2.49 MB loco mesh -- 2.47 MB shipped to every subscriber to draw
+       nothing at all. Structure is deliberately unchanged (FBX 7400, one mesh, one
+       material, one bone named Bip01), so the importer builds the same node graph.
+       DO NOT "dedupe" this back onto RR_LocoTest: identical CONTENT was never the
+       point, a distinct PATH is. */
+    model RR_ColliderBlank
+    {
+        mesh          = Railroader/RR_ColliderSeg,
+        texture       = RR_LocoTest,
+        shader        = animalEffect,
+        static        = true,
+        scale         = 0.01,
+        undoCoreScale = true,
+        cullFace      = NONE,
+    }
+}

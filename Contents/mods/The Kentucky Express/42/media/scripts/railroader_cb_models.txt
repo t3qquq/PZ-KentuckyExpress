@@ -1,0 +1,168 @@
+module Base
+{
+    /* THE CABOOSE -- Task 3.F, phase 1 (2026-10-08, ROLLING_STOCK_DESIGN part XVI): the artist's
+       first delivery (docs/cars/Caboose/CB.rar), built by tools/make_caboose.py.
+
+       A DEV SET. This file, RR_CBDefinitions.lua, RR_KindCB.lua, every RR_CB*.fbx in
+       42/media/models_X/Railroader/ and both copies of RR_CB.png are one set, and
+       pack_workshop.ps1 and tools/make_handout_zip.py refuse to stage while any of it is in 42/.
+       It also leans on the boxcar's dev set: its trucks and couplers are RR_BX40_Truck/_Coupler.
+
+       Three rows ride (the kind car_cb: the closed body and the two HINGED end doors, each
+       door's mesh origin on its hinge -- fixed and closed in phase 1) and six are the cut-away /
+       inside set (RR_CBS_*, one origin), drawn from phase 3.
+
+       Settings are the boxcar's for the same reasons: shader rr_car (rr_truck with a dithered
+       alpha so walls dissolve), static = false (a rigid model draws BLANK on the animal path),
+       scale 0.01 + undoCoreScale (one Blender metre = 1.05 tiles at size 0.7), cullFace NONE
+       (the inner walls are single planes facing inward). A NEW ROW NEEDS A GAME RESTART. */
+
+    /* the closed body has its OWN shader, rr_cb = rr_car + the LIT WINDOWS (2026-10-15): its
+       skin is swapped to RR_CB_lit while the cabin light burns, and rr_cb lights the magenta
+       glass in it (RR_CaboosePowerClient.applySkin). Every other row stays on rr_car. */
+    model RR_CB_Body
+    {
+        mesh          = Railroader/RR_CB_Body,
+        texture       = RR_CB,
+        shader        = rr_cb,
+        static        = false,
+        scale         = 0.01,
+        undoCoreScale = true,
+        cullFace      = NONE,
+    }
+
+    model RR_CB_FDoor
+    {
+        mesh          = Railroader/RR_CB_FDoor,
+        texture       = RR_CB,
+        shader        = rr_car,
+        static        = false,
+        scale         = 0.01,
+        undoCoreScale = true,
+        cullFace      = NONE,
+    }
+
+    model RR_CB_RDoor
+    {
+        mesh          = Railroader/RR_CB_RDoor,
+        texture       = RR_CB,
+        shader        = rr_car,
+        static        = false,
+        scale         = 0.01,
+        undoCoreScale = true,
+        cullFace      = NONE,
+    }
+
+    model RR_CBS_Floor
+    {
+        mesh          = Railroader/RR_CBS_Floor,
+        texture       = RR_CB,
+        shader        = rr_car,
+        static        = false,
+        scale         = 0.01,
+        undoCoreScale = true,
+        cullFace      = NONE,
+    }
+
+    model RR_CBS_Shell
+    {
+        mesh          = Railroader/RR_CBS_Shell,
+        texture       = RR_CB,
+        shader        = rr_car,
+        static        = false,
+        scale         = 0.01,
+        undoCoreScale = true,
+        cullFace      = NONE,
+    }
+
+    model RR_CBS_Left
+    {
+        mesh          = Railroader/RR_CBS_Left,
+        texture       = RR_CB,
+        shader        = rr_car,
+        static        = false,
+        scale         = 0.01,
+        undoCoreScale = true,
+        cullFace      = NONE,
+    }
+
+    model RR_CBS_Right
+    {
+        mesh          = Railroader/RR_CBS_Right,
+        texture       = RR_CB,
+        shader        = rr_car,
+        static        = false,
+        scale         = 0.01,
+        undoCoreScale = true,
+        cullFace      = NONE,
+    }
+
+    model RR_CBS_Front
+    {
+        mesh          = Railroader/RR_CBS_Front,
+        texture       = RR_CB,
+        shader        = rr_car,
+        static        = false,
+        scale         = 0.01,
+        undoCoreScale = true,
+        cullFace      = NONE,
+    }
+
+    model RR_CBS_Rear
+    {
+        mesh          = Railroader/RR_CBS_Rear,
+        texture       = RR_CB,
+        shader        = rr_car,
+        static        = false,
+        scale         = 0.01,
+        undoCoreScale = true,
+        cullFace      = NONE,
+    }
+
+    /* THE CONTOURS (2026-10-10): thin bars outlining a tall cabinet dissolved with its wall and an
+       open end doorway, seen from inside -- inside-set parts (RR_KindCB INTERIOR_PARTS `line` /
+       `lineDoor`), drawn in the world pass so they cannot jiggle against the car. */
+    model RR_CBS_CabNLine
+    {
+        mesh          = Railroader/RR_CBS_CabNLine,
+        texture       = RR_CB,
+        shader        = rr_car,
+        static        = false,
+        scale         = 0.01,
+        undoCoreScale = true,
+        cullFace      = NONE,
+    }
+
+    model RR_CBS_CabPLine
+    {
+        mesh          = Railroader/RR_CBS_CabPLine,
+        texture       = RR_CB,
+        shader        = rr_car,
+        static        = false,
+        scale         = 0.01,
+        undoCoreScale = true,
+        cullFace      = NONE,
+    }
+
+    model RR_CBS_FDoorLine
+    {
+        mesh          = Railroader/RR_CBS_FDoorLine,
+        texture       = RR_CB,
+        shader        = rr_car,
+        static        = false,
+        scale         = 0.01,
+        undoCoreScale = true,
+        cullFace      = NONE,
+    }
+
+    model RR_CBS_RDoorLine
+    {
+        mesh          = Railroader/RR_CBS_RDoorLine,
+        texture       = RR_CB,
+        shader        = rr_car,
+        static        = false,
+        scale         = 0.01,
+        undoCoreScale = true,
+        cullFace      = NONE,
+    }
+}

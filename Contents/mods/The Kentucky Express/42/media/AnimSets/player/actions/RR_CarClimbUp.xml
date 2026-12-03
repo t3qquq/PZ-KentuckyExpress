@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Railroader: climbing up onto a car's doorway sill (RR_CarClimbAction, first half).
+     Vanilla's window-climb start clip, played as a timed action's anim. -->
+<animNode>
+	<m_Name>RR_CarClimbUp</m_Name>
+	<m_AnimName>Bob_ClimbWindowStart</m_AnimName>
+	<m_Looped>false</m_Looped>
+	<m_BlendTime>0.20</m_BlendTime>
+	<m_SpeedScale>0.96</m_SpeedScale>
+	<m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+	<m_Conditions x_name="7e1c2a40-6b1f-4d57-9f0a-5a1d8c3e2b01">
+		<m_Name>PerformingAction</m_Name>
+		<m_Type>STRING</m_Type>
+		<m_Value>RR_CarClimbUp</m_Value>
+	</m_Conditions>
+	<m_Events x_name="7e1c2a40-6b1f-4d57-9f0a-5a1d8c3e2b02">
+		<m_EventName>PlaySound</m_EventName>
+		<m_Time>Start</m_Time>
+		<m_ParameterValue>ClimbThroughWindow</m_ParameterValue>
+	</m_Events>
+	<m_Events x_name="7e1c2a40-6b1f-4d57-9f0a-5a1d8c3e2b03">
+		<m_EventName>PlayerVoiceSound</m_EventName>
+		<m_Time>Start</m_Time>
+		<m_ParameterValue>ClimbWindow</m_ParameterValue>
+	</m_Events>
+	<!-- the end of the start clip = through the opening, at sill height: RR_CarClimbAction
+	     reads this and snaps him onto the deck (vanilla's own pattern: ClimbWindowStarted) -->
+	<m_Events x_name="7e1c2a40-6b1f-4d57-9f0a-5a1d8c3e2b04">
+		<m_EventName>SetVariable</m_EventName>
+		<m_Time>End</m_Time>
+		<m_ParameterValue>RR_CarClimbUpDone=true</m_ParameterValue>
+	</m_Events>
+</animNode>
