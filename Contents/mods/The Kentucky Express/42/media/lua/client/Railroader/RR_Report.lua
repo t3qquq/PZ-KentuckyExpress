@@ -62,7 +62,7 @@ RR = RR or {}
 
 local Report = {}
 
-Report.MOD_ID = "Railroader"
+Report.MOD_ID = "KentuckyExpress"
 
 --------------------------------------------------------------------------
 -- The registry. `mod` is the name under RR, `fn` the function on it. Order is the
