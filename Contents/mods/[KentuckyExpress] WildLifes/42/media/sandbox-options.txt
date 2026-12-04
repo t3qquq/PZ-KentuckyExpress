@@ -1,5 +1,13 @@
 VERSION = 1,
 
+option BearMod.Divider_Bear
+{
+	type = boolean,
+	default = false,
+	page = BearMod,
+	translation = BearMod_Divider_Bear,
+}
+
 option BearMod.Enabled
 {
 	type = boolean,
@@ -42,13 +50,21 @@ option BearMod.AdminTestSpawn
 	translation = BearMod_AdminTestSpawn,
 }
 
+option BearMod.Divider_WolfSpawn
+{
+	type = boolean,
+	default = false,
+	page = BearMod,
+	translation = BearMod_Divider_WolfSpawn,
+}
+
 option WolfPredator.Preset
 {
     type = enum,
     numValues = 4,
     valueTranslation = WolfPredator_Preset,
     default = 1,
-    page = WolfPredator,
+    page = BearMod,
     translation = WolfPredator_Preset,
 }
 
@@ -56,7 +72,7 @@ option WolfPredator.Enabled
 {
     type = boolean,
     default = true,
-    page = WolfPredator,
+    page = BearMod,
     translation = WolfPredator_Enabled,
 }
 
@@ -64,7 +80,7 @@ option WolfPredator.AutoSpawn
 {
     type = boolean,
     default = true,
-    page = WolfPredator,
+    page = BearMod,
     translation = WolfPredator_AutoSpawn,
 }
 
@@ -74,7 +90,7 @@ option WolfPredator.SpawnChance
     min = 0.0,
     max = 100.0,
     default = 12.0,
-    page = WolfPredator,
+    page = BearMod,
     translation = WolfPredator_SpawnChance,
 }
 
@@ -84,7 +100,7 @@ option WolfPredator.SpawnCooldownMinutes
     min = 1,
     max = 240,
     default = 60,
-    page = WolfPredator,
+    page = BearMod,
     translation = WolfPredator_SpawnCooldownMinutes,
 }
 
@@ -94,7 +110,7 @@ option WolfPredator.PackMin
     min = 1,
     max = 8,
     default = 1,
-    page = WolfPredator,
+    page = BearMod,
     translation = WolfPredator_PackMin,
 }
 
@@ -104,7 +120,7 @@ option WolfPredator.PackMax
     min = 1,
     max = 12,
     default = 2,
-    page = WolfPredator,
+    page = BearMod,
     translation = WolfPredator_PackMax,
 }
 
@@ -114,7 +130,7 @@ option WolfPredator.MaxWolvesGlobal
     min = 0,
     max = 1000,
     default = 10,
-    page = WolfPredator,
+    page = BearMod,
     translation = WolfPredator_MaxWolvesGlobal,
 }
 
@@ -124,8 +140,16 @@ option WolfPredator.MaxWolvesPerCell
     min = 0,
     max = 300,
     default = 2,
-    page = WolfPredator,
+    page = BearMod,
     translation = WolfPredator_MaxWolvesPerCell,
+}
+
+option BearMod.Divider_WolfSense
+{
+	type = boolean,
+	default = false,
+	page = BearMod,
+	translation = BearMod_Divider_WolfSense,
 }
 
 option WolfPredator.DetectionRadius
@@ -134,7 +158,7 @@ option WolfPredator.DetectionRadius
     min = 2.0,
     max = 80.0,
     default = 20.0,
-    page = WolfPredator,
+    page = BearMod,
     translation = WolfPredator_DetectionRadius,
 }
 
@@ -144,7 +168,7 @@ option WolfPredator.PursuitRadius
     min = 1.0,
     max = 80.0,
     default = 6.0,
-    page = WolfPredator,
+    page = BearMod,
     translation = WolfPredator_PursuitRadius,
 }
 
@@ -154,7 +178,7 @@ option WolfPredator.LeashRadius
     min = 4.0,
     max = 120.0,
     default = 26.0,
-    page = WolfPredator,
+    page = BearMod,
     translation = WolfPredator_LeashRadius,
 }
 
@@ -164,8 +188,16 @@ option WolfPredator.PursuitSpeed
     min = 0.50,
     max = 2.60,
     default = 1.35,
-    page = WolfPredator,
+    page = BearMod,
     translation = WolfPredator_PursuitSpeed,
+}
+
+option BearMod.Divider_WolfAttack
+{
+	type = boolean,
+	default = false,
+	page = BearMod,
+	translation = BearMod_Divider_WolfAttack,
 }
 
 option WolfPredator.AttackRange
@@ -174,7 +206,7 @@ option WolfPredator.AttackRange
     min = 0.45,
     max = 2.50,
     default = 0.85,
-    page = WolfPredator,
+    page = BearMod,
     translation = WolfPredator_AttackRange,
 }
 
@@ -184,7 +216,7 @@ option WolfPredator.AttackCooldownMs
     min = 500,
     max = 6000,
     default = 1450,
-    page = WolfPredator,
+    page = BearMod,
     translation = WolfPredator_AttackCooldownMs,
 }
 
@@ -194,7 +226,7 @@ option WolfPredator.AttackWindupMs
     min = 0,
     max = 1000,
     default = 650,
-    page = WolfPredator,
+    page = BearMod,
     translation = WolfPredator_AttackWindupMs,
 }
 
@@ -204,7 +236,7 @@ option WolfPredator.BiteDamage
     min = 0.0,
     max = 50.0,
     default = 8.0,
-    page = WolfPredator,
+    page = BearMod,
     translation = WolfPredator_BiteDamage,
 }
 
@@ -214,7 +246,7 @@ option WolfPredator.BiteMissChance
     min = 0.0,
     max = 100.0,
     default = 75.0,
-    page = WolfPredator,
+    page = BearMod,
     translation = WolfPredator_BiteMissChance,
 }
 
@@ -224,7 +256,7 @@ option WolfPredator.BiteWoundChance
     min = 0.0,
     max = 100.0,
     default = 45.0,
-    page = WolfPredator,
+    page = BearMod,
     translation = WolfPredator_BiteWoundChance,
 }
 
@@ -234,7 +266,7 @@ option WolfPredator.DeepWoundChance
     min = 0.0,
     max = 100.0,
     default = 10.0,
-    page = WolfPredator,
+    page = BearMod,
     translation = WolfPredator_DeepWoundChance,
 }
 
@@ -244,7 +276,7 @@ option WolfPredator.LacerationWoundChance
     min = 0.0,
     max = 100.0,
     default = 20.0,
-    page = WolfPredator,
+    page = BearMod,
     translation = WolfPredator_LacerationWoundChance,
 }
 
@@ -254,15 +286,23 @@ option WolfPredator.WolfMeatHungerPercent
     min = 5.0,
     max = 80.0,
     default = 30.0,
-    page = WolfPredator,
+    page = BearMod,
     translation = WolfPredator_WolfMeatHungerPercent,
+}
+
+option BearMod.Divider_WolfFlee
+{
+	type = boolean,
+	default = false,
+	page = BearMod,
+	translation = BearMod_Divider_WolfFlee,
 }
 
 option WolfPredator.FleeOnShout
 {
     type = boolean,
     default = true,
-    page = WolfPredator,
+    page = BearMod,
     translation = WolfPredator_FleeOnShout,
 }
 
@@ -270,7 +310,7 @@ option WolfPredator.FleeOnLoudNoise
 {
     type = boolean,
     default = true,
-    page = WolfPredator,
+    page = BearMod,
     translation = WolfPredator_FleeOnLoudNoise,
 }
 
@@ -280,7 +320,7 @@ option WolfPredator.LoudNoiseMinRadius
     min = 1,
     max = 200,
     default = 20,
-    page = WolfPredator,
+    page = BearMod,
     translation = WolfPredator_LoudNoiseMinRadius,
 }
 
@@ -290,7 +330,7 @@ option WolfPredator.LoudNoiseFleeSeconds
     min = 1,
     max = 60,
     default = 9,
-    page = WolfPredator,
+    page = BearMod,
     translation = WolfPredator_LoudNoiseFleeSeconds,
 }
 
@@ -298,7 +338,7 @@ option WolfPredator.GunshotWounds
 {
     type = boolean,
     default = true,
-    page = WolfPredator,
+    page = BearMod,
     translation = WolfPredator_GunshotWounds,
 }
 
@@ -308,7 +348,7 @@ option WolfPredator.GunshotWoundSurvivalChance
     min = 0,
     max = 100,
     default = 65,
-    page = WolfPredator,
+    page = BearMod,
     translation = WolfPredator_GunshotWoundSurvivalChance,
 }
 
@@ -318,10 +358,18 @@ option WolfPredator.GunshotWoundDurationSeconds
     min = 10,
     max = 300,
     default = 70,
-    page = WolfPredator,
+    page = BearMod,
     translation = WolfPredator_GunshotWoundDurationSeconds,
 }
 
+
+option BearMod.Divider_WolfSpawnPlace
+{
+	type = boolean,
+	default = false,
+	page = BearMod,
+	translation = BearMod_Divider_WolfSpawnPlace,
+}
 
 option WolfPredator.MinSpawnDistanceFromPlayers
 {
@@ -329,7 +377,7 @@ option WolfPredator.MinSpawnDistanceFromPlayers
     min = 0.0,
     max = 80.0,
     default = 10.0,
-    page = WolfPredator,
+    page = BearMod,
     translation = WolfPredator_MinSpawnDistanceFromPlayers,
 }
 
@@ -337,7 +385,7 @@ option WolfPredator.AvoidSafehouses
 {
     type = boolean,
     default = true,
-    page = WolfPredator,
+    page = BearMod,
     translation = WolfPredator_AvoidSafehouses,
 }
 
@@ -347,8 +395,16 @@ option WolfPredator.SafehouseBuffer
     min = 0,
     max = 150,
     default = 150,
-    page = WolfPredator,
+    page = BearMod,
     translation = WolfPredator_SafehouseBuffer,
+}
+
+option BearMod.Divider_WolfTerritory
+{
+	type = boolean,
+	default = false,
+	page = BearMod,
+	translation = BearMod_Divider_WolfTerritory,
 }
 
 option WolfPredator.WanderRadius
@@ -357,7 +413,7 @@ option WolfPredator.WanderRadius
     min = 0.0,
     max = 80.0,
     default = 12.0,
-    page = WolfPredator,
+    page = BearMod,
     translation = WolfPredator_WanderRadius,
 }
 
@@ -367,7 +423,7 @@ option WolfPredator.WanderIntervalSeconds
     min = 3,
     max = 300,
     default = 18,
-    page = WolfPredator,
+    page = BearMod,
     translation = WolfPredator_WanderIntervalSeconds,
 }
 
@@ -377,7 +433,7 @@ option WolfPredator.AnimalStressRadius
     min = 0.0,
     max = 80.0,
     default = 12.0,
-    page = WolfPredator,
+    page = BearMod,
     translation = WolfPredator_AnimalStressRadius,
 }
 
@@ -387,7 +443,7 @@ option WolfPredator.AnimalStressTarget
     min = 0.0,
     max = 100.0,
     default = 75.0,
-    page = WolfPredator,
+    page = BearMod,
     translation = WolfPredator_AnimalStressTarget,
 }
 
@@ -397,16 +453,24 @@ option WolfPredator.AnimalStressIntervalSeconds
     min = 1,
     max = 120,
     default = 5,
-    page = WolfPredator,
+    page = BearMod,
     translation = WolfPredator_AnimalStressIntervalSeconds,
 }
 
+
+option BearMod.Divider_WolfRecovery
+{
+	type = boolean,
+	default = false,
+	page = BearMod,
+	translation = BearMod_Divider_WolfRecovery,
+}
 
 option WolfPredator.ZoneDepletionEnabled
 {
     type = boolean,
     default = true,
-    page = WolfPredator,
+    page = BearMod,
     translation = WolfPredator_ZoneDepletionEnabled,
 }
 
@@ -416,7 +480,7 @@ option WolfPredator.KillSuppressionPerWolf
     min = 0.0,
     max = 100.0,
     default = 35.0,
-    page = WolfPredator,
+    page = BearMod,
     translation = WolfPredator_KillSuppressionPerWolf,
 }
 
@@ -426,7 +490,7 @@ option WolfPredator.ZoneRecoveryHours
     min = 1.0,
     max = 720.0,
     default = 72.0,
-    page = WolfPredator,
+    page = BearMod,
     translation = WolfPredator_ZoneRecoveryHours,
 }
 
@@ -436,7 +500,7 @@ option WolfPredator.MinRepopulationSpawnFactor
     min = 0.0,
     max = 100.0,
     default = 10.0,
-    page = WolfPredator,
+    page = BearMod,
     translation = WolfPredator_MinRepopulationSpawnFactor,
 }
 
@@ -444,7 +508,7 @@ option WolfPredator.ReplenishAsPups
 {
     type = boolean,
     default = true,
-    page = WolfPredator,
+    page = BearMod,
     translation = WolfPredator_ReplenishAsPups,
 }
 
@@ -454,15 +518,23 @@ option WolfPredator.ReplenishPupChance
     min = 0.0,
     max = 100.0,
     default = 100.0,
-    page = WolfPredator,
+    page = BearMod,
     translation = WolfPredator_ReplenishPupChance,
+}
+
+option BearMod.Divider_WolfTerrain
+{
+	type = boolean,
+	default = false,
+	page = BearMod,
+	translation = BearMod_Divider_WolfTerrain,
 }
 
 option WolfPredator.ZoneFilterEnabled
 {
     type = boolean,
     default = true,
-    page = WolfPredator,
+    page = BearMod,
     translation = WolfPredator_ZoneFilterEnabled,
 }
 
@@ -472,7 +544,7 @@ option WolfPredator.DeepForestSpawnWeight
     min = 0.0,
     max = 100.0,
     default = 100.0,
-    page = WolfPredator,
+    page = BearMod,
     translation = WolfPredator_DeepForestSpawnWeight,
 }
 
@@ -482,7 +554,7 @@ option WolfPredator.ForestSpawnWeight
     min = 0.0,
     max = 100.0,
     default = 70.0,
-    page = WolfPredator,
+    page = BearMod,
     translation = WolfPredator_ForestSpawnWeight,
 }
 
@@ -492,7 +564,7 @@ option WolfPredator.FarmSpawnWeight
     min = 0.0,
     max = 100.0,
     default = 40.0,
-    page = WolfPredator,
+    page = BearMod,
     translation = WolfPredator_FarmSpawnWeight,
 }
 
@@ -502,7 +574,7 @@ option WolfPredator.NoZoneSpawnWeight
     min = 0.0,
     max = 100.0,
     default = 40.0,
-    page = WolfPredator,
+    page = BearMod,
     translation = WolfPredator_NoZoneSpawnWeight,
 }
 
@@ -512,7 +584,7 @@ option WolfPredator.RoadSpawnWeight
     min = 0.0,
     max = 100.0,
     default = 5.0,
-    page = WolfPredator,
+    page = BearMod,
     translation = WolfPredator_RoadSpawnWeight,
 }
 
@@ -522,15 +594,23 @@ option WolfPredator.TownZoneSpawnWeight
     min = 0.0,
     max = 100.0,
     default = 1.0,
-    page = WolfPredator,
+    page = BearMod,
     translation = WolfPredator_TownZoneSpawnWeight,
+}
+
+option BearMod.Divider_WolfDebug
+{
+	type = boolean,
+	default = false,
+	page = BearMod,
+	translation = BearMod_Divider_WolfDebug,
 }
 
 option WolfPredator.DebugForceSpawn
 {
     type = boolean,
     default = false,
-    page = WolfPredator,
+    page = BearMod,
     translation = WolfPredator_DebugForceSpawn,
 }
 
@@ -538,15 +618,23 @@ option WolfPredator.DebugLogs
 {
     type = boolean,
     default = false,
-    page = WolfPredator,
+    page = BearMod,
     translation = WolfPredator_DebugLogs,
+}
+
+option BearMod.Divider_Infected
+{
+	type = boolean,
+	default = false,
+	page = BearMod,
+	translation = BearMod_Divider_Infected,
 }
 
 option UndeadWildlife.Enabled
 {
 	type = boolean,
 	default = true,
-	page = UndeadWildlife,
+	page = BearMod,
 	translation = UndeadWildlife_Enabled,
 }
 
@@ -554,15 +642,23 @@ option UndeadWildlife.ReplaceExistingAnimals
 {
 	type = boolean,
 	default = false,
-	page = UndeadWildlife,
+	page = BearMod,
 	translation = UndeadWildlife_ReplaceExistingAnimals,
+}
+
+option BearMod.Divider_InfectedEncounter
+{
+	type = boolean,
+	default = false,
+	page = BearMod,
+	translation = BearMod_Divider_InfectedEncounter,
 }
 
 option UndeadWildlife.EncountersEnabled
 {
 	type = boolean,
 	default = true,
-	page = UndeadWildlife,
+	page = BearMod,
 	translation = UndeadWildlife_EncountersEnabled,
 }
 
@@ -572,7 +668,7 @@ option UndeadWildlife.PopulationSpawnChance
 	min = 0,
 	max = 100,
 	default = 5,
-	page = UndeadWildlife,
+	page = BearMod,
 	translation = UndeadWildlife_PopulationSpawnChance,
 }
 
@@ -582,7 +678,7 @@ option UndeadWildlife.WeeklyEncounterIncrease
 	min = 0,
 	max = 25,
 	default = 3,
-	page = UndeadWildlife,
+	page = BearMod,
 	translation = UndeadWildlife_WeeklyEncounterIncrease,
 }
 
@@ -592,7 +688,7 @@ option UndeadWildlife.MaximumEncounterChance
 	min = 0,
 	max = 100,
 	default = 40,
-	page = UndeadWildlife,
+	page = BearMod,
 	translation = UndeadWildlife_MaximumEncounterChance,
 }
 
@@ -602,7 +698,7 @@ option UndeadWildlife.EncounterCooldownMinutes
 	min = 10,
 	max = 120,
 	default = 10,
-	page = UndeadWildlife,
+	page = BearMod,
 	translation = UndeadWildlife_EncounterCooldownMinutes,
 }
 
@@ -612,7 +708,7 @@ option UndeadWildlife.MaxNearby
 	min = 1,
 	max = 20,
 	default = 2,
-	page = UndeadWildlife,
+	page = BearMod,
 	translation = UndeadWildlife_MaxNearby,
 }
 
@@ -622,8 +718,16 @@ option UndeadWildlife.EncounterDespawnRange
 	min = 20,
 	max = 300,
 	default = 80,
-	page = UndeadWildlife,
+	page = BearMod,
 	translation = UndeadWildlife_EncounterDespawnRange,
+}
+
+option BearMod.Divider_InfectedCombat
+{
+	type = boolean,
+	default = false,
+	page = BearMod,
+	translation = BearMod_Divider_InfectedCombat,
 }
 
 option UndeadWildlife.DetectRange
@@ -632,7 +736,7 @@ option UndeadWildlife.DetectRange
 	min = 5.0,
 	max = 50.0,
 	default = 20.0,
-	page = UndeadWildlife,
+	page = BearMod,
 	translation = UndeadWildlife_DetectRange,
 }
 
@@ -642,7 +746,7 @@ option UndeadWildlife.DamageMultiplier
 	min = 0.25,
 	max = 4.0,
 	default = 1.0,
-	page = UndeadWildlife,
+	page = BearMod,
 	translation = UndeadWildlife_DamageMultiplier,
 }
 
@@ -652,7 +756,7 @@ option UndeadWildlife.KnockdownChance
 	min = 0,
 	max = 100,
 	default = 15,
-	page = UndeadWildlife,
+	page = BearMod,
 	translation = UndeadWildlife_KnockdownChance,
 }
 
@@ -660,7 +764,7 @@ option UndeadWildlife.PushEnabled
 {
 	type = boolean,
 	default = true,
-	page = UndeadWildlife,
+	page = BearMod,
 	translation = UndeadWildlife_PushEnabled,
 }
 
@@ -670,15 +774,23 @@ option UndeadWildlife.HealthLossMultiplier
 	min = 0.001,
 	max = 0.05,
 	default = 0.01,
-	page = UndeadWildlife,
+	page = BearMod,
 	translation = UndeadWildlife_HealthLossMultiplier,
+}
+
+option BearMod.Divider_InfectedPredation
+{
+	type = boolean,
+	default = false,
+	page = BearMod,
+	translation = BearMod_Divider_InfectedPredation,
 }
 
 option UndeadWildlife.ZombiesHuntAnimals
 {
 	type = boolean,
 	default = true,
-	page = UndeadWildlife,
+	page = BearMod,
 	translation = UndeadWildlife_ZombiesHuntAnimals,
 }
 
@@ -688,7 +800,7 @@ option UndeadWildlife.ZombieAnimalDetectionRange
 	min = 5,
 	max = 75,
 	default = 30,
-	page = UndeadWildlife,
+	page = BearMod,
 	translation = UndeadWildlife_ZombieAnimalDetectionRange,
 }
 
@@ -698,7 +810,7 @@ option UndeadWildlife.ZombieKillReanimationChance
 	min = 0,
 	max = 100,
 	default = 100,
-	page = UndeadWildlife,
+	page = BearMod,
 	translation = UndeadWildlife_ZombieKillReanimationChance,
 }
 
@@ -708,7 +820,7 @@ option UndeadWildlife.ReanimationDelaySeconds
 	min = 5,
 	max = 300,
 	default = 30,
-	page = UndeadWildlife,
+	page = BearMod,
 	translation = UndeadWildlife_ReanimationDelaySeconds,
 }
 
@@ -716,6 +828,6 @@ option UndeadWildlife.PredationDebug
 {
 	type = boolean,
 	default = false,
-	page = UndeadWildlife,
+	page = BearMod,
 	translation = UndeadWildlife_PredationDebug,
 }
