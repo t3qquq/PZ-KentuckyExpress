@@ -108,6 +108,16 @@ function BearMod.shouldIgnorePlayers()
     end
     return BearMod.IgnorePlayersForTesting == true
 end
+-- [KentuckyExpress] Invisible (ghost) admins must never be sensed, targeted,
+-- struck or retaliated against. CanSee() is a pure line-of-sight test and does
+-- not consult the INVISIBLE cheat, so every player gate checks this instead.
+function BearMod.isPlayerHidden(character)
+    if not character or not instanceof(character, "IsoPlayer")
+            or instanceof(character, "IsoAnimal") then
+        return false
+    end
+    return character:isInvisible() == true
+end
 local DEBUG_AI_STATE = BearMod.isDebug("AI")
 local DEBUG_MOVEMENT = BearMod.isDebug("MOVEMENT")
 local DEBUG_HEALTH = BearMod.isDebug("HEALTH")
@@ -3190,7 +3200,7 @@ local function onWeaponHitCharacter(wielder, victim, weapon, damage, synthetic, 
     local ignoredPlayer = wielder
         and instanceof(wielder, "IsoPlayer")
         and not instanceof(wielder, "IsoAnimal")
-        and BearMod.shouldIgnorePlayers()
+        and (BearMod.shouldIgnorePlayers() or BearMod.isPlayerHidden(wielder))
     local hitNow = BearMod.Clock.now()
     if sourceKind == "GUN" and BearMod.Noise
             and BearMod.Noise.markWeaponHit then
@@ -5973,6 +5983,7 @@ local function validStrikeTarget(bear, target)
     local targetIsPlayer = instanceof(target, "IsoPlayer")
         and not instanceof(target, "IsoAnimal")
     if targetIsPlayer and BearMod.shouldIgnorePlayers() then return false, nil end
+    if targetIsPlayer and BearMod.isPlayerHidden(target) then return false, nil end
     if not targetIsZombie and not targetIsPlayer and not targetIsAnimal then
         return false, nil, nil
     end
@@ -7592,6 +7603,7 @@ function BearMod.Sensing.onWorldSound(x, y, z, radius, volume, source)
         sourceIsBear = idOk and BearMod.Bears[sourceId] == source
     end
     if sourceIsBear then return end
+    if BearMod.isPlayerHidden(source) then return end
 
     local now = BearMod.Clock.now()
     local sourceType = debugTargetName(source)
@@ -7658,6 +7670,7 @@ end
 -- the explicit wall/door/window line test.
 function BearMod.Sensing.canDetect(bear, target, targetType, distance, maxDistance)
     if not bear or not target or not target:getSquare() then return false end
+    if BearMod.isPlayerHidden(target) then return false end
     local dead = false
     pcall(function() dead = target:isDead() end)
     if dead or math.floor(bear:getZ()) ~= math.floor(target:getZ()) then return false end
@@ -15870,6 +15883,19 @@ local function updateAggression()
                     BearMod.ChargeArmed[id] = false
                     ai.lastSeenX, ai.lastSeenY, ai.lastSeenZ = nil, nil, nil
                     ai.preferPlayerUntil = nil
+                end
+                -- [KentuckyExpress] A target that turned invisible mid-chase is
+                -- dropped outright instead of being searched at its last seen
+                -- position.
+                if ai.target and BearMod.isPlayerHidden(ai.target) then
+                    systemPrint("BMSTATE id=" .. tostring(id)
+                        .. " phase=target_dropped reason=player_invisible state="
+                        .. tostring(ai.state))
+                    ai = setAIState(id, "ROAM", nil, "player_target_invisible")
+                    BearMod.ChargeArmed[id] = false
+                    ai.lastSeenX, ai.lastSeenY, ai.lastSeenZ = nil, nil, nil
+                    ai.preferPlayerUntil = nil
+                    ai.gunRetaliationTarget = nil
                 end
                 local heardSound
                 if ai.state ~= "FLEE" and ai.state ~= "RETREAT"
