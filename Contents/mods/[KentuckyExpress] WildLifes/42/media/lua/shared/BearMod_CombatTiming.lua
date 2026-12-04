@@ -6,6 +6,11 @@ T.config = {
     meleeStaggerResistanceMs = 2000,
     multipliers = { telegraph = 1.0, recovery = 1.0, hitStagger = 1.0 },
     minimumMs = { telegraph = 150, recovery = 100, hitStagger = 100 },
+    -- [KentuckyExpress] Whole-attack speed factors: every phase of the attack
+    -- (telegraph, strike, recovery) is this many times faster. The charge
+    -- factor must match WINDUP_MS / ANIM_MS / ATTACK_STEP in BearMod_Behaviour
+    -- and m_SpeedScale in the bearAttackRun AnimNodes.
+    attackSpeed = { swipe = 1.5, charge = 1.2 },
     patterns = {
         stand = { telegraphMs = 900, recoveryMs = 1500 },
         shortRush = { telegraphMs = 1600, recoveryMs = 700 },
@@ -54,12 +59,19 @@ function T.duration(stage, baseMs)
         math.floor(base * factor + 0.5))
 end
 
+function T.speedFactor(kind)
+    local factor = tonumber(T.config.attackSpeed and T.config.attackSpeed[kind]) or 1
+    if factor ~= factor or factor <= 0 or factor == math.huge then return 1 end
+    return factor
+end
+
 function T.snapshot(pattern)
     local defaults = T.config.patterns[pattern] or {}
+    local speed = T.speedFactor(pattern == "shortRush" and "charge" or "swipe")
     return {
         pattern = pattern,
-        telegraphMs = T.duration("telegraph", defaults.telegraphMs or 0),
-        recoveryMs = T.duration("recovery", defaults.recoveryMs or 0),
+        telegraphMs = T.duration("telegraph", (defaults.telegraphMs or 0) / speed),
+        recoveryMs = T.duration("recovery", (defaults.recoveryMs or 0) / speed),
     }
 end
 
@@ -99,13 +111,15 @@ function T.swipeSnapshot(side)
     t.side = side
     if side == "right" or side == "left" then
         local cue = T.config.rightSwipeCue
-        t.telegraphMs = T.duration("telegraph", cue.liftMs + cue.displayMs)
+        t.telegraphMs = T.duration("telegraph",
+            (cue.liftMs + cue.displayMs) / T.speedFactor("swipe"))
         t.liftMs = t.telegraphMs * cue.liftMs / (cue.liftMs + cue.displayMs)
         t.displayMs = t.telegraphMs - t.liftMs
         t.sourceRaised = cue.sourceRaised
     end
-    t.attackMs = (s.sourceRecovery - s.sourceTelegraph) * 1000 / s.attackSpeed
-    t.hitMs = t.telegraphMs + (s.sourceHit - s.sourceTelegraph) * 1000 / s.attackSpeed
+    local swingSpeed = s.attackSpeed * T.speedFactor("swipe")
+    t.attackMs = (s.sourceRecovery - s.sourceTelegraph) * 1000 / swingSpeed
+    t.hitMs = t.telegraphMs + (s.sourceHit - s.sourceTelegraph) * 1000 / swingSpeed
     t.totalMs = t.telegraphMs + t.attackMs + t.recoveryMs
     t.sourceTelegraph, t.sourceRecovery, t.sourceEnd = s.sourceTelegraph, s.sourceRecovery, s.sourceEnd
     -- Snapshot tunables along with timing: no live edits change an active swing.

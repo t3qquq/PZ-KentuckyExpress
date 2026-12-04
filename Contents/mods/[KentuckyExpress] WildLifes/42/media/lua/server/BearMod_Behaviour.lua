@@ -3530,15 +3530,34 @@ local HIT_FACING_DOT = 0.766044443 -- 80-degree frontal arc (40 degrees per side
 local RUN_HIT_HALF_LENGTH = HIT_DIST * 2.0
 local RUN_HIT_HALF_WIDTH = HIT_DIST
     * math.sqrt(1.0 - HIT_FACING_DOT * HIT_FACING_DOT)
-local RUN_MAX_TARGETS = 3
-local STAND_MAX_TARGETS = 4
+-- [KentuckyExpress] How many victims one bear strike may take follows the
+-- vanilla "Multi Hit Zombies" sandbox option. Off: the committed target only.
+-- On: a standing swipe takes up to 5, a charge takes everything on its path
+-- (updateStrike keeps sweeping the corridor until the charge ends).
+BearMod.StrikeMultiHit = BearMod.StrikeMultiHit or {
+    standMaxTargets = 5,
+    chargeMaxTargets = 9999,
+    sweepIntervalMs = 100,
+}
+function BearMod.StrikeMultiHit.enabled()
+    return SandboxVars ~= nil and SandboxVars.MultiHitZombies == true
+end
+function BearMod.StrikeMultiHit.limit(attackType)
+    if not BearMod.StrikeMultiHit.enabled() then return 1 end
+    if attackType == "stand" then return BearMod.StrikeMultiHit.standMaxTargets end
+    return BearMod.StrikeMultiHit.chargeMaxTargets
+end
 -- Keep the complete authored strike and recovery visible before returning to
 -- locomotion. The hit itself remains authoritative and occurs during wind-up.
-local WINDUP_MS = 650
+-- [KentuckyExpress] Charge attack speed x1.2: 650 -> 542, 1200 -> 1000, and
+-- ATTACK_STEP x1.2 so the pass still covers the same ground. The run-attack
+-- AnimNodes (bearAttackRun) carry the same factor in m_SpeedScale, and
+-- BearMod.CombatTiming.config.attackSpeed.charge scales the short-rush phases.
+local WINDUP_MS = 542
 -- Clear just before the 44-frame looping clip reaches its wrap point. Waiting
 -- the exact nominal 1.40 s lets a late server tick expose the first running
 -- frames of the next loop before Lua selects Walk.
-local ANIM_MS = 1200
+local ANIM_MS = 1000
 local STAND_ATTACK_START_DIST = 2.00
 local STAND_APPROACH_MAX_DIST = 6.00
 -- Bear37's standing claw reaches visual contact roughly 0.40 seconds before
@@ -3562,7 +3581,7 @@ local RUN_START_FACTOR = 0.45
 local RUN_ANIM_MAX_SPEED = 1.00
 local WALK_STEP = 0.018
 -- Keep strike translation unchanged; RUN_STEP controls locomotion speed only.
-local ATTACK_STEP = 0.06825
+local ATTACK_STEP = 0.0819
 local FOLLOW_THROUGH_MS = 600
 local FOLLOW_THROUGH_MAX_STEP = 0.056
 local FOLLOW_THROUGH_MIN_STEP = 0.012
@@ -5941,7 +5960,7 @@ local function beginStrike(id, bear, player, now, attackType, huntAttack, shortT
         -- Livestock run attacks need a swept contact window. At 60 FPS the
         -- bear travels roughly 2.6 tiles before the old fixed 650 ms hit
         -- frame, enough to pass through a cow and fail the frontal arc test.
-        contactAt = now + (standing and STAND_WINDUP_MS or 220),
+        contactAt = now + (standing and STAND_WINDUP_MS or 183),
         clearAt = now + (swipeTiming and swipeTiming.totalMs or ANIM_MS),
         cooldownAt = now + COOLDOWN_MS,
         hit = false,
@@ -6387,12 +6406,15 @@ local function updateStrike(id, bear, state, now)
     end
     if resolveHit then
         state.hit = true
-        local maximum = state.attackType == "stand"
-            and STAND_MAX_TARGETS or RUN_MAX_TARGETS
+        local maximum = BearMod.StrikeMultiHit.limit(state.attackType)
         local targets = collectStrikeTargets(
             bear, target, maximum,
             state.attackType, state.dirX, state.dirY
         )
+        state.struck = {}
+        for i = 1, #targets do state.struck[targets[i]] = true end
+        state.sweep = state.attackType ~= "stand" and maximum > 1
+        state.nextSweepAt = now + BearMod.StrikeMultiHit.sweepIntervalMs
         if DEBUG_AI_STATE then
             local primaryId = "none"
             if target and instanceof(target, "IsoAnimal") then
@@ -6428,6 +6450,28 @@ local function updateStrike(id, bear, state, now)
             if state.huntAttack and targets[i] == target then
                 state.huntConnected = true
             end
+        end
+    end
+    if state.sweep and not resolveHit and not state.cleared
+            and now >= (state.nextSweepAt or 0) then
+        -- [KentuckyExpress] Multi-hit charge: everything the bear runs through
+        -- after the first hit frame is struck once as well.
+        state.nextSweepAt = now + BearMod.StrikeMultiHit.sweepIntervalMs
+        local swept = collectStrikeTargets(
+            bear, target, BearMod.StrikeMultiHit.chargeMaxTargets,
+            state.attackType, state.dirX, state.dirY
+        )
+        local added = 0
+        for i = 1, #swept do
+            if not state.struck[swept[i]] then
+                state.struck[swept[i]] = true
+                applyStrikeDamage(bear, swept[i], state.attackType)
+                added = added + 1
+            end
+        end
+        if DEBUG_AI_STATE and added > 0 then
+            print(string.format("BMSTRIKE id=%s phase=sweep attack=%s added=%d",
+                tostring(id), tostring(state.attackType), added))
         end
     end
     if not state.cleared and now >= state.clearAt then

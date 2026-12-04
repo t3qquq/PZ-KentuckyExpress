@@ -7,7 +7,7 @@
 	     non-looping node briefly releases the custom skeleton before handoff. -->
 	<m_Looped>true</m_Looped>
 	<!-- 44 frames at 24 fps, fitted to BearMod's 1.4 s visual window. -->
-	<m_SpeedScale>1.31</m_SpeedScale>
+	<m_SpeedScale>1.57</m_SpeedScale>
 	<m_BlendTime>0.00</m_BlendTime>
 	<m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
 	<m_Conditions x_name="b34a0001-0002-4001-8001-000000000002">
