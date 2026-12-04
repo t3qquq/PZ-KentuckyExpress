@@ -17,7 +17,7 @@ module Base
 
     sound BearModAlertGrowl
     {
-        category = Animal,
+        category = Animals,
         maxInstancesPerEmitter = 1,
         clip
         {
@@ -33,7 +33,7 @@ module Base
     // Loudness is baked into the .ogg files, so keep volume at 1.0 here.
     sound BearModFootstepsWalkFront
     {
-        category = Animal,
+        category = Animals,
         clip { file = media/sound/BearModFootstepsWalkFront_01.ogg, distanceMax = 14, volume = 1.0, }
         clip { file = media/sound/BearModFootstepsWalkFront_02.ogg, distanceMax = 14, volume = 1.0, }
         clip { file = media/sound/BearModFootstepsWalkFront_03.ogg, distanceMax = 14, volume = 1.0, }
@@ -42,7 +42,7 @@ module Base
 
     sound BearModFootstepsWalkBack
     {
-        category = Animal,
+        category = Animals,
         clip { file = media/sound/BearModFootstepsWalkBack_01.ogg, distanceMax = 14, volume = 1.0, }
         clip { file = media/sound/BearModFootstepsWalkBack_02.ogg, distanceMax = 14, volume = 1.0, }
         clip { file = media/sound/BearModFootstepsWalkBack_03.ogg, distanceMax = 14, volume = 1.0, }
@@ -51,7 +51,7 @@ module Base
 
     sound BearModFootstepsRun
     {
-        category = Animal,
+        category = Animals,
         clip { file = media/sound/BearModFootstepsRun_01.ogg, distanceMax = 24, volume = 1.0, }
         clip { file = media/sound/BearModFootstepsRun_02.ogg, distanceMax = 24, volume = 1.0, }
         clip { file = media/sound/BearModFootstepsRun_03.ogg, distanceMax = 24, volume = 1.0, }
