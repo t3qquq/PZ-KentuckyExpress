@@ -111,12 +111,16 @@ end
 -- [KentuckyExpress] Invisible (ghost) admins must never be sensed, targeted,
 -- struck or retaliated against. CanSee() is a pure line-of-sight test and does
 -- not consult the INVISIBLE cheat, so every player gate checks this instead.
+-- The admin power "Zombies don't attack" (CheatType.ZOMBIES_DONT_ATTACK,
+-- synced to the server) opts a player out the same way. God mode / health
+-- cheat / invincible players stay valid targets so attacks can be tested.
 function BearMod.isPlayerHidden(character)
     if not character or not instanceof(character, "IsoPlayer")
             or instanceof(character, "IsoAnimal") then
         return false
     end
     return character:isInvisible() == true
+        or character:isZombiesDontAttack() == true
 end
 local DEBUG_AI_STATE = BearMod.isDebug("AI")
 local DEBUG_MOVEMENT = BearMod.isDebug("MOVEMENT")
@@ -3873,12 +3877,8 @@ BearMod.setAlertAnim = setAlertAnim
 
 local function playAlertGrowl(bear)
     if isServer() then
-        -- [KentuckyExpress] The position travels with the command so a client
-        -- that has not loaded this bear yet still hears the growl from where
-        -- it was let out (zombies within 24 tiles react to it either way).
         sendServerCommand("BearMod", "alertSound", {
-            id = BearMod.clientAnimalId(bear),
-            x = bear:getX(), y = bear:getY(), z = bear:getZ(),
+            id = BearMod.clientAnimalId(bear)
         })
     else
         pcall(function() bear:getEmitter():playSound("BearModAlertGrowl") end)

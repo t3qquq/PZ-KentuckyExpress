@@ -247,6 +247,7 @@ function WolfPredatorAI.playerFlags(player)
     add("invincible", function() return player:isInvincible() end)
     add("invisible", function() return player:isInvisible() end)
     add("ghost", function() return player:isGhostMode() end)
+    add("zombiesDontAttack", function() return player:isZombiesDontAttack() end)
     if #flags == 0 then return "none" end
     return table.concat(flags, ",")
 end
@@ -307,9 +308,10 @@ function WolfPredatorAI.isPlayerIgnored(player)
     add("dead", function() return player:isDead() end)
     add("invisible", function() return player:isInvisible() end)
     add("ghost", function() return player:isGhostMode() end)
-    add("god", function() return player:isGodMod() end)
-    add("healthCheat", function() return player:isHealthCheat() end)
-    add("invincible", function() return player:isInvincible() end)
+    -- God mode / health cheat / invincible players stay valid targets so
+    -- admins can test wolf attacks. The admin power "Zombies don't attack"
+    -- (CheatType.ZOMBIES_DONT_ATTACK, synced to the server) is the opt-out.
+    add("zombiesDontAttack", function() return player:isZombiesDontAttack() end)
     add("vehicle", function() return player:getVehicle() ~= nil end)
     if #reasons > 0 then return true, table.concat(reasons, ",") end
     return false, "none"

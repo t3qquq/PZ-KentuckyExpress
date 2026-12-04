@@ -148,8 +148,9 @@ local function findNearestPlayer(obj, detectRange)
     end
     for p = 0, players:size() - 1 do
         local player = players:get(p)
-        -- [KentuckyExpress] Invisible (ghost) admins are never detected or attacked.
-        if player and not player:isDead() and not player:isInvisible() and (not seekingEncounterTarget or getPlayerKey(player) == encounterTarget) then
+        -- [KentuckyExpress] Invisible (ghost) admins and players with the admin
+        -- power "Zombies don't attack" are never detected or attacked.
+        if player and not player:isDead() and not player:isInvisible() and not player:isZombiesDontAttack() and (not seekingEncounterTarget or getPlayerKey(player) == encounterTarget) then
             local px = player:getX()
             local py = player:getY()
             local pz = player:getZ()
