@@ -1,0 +1,21 @@
+{
+    "Base.Primitive_Bow": "원시 사냥용 활",
+    "Base.Primitive_Quiver": "화살통",
+    "Base.Primitive_DrawString": "원시 활시위",
+    "Base.Primitive_ArrowShard": "원시 금속 화살촉",
+    "Base.FletchedChickenFeather": "다듬은 깃털 반쪽",
+    "Base.WoodShaft_Arrow": "돌 화살",
+    "WPANC.IronArrow": "철 화살",
+    "WPANC.BoneArrow": "뼈 화살",
+    "WPANC.ArrowShaft": "화살대",
+    "WPANC.PreparedFeatherHalf": "다듬은 깃털 반쪽",
+    "WPANC.FlintArrowhead": "돌 화살촉",
+    "WPANC.IronArrowhead": "철 화살촉",
+    "WPANC.BoneArrowhead": "뼈 화살촉",
+    "WPANC.BookArchery1": "궁술 1권: \"궁수의 자세\"",
+    "WPANC.BookArchery2": "궁술 2권: \"깔끔한 발시\"",
+    "WPANC.BookArchery3": "궁술 3권: \"거리와 바람 읽기\"",
+    "WPANC.BookArchery4": "궁술 4권: \"압박 속의 사격\"",
+    "WPANC.BookArchery5": "궁술 5권: \"활 장인의 가르침\"",
+    "WPANC.PaperPracticeTarget": "종이 궁술 과녁"
+}

@@ -1,0 +1,23 @@
+{
+    "IGUI_WPANC_BowFrayedString": "해진 시위",
+    "IGUI_WPANC_BowBrokenString": "끊어진 시위",
+    "IGUI_WPANC_BowStringBroke": "활시위가 끊어졌습니다.",
+    "IGUI_WPANC_BowReplaceString": "활시위를 교체하세요.",
+    "IGUI_WPANC_BowCondition": "활 상태",
+    "IGUI_WPANC_BowStringCondition": "활시위 상태",
+    "IGUI_WPANC_ArrowConditionNormal": "보통",
+    "IGUI_WPANC_ArrowDismantleGroup": "%1 - %2 (%3)",
+    "IGUI_WPANC_FlintTippedWoodenArrow": "돌 화살",
+    "IGUI_WPANC_IronTippedWoodenArrow": "철 화살",
+    "IGUI_WPANC_ArrowMaterialIron": "철",
+    "IGUI_WPANC_ArrowMaterialFlint": "돌",
+    "IGUI_WPANC_ArrowMaterialBone": "뼈",
+    "IGUI_WPANC_NockPreferredArrow": "선호 화살 메기기\\n(%1)",
+    "IGUI_WPANC_NockIronArrow": "철 화살 메기기",
+    "IGUI_WPANC_NockFlintArrow": "돌 화살 메기기",
+    "IGUI_WPANC_NockBoneArrow": "뼈 화살 메기기",
+    "IGUI_WPANC_UnnockArrow": "화살 빼기",
+    "IGUI_perks_Archery": "궁술",
+    "IGUI_perks_WPANCArchery": "궁술",
+    "IGUI_perks_Archery_Description": "활의 명중률, 다루는 솜씨, 위력."
+}

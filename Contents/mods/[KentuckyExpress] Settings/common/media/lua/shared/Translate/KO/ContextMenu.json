@@ -1,0 +1,9 @@
+{
+    "ContextMenu_FireMode_REX5Single": "단발",
+    "ContextMenu_WPANC_NockPreferredArrow": "선호 화살 메기기 (%1)",
+    "ContextMenu_WPANC_NockIronArrow": "철 화살 메기기",
+    "ContextMenu_WPANC_NockFlintArrow": "돌 화살 메기기",
+    "ContextMenu_WPANC_NockBoneArrow": "뼈 화살 메기기",
+    "ContextMenu_WPANC_UnnockArrow": "화살 빼기",
+    "ContextMenu_WPANC_NoArrowMaterial": "%1 화살이 없습니다."
+}

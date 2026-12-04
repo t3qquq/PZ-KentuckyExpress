@@ -1,0 +1,6 @@
+id=t3Settings
+name=[KentuckyExpress] Settings
+author=t3qquq
+description=Kentucky Express server glue: Korean translations for third-party mods and compatibility patches between the server's mods.
+modversion=0.1.0
+versionMin=42.20.0
