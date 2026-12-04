@@ -1,6 +1,6 @@
 name=[KentuckyExpress] Locomotive
 id=t3Locomotive
-author=SlavaPo (original Railroader), t3 (Kentucky Express fork)
+author=t3qquq
 description=Kentucky Express server edition - a private fork of Railroader 3.2.0 by SlavaPo (Steam Workshop 3774360904), adapted for the Kentucky Express server. Do not enable together with the original Railroader. Original work (c) 2026 SlavaPo, all rights reserved - see LICENSE.txt in the mod folder.
 poster=poster.png
 poster=screen_depot.png
