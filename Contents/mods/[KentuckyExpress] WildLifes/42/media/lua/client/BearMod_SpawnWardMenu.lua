@@ -26,8 +26,9 @@ local function menu(index,context,objects,test)
         if sq:getObjects():get(i):getModData().BearModSpawnWard then ward=true; break end
     end
     if adminTest then
-        -- [KentuckyExpress] Test entry lives in the shared admin submenu.
-        KentuckyExpress.adminMenu(context):addOption(getText(ward and "IGUI_BearMod_WardRemove" or "IGUI_BearMod_WardPlace"),
+        -- [KentuckyExpress] Admin -> Wildlife -> Bear.
+        KentuckyExpress.adminSubMenu(context, "IGUI_KentuckyExpress_Wildlife",
+            "IGUI_KentuckyExpress_Bear"):addOption(getText(ward and "IGUI_BearMod_WardRemove" or "IGUI_BearMod_WardPlace"),
             player,command,ward and "remove" or "place",x,y,z)
     end
     local option=context:addOption(getText("IGUI_BearMod_WardInspect"),player,command,"inspect",x,y,z)

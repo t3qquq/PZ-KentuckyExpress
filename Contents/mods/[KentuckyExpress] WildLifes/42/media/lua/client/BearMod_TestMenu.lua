@@ -55,8 +55,9 @@ local function addTestMenu(playerIndex, context, worldobjects, test)
     if not player or not KentuckyExpress.isAdmin(player) then return end
     local x, y, z = clickedCoordinates(playerIndex, player, worldobjects)
     if not x then return end
-    -- [KentuckyExpress] Test entries live in the shared admin submenu.
-    local menu = KentuckyExpress.adminMenu(context)
+    -- [KentuckyExpress] Admin -> Wildlife -> Bear.
+    local menu = KentuckyExpress.adminSubMenu(context,
+        "IGUI_KentuckyExpress_Wildlife", "IGUI_KentuckyExpress_Bear")
     menu:addOption(getText("IGUI_BearMod_AdminSpawnNormal"),
         player, spawnTestBear, x, y, z)
     menu:addOption(getText("IGUI_BearMod_AdminSpawnHungry"),

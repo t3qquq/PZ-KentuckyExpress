@@ -1310,6 +1310,51 @@ function WolfPredatorSpawn.clearAllLoadedWolves(requesterName)
     return adminClearAllLoadedWolves(requesterName)
 end
 
+-- [KentuckyExpress] Admin test spawn at an exact tile from the shared admin
+-- menu. pack=false spawns one adult; pack=true spawns a sandbox-sized pack
+-- (PackMin~PackMax) spread over free tiles within 3 of the clicked tile.
+-- Caps, zone weight and spawn-distance rules are intentionally bypassed.
+local function adminSpawnWolvesAt(x, y, z, pack, requesterName)
+    x, y, z = math.floor(tonumber(x) or 0), math.floor(tonumber(y) or 0), math.floor(tonumber(z) or 0)
+    WolfPredatorSpawn.applySandbox()
+    local count = 1
+    if pack then
+        local packMin = math.max(1, tonumber(WolfPredatorSpawn.config.packSizeMin) or 1)
+        local packMax = math.max(packMin, tonumber(WolfPredatorSpawn.config.packSizeMax) or packMin)
+        count = packMin + ZombRand(packMax - packMin + 1)
+    end
+
+    local cell = getCell()
+    local locations, used = {}, {}
+    local function tryAdd(tx, ty)
+        local key = tostring(tx) .. ":" .. tostring(ty)
+        if used[key] then return false end
+        local square = cell and cell:getGridSquare(tx, ty, z) or nil
+        if not square or not square:isFree(false) then return false end
+        used[key] = true
+        locations[#locations + 1] = { x = tx, y = ty, z = z }
+        return true
+    end
+    tryAdd(x, y)
+    for i = 1, count * 30 do
+        if #locations >= count then break end
+        tryAdd(x + ZombRand(7) - 3, y + ZombRand(7) - 3)
+    end
+    if #locations < 1 then
+        -- Clicked tile is blocked and nothing nearby was free: still honor the
+        -- admin request on the clicked tile so the test is never a silent no-op.
+        locations[1] = { x = x, y = y, z = z }
+    end
+
+    local spawned = 0
+    for i = 1, #locations do
+        if spawnSingleWolf(locations[i], false) then spawned = spawned + 1 end
+    end
+    log(string.format("admin spawn at %d,%d,%d by=%s pack=%s requested=%d tiles=%d spawned=%d",
+        x, y, z, tostring(requesterName), tostring(pack == true), count, #locations, spawned))
+    return spawned
+end
+
 local function commandAllowed(player, command, intervalMs)
     local key = playerUniqueKey(player) .. ":" .. tostring(command)
     local now = nowRealMs()
@@ -1343,6 +1388,20 @@ local function onClientCommand(module, command, playerObj, args)
         if not commandAllowed(playerObj, command, 2000) then return end
         local removed = adminClearAllLoadedWolves(playerUniqueKey(playerObj))
         pcall(function() playerObj:Say("Loaded wolves removed: " .. tostring(removed)) end)
+        return
+    end
+    if command == "AdminSpawnAt" then
+        if not isServerAdminOrMod(playerObj) then
+            log("AdminSpawnAt denied: insufficient access level")
+            return
+        end
+        if not commandAllowed(playerObj, command, 500) then return end
+        args = args or {}
+        if args.x == nil or args.y == nil then
+            log("AdminSpawnAt ignored: missing coordinates")
+            return
+        end
+        adminSpawnWolvesAt(args.x, args.y, args.z, args.pack == true, playerUniqueKey(playerObj))
         return
     end
     if command == "RefreshConfig" then

@@ -44,12 +44,32 @@ function WolfPredatorFX.requestClearAllLoadedWolves(worldobjects, player)
     return previousClearAllLoaded(worldobjects, player)
 end
 
+-- [KentuckyExpress] Admin test spawn at the clicked tile: one wolf or a pack.
+function WolfPredatorFX.requestAdminSpawn(player, x, y, z, pack)
+    if not WolfPredatorFX.isPlayerAdmin(player) then
+        WolfPredatorFX.debugLog("admin spawn denied by client access gate")
+        return
+    end
+    print(string.format("[KentuckyExpress] wolf admin spawn request x=%d y=%d z=%d pack=%s",
+        x, y, z, tostring(pack)))
+    sendClientCommand(player, "WolfPredator", "AdminSpawnAt",
+        { x = x, y = y, z = z, pack = pack == true })
+end
+
 function WolfPredatorFX.onFillWorldContextMenu(playerNum, context, worldobjects)
     local player = getSpecificPlayer(playerNum)
     if not WolfPredatorFX.isPlayerAdmin(player) then return end
 
-    -- [KentuckyExpress] Admin entries live in the shared admin submenu.
-    local menu = KentuckyExpress.adminMenu(context)
+    -- [KentuckyExpress] Admin -> Wildlife -> Wolf.
+    local menu = KentuckyExpress.adminSubMenu(context,
+        "IGUI_KentuckyExpress_Wildlife", "IGUI_KentuckyExpress_Wolf")
+    local x, y, z = KentuckyExpress.clickedCoordinates(playerNum, player, worldobjects)
+    if x then
+        menu:addOption(getText("IGUI_WolfPredator_AdminSpawnSingle"), player,
+            WolfPredatorFX.requestAdminSpawn, x, y, z, false)
+        menu:addOption(getText("IGUI_WolfPredator_AdminSpawnPack"), player,
+            WolfPredatorFX.requestAdminSpawn, x, y, z, true)
+    end
     menu:addOption(getText("IGUI_WolfPredator_AdminClearNearby"), worldobjects,
         WolfPredatorFX.requestClearWolves, player)
     menu:addOption(getText("IGUI_WolfPredator_AdminClearAllLoaded"), worldobjects,

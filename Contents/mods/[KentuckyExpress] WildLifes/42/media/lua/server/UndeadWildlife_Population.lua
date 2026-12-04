@@ -206,3 +206,45 @@ local function updateEncounters()
 end
 
 Events.OnTick.Add(updateEncounters)
+
+-- [KentuckyExpress] Admin test spawn from the shared admin context menu
+-- (Admin -> Wildlife -> Infected animals). Spawns one infected animal of the
+-- requested type on the clicked tile. It is not an encounter spawn, so it is
+-- never auto-despawned by the encounter cleanup.
+local function isAdminPlayer(player)
+    if not isServer() then return true end
+    if not player then return false end
+    local access = nil
+    pcall(function() access = player:getAccessLevel() end)
+    return string.lower(tostring(access or "")) == "admin"
+end
+
+local function onAdminCommand(module, command, player, args)
+    if module ~= "UndeadWildlife" or command ~= "AdminSpawn" then return end
+    if not isAdminPlayer(player) then
+        print("[UndeadWildlife] AdminSpawn denied: insufficient access level")
+        return
+    end
+    args = args or {}
+    local animalType = tostring(args.type or "")
+    local x, y, z = tonumber(args.x), tonumber(args.y), tonumber(args.z) or 0
+    if string.sub(animalType, 1, 8) ~= "infected" or not x or not y
+            or not (AnimalDefinitions and AnimalDefinitions.animals[animalType]) then
+        print("[UndeadWildlife] AdminSpawn ignored: bad args type=" .. animalType
+            .. " x=" .. tostring(x) .. " y=" .. tostring(y))
+        return
+    end
+    x, y, z = math.floor(x), math.floor(y), math.floor(z)
+    local cell = getCell()
+    local ok, result = pcall(function()
+        local animal = IsoAnimal.new(cell, x, y, z, animalType, UndeadWildlife.pickBreed(animalType))
+        if not animal then return false end
+        animal:setWild(false)
+        animal:addToWorld()
+        return true
+    end)
+    print(string.format("[UndeadWildlife] AdminSpawn type=%s at %d,%d,%d ok=%s result=%s",
+        animalType, x, y, z, tostring(ok), tostring(result)))
+end
+
+Events.OnClientCommand.Add(onAdminCommand)
