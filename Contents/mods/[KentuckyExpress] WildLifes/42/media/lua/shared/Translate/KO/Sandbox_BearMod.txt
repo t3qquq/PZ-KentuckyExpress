@@ -1,4 +1,4 @@
-Sandbox_BearMod = "[KentuckyExpress] 야생동물 설정",
+Sandbox_BearMod = "[KentuckyExpress] 곰 설정",
 Sandbox_BearMod_Enabled = "곰 모드 활성화",
 Sandbox_BearMod_SpawnRate = "숲 출현 빈도",
 Sandbox_BearMod_SpawnRate_tooltip = "게임시간 1시간마다 곰이 자연적으로 등장할 기본 확률(%)입니다. 기본값 8은 매 게임시간 1시간마다 8% 확률을 뜻하며, 0은 자연 생성을 끕니다. 숲, 주변 곰, 개체 수 제한 등의 조건을 만족해야 생성됩니다. 멀티에서는 매시간 무작위 플레이어 1명을 기준으로 검사합니다.",

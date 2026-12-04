@@ -1,5 +1,12 @@
 {
     "BearMod_DeterrentSign": "Bear Deterrent Sign",
     "RemoveFleshBearHideFull": "Remove Flesh from Bear Hide",
-    "RemoveFleshBearHideSmall": "Remove Flesh from Small Bear Hide"
+    "RemoveFleshBearHideSmall": "Remove Flesh from Small Bear Hide",
+    "RemoveFlesh_WolfPelt": "Remove Flesh from Wolf Pelt",
+    "TanWolfPelt": "Tan Wolf Pelt",
+    "DryWolfPelt": "Dry Wolf Pelt",
+    "DrySmallWolfPelt": "Dry Small Wolf Pelt",
+    "CutWolfPeltInHalf": "Cut Wolf Pelt in Half",
+    "ConvertWolfPeltToVanillaLeather": "Convert Wolf Pelt to Vanilla Leather",
+    "ConvertSmallWolfPeltToVanillaLeather": "Convert Small Wolf Pelt to Vanilla Leather"
 }

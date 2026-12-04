@@ -11,5 +11,13 @@
     "IGUI_BearMod_WardPlace": "Place Bear Deterrent Sign (test)",
     "IGUI_BearMod_WardRemove": "Remove Bear Deterrent Sign",
     "IGUI_BearMod_WardDescription": "Prevents new bears from spawning within 30 tiles, including revenge returns. <LINE> Does not stop existing bears from entering. Bears can destroy the sign. <LINE> Protection ends when the sign is destroyed or removed.",
-    "IGUI_BearMod_WardInspect": "BearMod: Check spawn protection here"
+    "IGUI_BearMod_WardInspect": "BearMod: Check spawn protection here",
+    "IGUI_AnimalMeat_Wolf": "Wolf Meat",
+    "IGUI_Animal_Group_WolfPredator": "Wolves",
+    "IGUI_AnimalType_malewolf": "Male Wolf",
+    "IGUI_AnimalType_femalewolf": "Female Wolf",
+    "IGUI_AnimalType_wolfpup": "Wolf Pup",
+    "IGUI_WolfPredator_PlaceCorpse": "Place wolf corpse",
+    "IGUI_WolfPredator_AdminClearNearby": "Remove nearby wolves",
+    "IGUI_WolfPredator_AdminClearAllLoaded": "Remove all loaded wolves"
 }

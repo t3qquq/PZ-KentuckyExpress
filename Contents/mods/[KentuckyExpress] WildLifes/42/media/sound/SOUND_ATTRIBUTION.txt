@@ -1,0 +1,35 @@
+Wolf Predator audio attribution
+===============================
+
+WolfPredator_Call_01.ogg
+Source: Wikimedia Commons, File:Wolf howls.ogg
+URL: https://commons.wikimedia.org/wiki/File:Wolf_howls.ogg
+License: Public domain
+Use: wolf howl / distant call.
+
+WolfPredator_Growl_01.ogg
+Source: Freesound via Openverse, "wolf-growl.wav"
+Creator: newagesoup
+Freesound URL: https://freesound.org/people/newagesoup/sounds/338674
+License: Creative Commons Attribution 4.0 (CC BY 4.0)
+Use: close growl / threat idle.
+
+WolfPredator_Growl_02.ogg
+Source: Freesound via Openverse, "Wolf & Dog Aggressive"
+Creator: EminYILDIRIM
+Freesound URL: https://freesound.org/people/EminYILDIRIM/sounds/547368
+License: Creative Commons Attribution 4.0 (CC BY 4.0)
+Use: aggressive growl / stressed voice.
+
+WolfPredator_Pain_01.ogg
+Source: Freesound via Openverse, "Processed Exuberant Yelp Howl 5.wav"
+Creator: be-steele
+Freesound URL: https://freesound.org/people/be-steele/sounds/369668
+License: Creative Commons Attribution 4.0 (CC BY 4.0)
+Use: pain/yelp feedback.
+
+Conversion notes: downloaded Openverse/Freesound preview MP3 files were converted to OGG Vorbis mono 44.1 kHz for Project Zomboid runtime use.
+
+The WolfPredator_Death sound event currently reuses WolfPredator_Pain_01.ogg
+because the former death file was byte-identical. Replace the event with a
+dedicated licensed death vocal if one is sourced later.

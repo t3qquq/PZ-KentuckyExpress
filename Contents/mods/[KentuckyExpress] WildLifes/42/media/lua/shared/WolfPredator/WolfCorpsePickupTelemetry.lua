@@ -1,0 +1,9 @@
+-- Wolf Predator 1.2.13 compatibility tombstone.
+--
+-- The former development telemetry wrapped ISGrabCorpseAction:complete() in
+-- every production session, including when debug logging was disabled. The
+-- vanilla ground-corpse path is now used without interception.
+--
+-- Keep this empty module for save/mod-list compatibility. It intentionally
+-- requires nothing, registers no event, exports no function, and patches no
+-- vanilla class.

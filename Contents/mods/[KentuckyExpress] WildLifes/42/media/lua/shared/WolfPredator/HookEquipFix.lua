@@ -1,0 +1,10 @@
+-- Wolf Predator 1.2.13 compatibility tombstone.
+--
+-- Wolves use the vanilla ground-butchering path (`hook = false`), so the old
+-- diagnostic workarounds for butcher hooks were unreachable for wolf corpses.
+-- More importantly, that implementation replaced methods on six shared
+-- vanilla timed-action classes and could affect unrelated animals or mods.
+--
+-- Keep this empty module for save/mod-list compatibility. It intentionally
+-- requires nothing, registers no event, exports no function, and patches no
+-- vanilla class.

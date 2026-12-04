@@ -11,5 +11,13 @@
     "IGUI_BearMod_WardPlace": "곰 출몰 방지 표지판 배치 (테스트)",
     "IGUI_BearMod_WardRemove": "곰 출몰 방지 표지판 철거",
     "IGUI_BearMod_WardDescription": "반경 30칸 내 새로운 곰 생성과 복수곰 재등장을 방지합니다. <LINE> 이미 접근한 곰은 막지 못하며 곰에게 파괴될 수 있습니다. <LINE> 파괴하거나 철거하면 생성 방지 효과가 사라집니다.",
-    "IGUI_BearMod_WardInspect": "BearMod: 이 위치의 생성 방지 확인"
+    "IGUI_BearMod_WardInspect": "BearMod: 이 위치의 생성 방지 확인",
+    "IGUI_AnimalMeat_Wolf": "늑대 고기",
+    "IGUI_Animal_Group_WolfPredator": "늑대",
+    "IGUI_AnimalType_malewolf": "수컷 늑대",
+    "IGUI_AnimalType_femalewolf": "암컷 늑대",
+    "IGUI_AnimalType_wolfpup": "새끼 늑대",
+    "IGUI_WolfPredator_PlaceCorpse": "늑대 사체 놓기",
+    "IGUI_WolfPredator_AdminClearNearby": "주변 늑대 제거",
+    "IGUI_WolfPredator_AdminClearAllLoaded": "로드된 늑대 전부 제거"
 }

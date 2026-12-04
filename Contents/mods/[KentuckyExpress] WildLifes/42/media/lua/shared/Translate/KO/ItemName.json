@@ -3,5 +3,14 @@
     "BearMod.BearHide_Full": "곰 생가죽 [가공하지 않음]",
     "BearMod.BearHide_Small": "작은 곰 생가죽 [가공하지 않음]",
     "BearMod.BearHide_Fur_Full": "곰 생가죽 [털 있음]",
-    "BearMod.BearHide_Fur_Small": "작은 곰 생가죽 [털 있음]"
+    "BearMod.BearHide_Fur_Small": "작은 곰 생가죽 [털 있음]",
+    "Base.WolfMeat": "늑대 고기",
+    "Base.WolfPelt_Full": "늑대 생가죽",
+    "Base.WolfPelt_Fur": "살을 제거한 늑대 가죽",
+    "Base.WolfPelt_Fur_Tan_Wet": "젖은 무두질 늑대 가죽",
+    "Base.WolfPelt_Fur_Tan": "무두질한 늑대 가죽",
+    "Base.WolfPelt_Full_Small": "작은 늑대 생가죽",
+    "Base.WolfPelt_Fur_Small": "살을 제거한 작은 늑대 가죽",
+    "Base.WolfPelt_Fur_Tan_Wet_Small": "젖은 무두질 작은 늑대 가죽",
+    "Base.WolfPelt_Fur_Tan_Small": "무두질한 작은 늑대 가죽"
 }

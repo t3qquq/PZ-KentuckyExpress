@@ -41,3 +41,503 @@ option BearMod.AdminTestSpawn
 	page = BearMod,
 	translation = BearMod_AdminTestSpawn,
 }
+
+option WolfPredator.Preset
+{
+    type = enum,
+    numValues = 4,
+    valueTranslation = WolfPredator_Preset,
+    default = 1,
+    page = WolfPredator,
+    translation = WolfPredator_Preset,
+}
+
+option WolfPredator.Enabled
+{
+    type = boolean,
+    default = true,
+    page = WolfPredator,
+    translation = WolfPredator_Enabled,
+}
+
+option WolfPredator.AutoSpawn
+{
+    type = boolean,
+    default = true,
+    page = WolfPredator,
+    translation = WolfPredator_AutoSpawn,
+}
+
+option WolfPredator.SpawnChance
+{
+    type = double,
+    min = 0.0,
+    max = 100.0,
+    default = 12.0,
+    page = WolfPredator,
+    translation = WolfPredator_SpawnChance,
+}
+
+option WolfPredator.SpawnCooldownMinutes
+{
+    type = integer,
+    min = 1,
+    max = 240,
+    default = 60,
+    page = WolfPredator,
+    translation = WolfPredator_SpawnCooldownMinutes,
+}
+
+option WolfPredator.PackMin
+{
+    type = integer,
+    min = 1,
+    max = 8,
+    default = 1,
+    page = WolfPredator,
+    translation = WolfPredator_PackMin,
+}
+
+option WolfPredator.PackMax
+{
+    type = integer,
+    min = 1,
+    max = 12,
+    default = 2,
+    page = WolfPredator,
+    translation = WolfPredator_PackMax,
+}
+
+option WolfPredator.MaxWolvesGlobal
+{
+    type = integer,
+    min = 0,
+    max = 1000,
+    default = 10,
+    page = WolfPredator,
+    translation = WolfPredator_MaxWolvesGlobal,
+}
+
+option WolfPredator.MaxWolvesPerCell
+{
+    type = integer,
+    min = 0,
+    max = 300,
+    default = 2,
+    page = WolfPredator,
+    translation = WolfPredator_MaxWolvesPerCell,
+}
+
+option WolfPredator.DetectionRadius
+{
+    type = double,
+    min = 2.0,
+    max = 80.0,
+    default = 20.0,
+    page = WolfPredator,
+    translation = WolfPredator_DetectionRadius,
+}
+
+option WolfPredator.PursuitRadius
+{
+    type = double,
+    min = 1.0,
+    max = 80.0,
+    default = 6.0,
+    page = WolfPredator,
+    translation = WolfPredator_PursuitRadius,
+}
+
+option WolfPredator.LeashRadius
+{
+    type = double,
+    min = 4.0,
+    max = 120.0,
+    default = 26.0,
+    page = WolfPredator,
+    translation = WolfPredator_LeashRadius,
+}
+
+option WolfPredator.PursuitSpeed
+{
+    type = double,
+    min = 0.50,
+    max = 2.60,
+    default = 1.35,
+    page = WolfPredator,
+    translation = WolfPredator_PursuitSpeed,
+}
+
+option WolfPredator.AttackRange
+{
+    type = double,
+    min = 0.45,
+    max = 2.50,
+    default = 0.85,
+    page = WolfPredator,
+    translation = WolfPredator_AttackRange,
+}
+
+option WolfPredator.AttackCooldownMs
+{
+    type = integer,
+    min = 500,
+    max = 6000,
+    default = 1450,
+    page = WolfPredator,
+    translation = WolfPredator_AttackCooldownMs,
+}
+
+option WolfPredator.AttackWindupMs
+{
+    type = integer,
+    min = 0,
+    max = 1000,
+    default = 650,
+    page = WolfPredator,
+    translation = WolfPredator_AttackWindupMs,
+}
+
+option WolfPredator.BiteDamage
+{
+    type = double,
+    min = 0.0,
+    max = 50.0,
+    default = 8.0,
+    page = WolfPredator,
+    translation = WolfPredator_BiteDamage,
+}
+
+option WolfPredator.BiteMissChance
+{
+    type = double,
+    min = 0.0,
+    max = 100.0,
+    default = 75.0,
+    page = WolfPredator,
+    translation = WolfPredator_BiteMissChance,
+}
+
+option WolfPredator.BiteWoundChance
+{
+    type = double,
+    min = 0.0,
+    max = 100.0,
+    default = 45.0,
+    page = WolfPredator,
+    translation = WolfPredator_BiteWoundChance,
+}
+
+option WolfPredator.DeepWoundChance
+{
+    type = double,
+    min = 0.0,
+    max = 100.0,
+    default = 10.0,
+    page = WolfPredator,
+    translation = WolfPredator_DeepWoundChance,
+}
+
+option WolfPredator.LacerationWoundChance
+{
+    type = double,
+    min = 0.0,
+    max = 100.0,
+    default = 20.0,
+    page = WolfPredator,
+    translation = WolfPredator_LacerationWoundChance,
+}
+
+option WolfPredator.WolfMeatHungerPercent
+{
+    type = double,
+    min = 5.0,
+    max = 80.0,
+    default = 30.0,
+    page = WolfPredator,
+    translation = WolfPredator_WolfMeatHungerPercent,
+}
+
+option WolfPredator.FleeOnShout
+{
+    type = boolean,
+    default = true,
+    page = WolfPredator,
+    translation = WolfPredator_FleeOnShout,
+}
+
+option WolfPredator.FleeOnLoudNoise
+{
+    type = boolean,
+    default = true,
+    page = WolfPredator,
+    translation = WolfPredator_FleeOnLoudNoise,
+}
+
+option WolfPredator.LoudNoiseMinRadius
+{
+    type = integer,
+    min = 1,
+    max = 200,
+    default = 20,
+    page = WolfPredator,
+    translation = WolfPredator_LoudNoiseMinRadius,
+}
+
+option WolfPredator.LoudNoiseFleeSeconds
+{
+    type = integer,
+    min = 1,
+    max = 60,
+    default = 9,
+    page = WolfPredator,
+    translation = WolfPredator_LoudNoiseFleeSeconds,
+}
+
+option WolfPredator.GunshotWounds
+{
+    type = boolean,
+    default = true,
+    page = WolfPredator,
+    translation = WolfPredator_GunshotWounds,
+}
+
+option WolfPredator.GunshotWoundSurvivalChance
+{
+    type = integer,
+    min = 0,
+    max = 100,
+    default = 65,
+    page = WolfPredator,
+    translation = WolfPredator_GunshotWoundSurvivalChance,
+}
+
+option WolfPredator.GunshotWoundDurationSeconds
+{
+    type = integer,
+    min = 10,
+    max = 300,
+    default = 70,
+    page = WolfPredator,
+    translation = WolfPredator_GunshotWoundDurationSeconds,
+}
+
+
+option WolfPredator.MinSpawnDistanceFromPlayers
+{
+    type = double,
+    min = 0.0,
+    max = 80.0,
+    default = 10.0,
+    page = WolfPredator,
+    translation = WolfPredator_MinSpawnDistanceFromPlayers,
+}
+
+option WolfPredator.AvoidSafehouses
+{
+    type = boolean,
+    default = true,
+    page = WolfPredator,
+    translation = WolfPredator_AvoidSafehouses,
+}
+
+option WolfPredator.SafehouseBuffer
+{
+    type = integer,
+    min = 0,
+    max = 150,
+    default = 150,
+    page = WolfPredator,
+    translation = WolfPredator_SafehouseBuffer,
+}
+
+option WolfPredator.WanderRadius
+{
+    type = double,
+    min = 0.0,
+    max = 80.0,
+    default = 12.0,
+    page = WolfPredator,
+    translation = WolfPredator_WanderRadius,
+}
+
+option WolfPredator.WanderIntervalSeconds
+{
+    type = integer,
+    min = 3,
+    max = 300,
+    default = 18,
+    page = WolfPredator,
+    translation = WolfPredator_WanderIntervalSeconds,
+}
+
+option WolfPredator.AnimalStressRadius
+{
+    type = double,
+    min = 0.0,
+    max = 80.0,
+    default = 12.0,
+    page = WolfPredator,
+    translation = WolfPredator_AnimalStressRadius,
+}
+
+option WolfPredator.AnimalStressTarget
+{
+    type = double,
+    min = 0.0,
+    max = 100.0,
+    default = 75.0,
+    page = WolfPredator,
+    translation = WolfPredator_AnimalStressTarget,
+}
+
+option WolfPredator.AnimalStressIntervalSeconds
+{
+    type = integer,
+    min = 1,
+    max = 120,
+    default = 5,
+    page = WolfPredator,
+    translation = WolfPredator_AnimalStressIntervalSeconds,
+}
+
+
+option WolfPredator.ZoneDepletionEnabled
+{
+    type = boolean,
+    default = true,
+    page = WolfPredator,
+    translation = WolfPredator_ZoneDepletionEnabled,
+}
+
+option WolfPredator.KillSuppressionPerWolf
+{
+    type = double,
+    min = 0.0,
+    max = 100.0,
+    default = 35.0,
+    page = WolfPredator,
+    translation = WolfPredator_KillSuppressionPerWolf,
+}
+
+option WolfPredator.ZoneRecoveryHours
+{
+    type = double,
+    min = 1.0,
+    max = 720.0,
+    default = 72.0,
+    page = WolfPredator,
+    translation = WolfPredator_ZoneRecoveryHours,
+}
+
+option WolfPredator.MinRepopulationSpawnFactor
+{
+    type = double,
+    min = 0.0,
+    max = 100.0,
+    default = 10.0,
+    page = WolfPredator,
+    translation = WolfPredator_MinRepopulationSpawnFactor,
+}
+
+option WolfPredator.ReplenishAsPups
+{
+    type = boolean,
+    default = true,
+    page = WolfPredator,
+    translation = WolfPredator_ReplenishAsPups,
+}
+
+option WolfPredator.ReplenishPupChance
+{
+    type = double,
+    min = 0.0,
+    max = 100.0,
+    default = 100.0,
+    page = WolfPredator,
+    translation = WolfPredator_ReplenishPupChance,
+}
+
+option WolfPredator.ZoneFilterEnabled
+{
+    type = boolean,
+    default = true,
+    page = WolfPredator,
+    translation = WolfPredator_ZoneFilterEnabled,
+}
+
+option WolfPredator.DeepForestSpawnWeight
+{
+    type = double,
+    min = 0.0,
+    max = 100.0,
+    default = 100.0,
+    page = WolfPredator,
+    translation = WolfPredator_DeepForestSpawnWeight,
+}
+
+option WolfPredator.ForestSpawnWeight
+{
+    type = double,
+    min = 0.0,
+    max = 100.0,
+    default = 70.0,
+    page = WolfPredator,
+    translation = WolfPredator_ForestSpawnWeight,
+}
+
+option WolfPredator.FarmSpawnWeight
+{
+    type = double,
+    min = 0.0,
+    max = 100.0,
+    default = 40.0,
+    page = WolfPredator,
+    translation = WolfPredator_FarmSpawnWeight,
+}
+
+option WolfPredator.NoZoneSpawnWeight
+{
+    type = double,
+    min = 0.0,
+    max = 100.0,
+    default = 40.0,
+    page = WolfPredator,
+    translation = WolfPredator_NoZoneSpawnWeight,
+}
+
+option WolfPredator.RoadSpawnWeight
+{
+    type = double,
+    min = 0.0,
+    max = 100.0,
+    default = 5.0,
+    page = WolfPredator,
+    translation = WolfPredator_RoadSpawnWeight,
+}
+
+option WolfPredator.TownZoneSpawnWeight
+{
+    type = double,
+    min = 0.0,
+    max = 100.0,
+    default = 1.0,
+    page = WolfPredator,
+    translation = WolfPredator_TownZoneSpawnWeight,
+}
+
+option WolfPredator.DebugForceSpawn
+{
+    type = boolean,
+    default = false,
+    page = WolfPredator,
+    translation = WolfPredator_DebugForceSpawn,
+}
+
+option WolfPredator.DebugLogs
+{
+    type = boolean,
+    default = false,
+    page = WolfPredator,
+    translation = WolfPredator_DebugLogs,
+}

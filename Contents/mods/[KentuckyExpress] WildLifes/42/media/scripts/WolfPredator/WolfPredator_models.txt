@@ -1,0 +1,16 @@
+module Base
+{
+    model WolfPredator_Body
+    {
+        mesh = Skinned/WolfPredator_Body,
+        shader = animalEffect,
+        static = false,
+        animationsMesh = WolfPredatorAnim,
+    }
+
+    animationsMesh WolfPredatorAnim
+    {
+        meshFile = Skinned/WolfPredator_Body,
+        keepMeshAnimations = true,
+    }
+}

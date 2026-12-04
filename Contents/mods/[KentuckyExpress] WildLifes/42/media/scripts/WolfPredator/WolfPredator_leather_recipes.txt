@@ -1,0 +1,134 @@
+module Base
+{
+    craftRecipe RemoveFlesh_WolfPelt
+    {
+        time = 100,
+        Tags = RemoveFlesh,
+        category = Farming,
+        inputs
+        {
+            item 1 [Base.WolfPelt_Full;Base.WolfPelt_Full_Small] mappers[WolfPeltRemoveFleshMapper],
+            item 1 tags[base:fleshingtool] mode:keep flags[MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 mapper:WolfPeltRemoveFleshMapper,
+        }
+        itemMapper WolfPeltRemoveFleshMapper
+        {
+            Base.WolfPelt_Fur = Base.WolfPelt_Full,
+            Base.WolfPelt_Fur_Small = Base.WolfPelt_Full_Small,
+        }
+    }
+
+    craftRecipe TanWolfPelt
+    {
+        time = 100,
+        Tags = TanLeather,
+        timedAction = TanLeatherBarrel,
+        category = Farming,
+        overlayStyle = Leather,
+        inputs
+        {
+            item 1 [Base.WolfPelt_Fur;Base.WolfPelt_Fur_Small] mappers[WolfPeltTanMapper],
+            item 1 tags[base:braintan],
+        }
+        outputs
+        {
+            item 1 mapper:WolfPeltTanMapper,
+            item 1 Base.Bowl,
+        }
+        itemMapper WolfPeltTanMapper
+        {
+            Base.WolfPelt_Fur_Tan_Wet = Base.WolfPelt_Fur,
+            Base.WolfPelt_Fur_Tan_Wet_Small = Base.WolfPelt_Fur_Small,
+        }
+    }
+
+    craftRecipe DryWolfPelt
+    {
+        time = 604800,
+        Tags = DryLeatherMedium,
+        category = Farming,
+        inputs
+        {
+            item 1 [Base.WolfPelt_Fur_Tan_Wet] mappers[WolfPeltDryMediumMapper],
+        }
+        outputs
+        {
+            item 1 mapper:WolfPeltDryMediumMapper,
+        }
+        itemMapper WolfPeltDryMediumMapper
+        {
+            Base.WolfPelt_Fur_Tan = Base.WolfPelt_Fur_Tan_Wet,
+        }
+    }
+
+    craftRecipe DrySmallWolfPelt
+    {
+        time = 604800,
+        Tags = DryLeatherSmall,
+        category = Farming,
+        inputs
+        {
+            item 1 [Base.WolfPelt_Fur_Tan_Wet_Small] mappers[WolfPeltDrySmallMapper],
+        }
+        outputs
+        {
+            item 1 mapper:WolfPeltDrySmallMapper,
+        }
+        itemMapper WolfPeltDrySmallMapper
+        {
+            Base.WolfPelt_Fur_Tan_Small = Base.WolfPelt_Fur_Tan_Wet_Small,
+        }
+    }
+
+    craftRecipe CutWolfPeltInHalf
+    {
+        time = 300,
+        Tags = AnySurfaceCraft,
+        timedAction = Making,
+        category = Farming,
+        inputs
+        {
+            item 1 [Base.WolfPelt_Fur_Tan],
+            item 1 tags[base:sharpknife;base:scissors] mode:keep flags[IsNotDull;MayDegradeLight],
+        }
+        outputs
+        {
+            item 2 Base.WolfPelt_Fur_Tan_Small,
+        }
+    }
+
+    craftRecipe ConvertWolfPeltToVanillaLeather
+    {
+        time = 50,
+        Tags = AnySurfaceCraft,
+        timedAction = Making,
+        category = Farming,
+        inputs
+        {
+            item 1 [Base.WolfPelt_Fur_Tan],
+        }
+        outputs
+        {
+            item 1 Base.Leather_Crude_Medium_Tan,
+        }
+    }
+
+    craftRecipe ConvertSmallWolfPeltToVanillaLeather
+    {
+        time = 50,
+        Tags = AnySurfaceCraft,
+        timedAction = Making,
+        category = Farming,
+        inputs
+        {
+            item 1 [Base.WolfPelt_Fur_Tan_Small],
+        }
+        outputs
+        {
+            item 1 Base.Leather_Crude_Small_Tan,
+        }
+    }
+}

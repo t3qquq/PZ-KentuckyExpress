@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+    <m_Name>wolfPredatorAttack</m_Name>
+    <m_ConditionPriority>20</m_ConditionPriority>
+    <m_AnimName>Rac_Attack</m_AnimName>
+    <m_BlendTime>0.08</m_BlendTime>
+    <m_Conditions x_name="wolfpredator-attack-0001">
+        <m_Name>attack</m_Name>
+        <m_Type>BOOL</m_Type>
+        <m_Value>true</m_Value>
+    </m_Conditions>
+    <m_Conditions x_name="wolfpredator-attack-0002">
+        <m_Name>currentAnimalWolf</m_Name>
+        <m_Type>BOOL</m_Type>
+        <m_Value>true</m_Value>
+    </m_Conditions>
+</animNode>

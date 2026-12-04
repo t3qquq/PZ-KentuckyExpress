@@ -1,0 +1,35 @@
+module Base
+{
+    sound WolfPredator_Growl
+    {
+        category = Animal,
+        maxInstancesPerEmitter = 1,
+        /* Growl_02 contains multiple aggressive animals and made one wolf sound
+           like a pack. Keep the dedicated single-wolf recording at a lower mix. */
+        clip { file = media/sound/WolfPredator_Growl_01.ogg, distanceMax = 22, volume = 0.70, }
+    }
+    sound WolfPredator_Call
+    {
+        category = Animal,
+        maxInstancesPerEmitter = 1,
+        /* Call_01 and Call_02 are byte-identical in the licensed source pack;
+           register a single clip rather than presenting fake random variation. */
+        /* Reserved for deliberate pack-level events; never used by a lone bite. */
+        clip { file = media/sound/WolfPredator_Call_01.ogg, distanceMax = 38, volume = 0.70, }
+    }
+    sound WolfPredator_Pain
+    {
+        category = Animal,
+        maxInstancesPerEmitter = 1,
+        clip { file = media/sound/WolfPredator_Pain_01.ogg, distanceMax = 32, volume = 1.0, }
+    }
+    sound WolfPredator_Death
+    {
+        category = Animal,
+        maxInstancesPerEmitter = 1,
+        /* Keep the stable event name used by AI/client code. The packaged
+           death recording is byte-identical, so both semantic events share
+           one source asset until a distinct licensed recording is available. */
+        clip { file = media/sound/WolfPredator_Pain_01.ogg, distanceMax = 32, volume = 1.0, }
+    }
+}

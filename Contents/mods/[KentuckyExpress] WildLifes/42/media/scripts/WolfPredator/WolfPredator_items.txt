@@ -1,0 +1,127 @@
+module Base
+{
+    item WolfMeat
+    {
+        DisplayName = Wolf Meat,
+        OnCreate = WolfPredatorNutrition.onCreate,
+        DisplayCategory = Food,
+        ItemType = base:food,
+        Weight = 0.5,
+        Icon = Venison,
+        BadCold = true,
+        BadInMicrowave = true,
+        DangerousUncooked = true,
+        EvolvedRecipe = Pizza:20;Stew:20;Stir fry:20;Sandwich:5|Cooked;Salad:10|Cooked;Pasta:20;Rice:20;Taco:5|Cooked;Burrito:10|Cooked;AddBaitToChum:20,
+        FoodType = Venison,
+        GoodHot = true,
+        IsCookable = true,
+        MinutesToCook = 50,
+        MinutesToBurn = 70,
+        DaysFresh = 2,
+        DaysTotallyRotten = 4,
+        HungerChange = -30.0,
+        Calories = 180.0,
+        Carbohydrates = 0.0,
+        Lipids = 7.0,
+        Proteins = 27.5,
+        FishingLure = true,
+        StaticModel = Venison,
+        WorldStaticModel = Venison,
+        CookingSound = FryingFood,
+    }
+
+    item WolfPelt_Full
+    {
+        DisplayName = Wolf Pelt,
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 3.0,
+        Icon = LeatherHide_CowBrown,
+        WorldStaticModel = Leather_Brown_Medium,
+        Tags = base:leatherfullmedium,
+        Tooltip = Tooltip_Leather_SofteningBeam,
+    }
+
+    item WolfPelt_Fur
+    {
+        DisplayName = Fleshed Wolf Pelt,
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 3.0,
+        Icon = LeatherHide_CowBrown,
+        WorldStaticModel = Leather_Brown_Medium,
+        Tags = base:leatherfurmedium,
+        Tooltip = Tooltip_Leather_TanninBarrel,
+    }
+
+    item WolfPelt_Fur_Tan_Wet
+    {
+        DisplayName = Wet Tanned Wolf Pelt,
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 3.0,
+        Icon = LeatherHide_CowBrown,
+        WorldStaticModel = Leather_Brown_Medium,
+        Tags = base:leatherfurwetmedium,
+        Tooltip = Tooltip_Leather_DryingRack,
+    }
+
+    item WolfPelt_Fur_Tan
+    {
+        DisplayName = Tanned Wolf Pelt,
+        DisplayCategory = Material,
+        ItemType = base:moveable,
+        Weight = 3.0,
+        Icon = LeatherHide_CowBrown,
+        WorldStaticModel = Leather_Brown_Medium,
+        WorldObjectSprite = rugs_animals_2,
+        Tags = base:leatherfurtannedmedium,
+    }
+
+    item WolfPelt_Full_Small
+    {
+        DisplayName = Small Wolf Pelt,
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 1.0,
+        Icon = LeatherHide_CowBrown,
+        WorldStaticModel = Leather_Brown_Small,
+        Tags = base:leatherfullsmall,
+        Tooltip = Tooltip_Leather_SofteningBeam,
+    }
+
+    item WolfPelt_Fur_Small
+    {
+        DisplayName = Small Fleshed Wolf Pelt,
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 1.0,
+        Icon = LeatherHide_CowBrown,
+        WorldStaticModel = Leather_Brown_Small,
+        Tags = base:leatherfursmall,
+        Tooltip = Tooltip_Leather_TanninBarrel,
+    }
+
+    item WolfPelt_Fur_Tan_Wet_Small
+    {
+        DisplayName = Small Wet Tanned Wolf Pelt,
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 1.0,
+        Icon = LeatherHide_CowBrown,
+        WorldStaticModel = Leather_Brown_Small,
+        Tags = base:leatherfurwetsmall,
+        Tooltip = Tooltip_Leather_DryingRack,
+    }
+
+    item WolfPelt_Fur_Tan_Small
+    {
+        DisplayName = Small Tanned Wolf Pelt,
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 1.0,
+        Icon = LeatherHide_CowBrown,
+        WorldStaticModel = Leather_Brown_Small,
+        Tags = base:leatherfurtannedsmall,
+    }
+}

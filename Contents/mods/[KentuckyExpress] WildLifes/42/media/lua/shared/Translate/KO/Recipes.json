@@ -1,5 +1,12 @@
 {
     "BearMod_DeterrentSign": "곰 출몰 방지 표지판",
     "RemoveFleshBearHideFull": "곰 가죽 살 제거하기",
-    "RemoveFleshBearHideSmall": "작은 곰 가죽 살 제거하기"
+    "RemoveFleshBearHideSmall": "작은 곰 가죽 살 제거하기",
+    "RemoveFlesh_WolfPelt": "늑대 가죽 살 제거하기",
+    "TanWolfPelt": "늑대 가죽 무두질하기",
+    "DryWolfPelt": "늑대 가죽 말리기",
+    "DrySmallWolfPelt": "작은 늑대 가죽 말리기",
+    "CutWolfPeltInHalf": "늑대 가죽 반으로 자르기",
+    "ConvertWolfPeltToVanillaLeather": "늑대 가죽을 일반 가죽으로 바꾸기",
+    "ConvertSmallWolfPeltToVanillaLeather": "작은 늑대 가죽을 일반 가죽으로 바꾸기"
 }

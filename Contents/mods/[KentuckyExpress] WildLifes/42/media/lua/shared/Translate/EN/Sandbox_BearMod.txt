@@ -1,4 +1,4 @@
-Sandbox_BearMod = "[KentuckyExpress] Wildlife Settings",
+Sandbox_BearMod = "[KentuckyExpress] Bear Settings",
 Sandbox_BearMod_Enabled = "Enable bear mod",
 Sandbox_BearMod_SpawnRate = "Forest spawn rate",
 Sandbox_BearMod_SpawnRate_tooltip = "Base chance (%) for a bear to spawn each in-game hour. The default value of 8 means an 8% chance per in-game hour; 0 disables natural spawning. Suitable forest, nearby-bear, and population-limit conditions must also be met. In multiplayer, one random player is selected for the hourly check.",

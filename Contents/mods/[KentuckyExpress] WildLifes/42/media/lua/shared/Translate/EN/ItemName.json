@@ -3,5 +3,14 @@
     "BearMod.BearHide_Full": "Bear Hide (Unprocessed)",
     "BearMod.BearHide_Small": "Small Bear Hide (Unprocessed)",
     "BearMod.BearHide_Fur_Full": "Bear Hide (Fur On)",
-    "BearMod.BearHide_Fur_Small": "Small Bear Hide (Fur On)"
+    "BearMod.BearHide_Fur_Small": "Small Bear Hide (Fur On)",
+    "Base.WolfMeat": "Wolf Meat",
+    "Base.WolfPelt_Full": "Wolf Pelt",
+    "Base.WolfPelt_Fur": "Fleshed Wolf Pelt",
+    "Base.WolfPelt_Fur_Tan_Wet": "Wet Tanned Wolf Pelt",
+    "Base.WolfPelt_Fur_Tan": "Tanned Wolf Pelt",
+    "Base.WolfPelt_Full_Small": "Small Wolf Pelt",
+    "Base.WolfPelt_Fur_Small": "Small Fleshed Wolf Pelt",
+    "Base.WolfPelt_Fur_Tan_Wet_Small": "Small Wet Tanned Wolf Pelt",
+    "Base.WolfPelt_Fur_Tan_Small": "Small Tanned Wolf Pelt"
 }
