@@ -1,4 +1,5 @@
 require "BearMod_Config"
+require "KentuckyExpress_AdminMenu"
 
 local function command(player,action,x,y,z)
     if isClient() then
@@ -12,8 +13,7 @@ local function menu(index,context,objects,test)
     if test or not BearMod.isEnabled() then return end
     local player=getSpecificPlayer(index)
     if not player then return end
-    local adminTest=BearMod.isTestSpawnEnabled()
-        and (not isClient() or string.lower(tostring(player:getAccessLevel()))=="admin")
+    local adminTest=BearMod.isTestSpawnEnabled() and KentuckyExpress.isAdmin(player)
     local z=math.floor(player:getZ())
     if z~=0 or not screenToIsoX or not screenToIsoY then return end
     local x=math.floor(screenToIsoX(index,getMouseX(),getMouseY(),z))
@@ -26,7 +26,8 @@ local function menu(index,context,objects,test)
         if sq:getObjects():get(i):getModData().BearModSpawnWard then ward=true; break end
     end
     if adminTest then
-        context:addOption(getText(ward and "IGUI_BearMod_WardRemove" or "IGUI_BearMod_WardPlace"),
+        -- [KentuckyExpress] Test entry lives in the shared admin submenu.
+        KentuckyExpress.adminMenu(context):addOption(getText(ward and "IGUI_BearMod_WardRemove" or "IGUI_BearMod_WardPlace"),
             player,command,ward and "remove" or "place",x,y,z)
     end
     local option=context:addOption(getText("IGUI_BearMod_WardInspect"),player,command,"inspect",x,y,z)

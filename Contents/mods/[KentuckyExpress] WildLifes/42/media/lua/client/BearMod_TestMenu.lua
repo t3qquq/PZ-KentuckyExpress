@@ -1,5 +1,6 @@
 require "BearMod_ClientPerf"
 require "BearMod_Config"
+require "KentuckyExpress_AdminMenu"
 
 local function spawnTestBear(player, x, y, z)
     if not player or not x or not y or not z then return end
@@ -26,36 +27,6 @@ local function spawnHungryBear(player, x, y, z)
     })
 end
 
-local function spawnGunRetreatBear(player, x, y, z)
-    if not player or not x or not y or not z then return end
-    if BearMod.isDebug("SPAWN") then
-        print(string.format(
-            "BMSPAWN client_send x=%d y=%d z=%d gunRetreatTest=true",
-            x, y, z))
-    end
-    sendClientCommand("BearMod", "spawnTest", {
-        x = x,
-        y = y,
-        z = z,
-        gunRetreatTest = true,
-    })
-end
-
-local function spawnRevengeBear(player, x, y, z)
-    if not player or not x or not y or not z then return end
-    if BearMod.isDebug("SPAWN") then
-        print(string.format(
-            "BMSPAWN client_send x=%d y=%d z=%d revengeTest=true",
-            x, y, z))
-    end
-    sendClientCommand("BearMod", "spawnTest", {
-        x = x,
-        y = y,
-        z = z,
-        revengeTest = true,
-    })
-end
-
 local function clickedCoordinates(playerIndex, player, worldobjects)
     local z = math.floor(player:getZ())
     -- Capture the cursor while the context menu is being built. Reading it in
@@ -77,30 +48,19 @@ local function clickedCoordinates(playerIndex, player, worldobjects)
     return nil
 end
 
-local function isMultiplayerAdmin(player)
-    if not isClient() then return true end
-    if not player or not player.getAccessLevel then return false end
-    local ok, accessLevel = pcall(function()
-        return player:getAccessLevel()
-    end)
-    return ok and string.lower(tostring(accessLevel or "")) == "admin"
-end
-
 local function addTestMenu(playerIndex, context, worldobjects, test)
     if test or not BearMod or not BearMod.isEnabled() then return end
     if not BearMod.isTestSpawnEnabled() then return end
     local player = getSpecificPlayer(playerIndex)
-    if not player or not isMultiplayerAdmin(player) then return end
+    if not player or not KentuckyExpress.isAdmin(player) then return end
     local x, y, z = clickedCoordinates(playerIndex, player, worldobjects)
     if not x then return end
-    context:addOption(getText("IGUI_BearMod_AdminSpawnNormal"),
+    -- [KentuckyExpress] Test entries live in the shared admin submenu.
+    local menu = KentuckyExpress.adminMenu(context)
+    menu:addOption(getText("IGUI_BearMod_AdminSpawnNormal"),
         player, spawnTestBear, x, y, z)
-    context:addOption(getText("IGUI_BearMod_AdminSpawnHungry"),
+    menu:addOption(getText("IGUI_BearMod_AdminSpawnHungry"),
         player, spawnHungryBear, x, y, z)
-    context:addOption(getText("IGUI_BearMod_AdminSpawnGunRetreat"), player,
-        spawnGunRetreatBear, x, y, z)
-    context:addOption(getText("IGUI_BearMod_AdminSpawnRevenge"), player,
-        spawnRevengeBear, x, y, z)
 end
 
 Events.OnFillWorldObjectContextMenu.Add(BearMod.ClientPerf.wrap("BearMod_TestMenu.OnFillWorldObjectContextMenu.addTestMenu", addTestMenu))

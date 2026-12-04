@@ -18100,10 +18100,8 @@ function BearMod.spawnTestBear(player, args)
     end
     local x, y, z = tonumber(args.x), tonumber(args.y), tonumber(args.z)
     print(string.format(
-        "BMSPAWN server_receive x=%s y=%s z=%s hungry=%s gunRetreatTest=%s revengeTest=%s",
-        tostring(x), tostring(y), tostring(z), tostring(args.hungry == true),
-        tostring(args.gunRetreatTest == true),
-        tostring(args.revengeTest == true)))
+        "BMSPAWN server_receive x=%s y=%s z=%s hungry=%s",
+        tostring(x), tostring(y), tostring(z), tostring(args.hungry == true)))
     if not x or not y or not z then
         print("BMSPAWN rejected reason=invalid_coordinates")
         return
@@ -18130,43 +18128,6 @@ function BearMod.spawnTestBear(player, args)
         bear:setWild(false)
         bear:addToWorld()
         BearMod.registerBear(bear)
-        if args.gunRetreatTest == true then
-            local id = bear:getAnimalID()
-            local data = bear:getModData()
-            data.BearModGunRetreatTest = true
-            data.BearModBoldness = 0.20
-            data.BearModAggression = 0.20
-            data.BearModTenacity = 0.10
-            local ai = BearMod.AI[id]
-            if ai then
-                ai.personality = BearMod.Personality.ensure(bear)
-                ai.retreatDecisionAt = 0
-            end
-            if isServer() and bear.transmitModData then
-                pcall(function() bear:transmitModData() end)
-            end
-            print("BMSPAWN gun_retreat_test id=" .. tostring(id))
-        end
-        if args.revengeTest == true then
-            local id = bear:getAnimalID()
-            local data = bear:getModData()
-            -- The test bear still uses the production retreat, recovery and
-            -- return-route code. Only retreat/emotion/chance are deterministic.
-            data.BearModGunRetreatTest = true
-            data.BearModRevengeTest = true
-            data.BearModBoldness = 0.65
-            data.BearModAggression = 0.85
-            data.BearModTenacity = 0.95
-            local ai = BearMod.AI[id]
-            if ai then
-                ai.personality = BearMod.Personality.ensure(bear)
-                ai.retreatDecisionAt = 0
-            end
-            if isServer() and bear.transmitModData then
-                pcall(function() bear:transmitModData() end)
-            end
-            print("BMSPAWN revenge_test id=" .. tostring(id))
-        end
         print("BMSPAWN success id=" .. tostring(bear:getAnimalID()))
         if args.hungry then
             -- Use the native animal stat; the helper also refreshes the
