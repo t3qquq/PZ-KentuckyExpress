@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+  <m_Name>BearModCompat_dead</m_Name>
+  <m_AnimName>Bear37_Death_Stand_R01_poses</m_AnimName>
+  <m_BlendTime>0.20</m_BlendTime>
+  <m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+  <m_Conditions x_name="49a7b17f-be86-466d-8bde-d8f9161681f9">
+    <m_Name>TrailerAnimation</m_Name>
+    <m_Type>STRING</m_Type>
+    <m_Value>dead</m_Value>
+  </m_Conditions>
+  <m_ConditionPriority>1001</m_ConditionPriority>
+  <m_Conditions>
+    <m_Name>BearModNativeActionVisual</m_Name>
+    <m_Type>BOOL</m_Type>
+    <m_Value>true</m_Value>
+  </m_Conditions>
+  <m_useDeferredMovement>false</m_useDeferredMovement>
+<m_DeferredBoneName>_rootJoint</m_DeferredBoneName><m_useDeferedRotation>false</m_useDeferedRotation></animNode>

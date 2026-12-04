@@ -1,0 +1,74 @@
+module BearMod
+{
+    item BearMeat
+    {
+        DisplayCategory = Food,
+        ItemType = base:food,
+        Weight = 0.5,
+        Icon = Venison,
+        BadCold = true,
+        BadInMicrowave = true,
+        DangerousUncooked = true,
+        EvolvedRecipe = Pizza:20;Stew:20;Stir fry:20;Sandwich:5|Cooked;Salad:10|Cooked;Pasta:20;Rice:20;Taco:5|Cooked;Burrito:10|Cooked;AddBaitToChum:20,
+        FoodType = Meat,
+        GoodHot = true,
+        IsCookable = true,
+        MinutesToCook = 50,
+        MinutesToBurn = 70,
+        DaysFresh = 2,
+        DaysTotallyRotten = 4,
+        HungerChange = -35.0,
+        Calories = 260.0,
+        Carbohydrates = 0.0,
+        Lipids = 15.0,
+        Proteins = 32.0,
+        FishingLure = true,
+        StaticModel = Venison,
+        WorldStaticModel = Venison,
+        CookingSound = FryingFood,
+    }
+
+    item BearHide_Full
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 5.0,
+        Icon = LeatherHide_CowBrown,
+        WorldStaticModel = Leather_Brown_Medium,
+        Tags = base:leatherfulllarge,
+        Tooltip = Tooltip_Leather_SofteningBeam,
+    }
+
+    item BearHide_Small
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 1.0,
+        Icon = LeatherHide_CowBrown,
+        WorldStaticModel = Leather_Brown_Small,
+        Tags = base:leatherfullsmall,
+        Tooltip = Tooltip_Leather_SofteningBeam,
+    }
+
+    item BearHide_Fur_Full
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 5.0,
+        Icon = LeatherHide_CowBrown,
+        WorldStaticModel = Leather_Brown_Medium,
+        Tags = base:leatherfurlarge,
+        Tooltip = Tooltip_Leather_TanninBarrel,
+    }
+
+    item BearHide_Fur_Small
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 1.0,
+        Icon = LeatherHide_CowBrown,
+        WorldStaticModel = Leather_Brown_Small,
+        Tags = base:leatherfursmall,
+        Tooltip = Tooltip_Leather_TanninBarrel,
+    }
+}

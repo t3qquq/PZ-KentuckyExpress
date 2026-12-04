@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+	<m_Name>hitreaction1</m_Name>
+	<m_AnimName>Bear37_Hit_Stand_F01</m_AnimName>
+	<m_Looped>false</m_Looped>
+	<m_BlendTime>0.10</m_BlendTime>
+	<m_SpeedScale>2.50</m_SpeedScale>
+	<m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+	<m_Events x_name="2fe690dc-3d6e-4309-8200-a88011ca864d">
+		<m_EventName>PlayBreedSound</m_EventName>
+		<m_Time>Start</m_Time>
+		<m_ParameterValue>pain</m_ParameterValue>
+	</m_Events>
+<m_DeferredBoneName>_rootJoint</m_DeferredBoneName><m_useDeferredMovement>false</m_useDeferredMovement><m_useDeferedRotation>false</m_useDeferedRotation></animNode>

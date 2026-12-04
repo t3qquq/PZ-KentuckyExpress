@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+	<m_Name>bearRecovery</m_Name>
+	<m_ConditionPriority>15</m_ConditionPriority>
+	<!-- Retained for the proven attack-node handoff. Reassessment uses
+	     bearHold because Walk -> a separate Stand track hides this skeleton. -->
+	<m_AnimName>Bear37_Attack_Run_01_AttackF</m_AnimName>
+	<m_Looped>true</m_Looped>
+	<m_SpeedScale>1.00</m_SpeedScale>
+	<m_BlendTime>0.00</m_BlendTime>
+	<m_Conditions x_name="bearmod-recovery-condition">
+		<m_Name>bearRecovery</m_Name>
+		<m_Type>BOOL</m_Type>
+		<m_Value>true</m_Value>
+	</m_Conditions>
+<m_DeferredBoneName>_rootJoint</m_DeferredBoneName><m_useDeferredMovement>false</m_useDeferredMovement><m_useDeferedRotation>false</m_useDeferedRotation></animNode>

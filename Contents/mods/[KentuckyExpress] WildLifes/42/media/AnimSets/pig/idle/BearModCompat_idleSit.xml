@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+  <m_Name>BearModCompat_idleSit</m_Name>
+  <m_AnimName>Bear37_Sitting_Idle_01</m_AnimName>
+  <m_BlendTime>0.20</m_BlendTime>
+  <m_Conditions x_name="df0d9084-286a-48fa-89ea-1f106029ab81">
+    <m_Name>idleAction</m_Name>
+    <m_Type>STRING</m_Type>
+    <m_Value>sit</m_Value>
+  </m_Conditions>
+  <m_Transitions>
+    <m_Target>BearModCompat_idle1</m_Target>
+    <m_AnimName>Bear37_Trans_Sitting_to_Stand</m_AnimName>
+  </m_Transitions>
+  <m_ConditionPriority>1001</m_ConditionPriority>
+  <m_Conditions>
+    <m_Name>BearModNativeActionVisual</m_Name>
+    <m_Type>BOOL</m_Type>
+    <m_Value>true</m_Value>
+  </m_Conditions>
+  <m_useDeferredMovement>false</m_useDeferredMovement>
+<m_DeferredBoneName>_rootJoint</m_DeferredBoneName><m_useDeferedRotation>false</m_useDeferedRotation></animNode>

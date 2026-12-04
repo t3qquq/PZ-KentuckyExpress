@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+  <m_Name>BearModCompat_bearAlertHind</m_Name>
+  <m_AnimName>Bear37_StandHind_Idle_02</m_AnimName>
+  <m_Looped>true</m_Looped>
+  <m_SpeedScale>1.00</m_SpeedScale>
+  <m_BlendTime>0.00</m_BlendTime>
+  <m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+  <m_Conditions x_name="bearmod-alert-hind-condition">
+    <m_Name>bearAlertHind</m_Name>
+    <m_Type>BOOL</m_Type>
+    <m_Value>true</m_Value>
+  </m_Conditions>
+  <m_ConditionPriority>1018</m_ConditionPriority>
+  <m_Conditions>
+    <m_Name>BearModNativeActionVisual</m_Name>
+    <m_Type>BOOL</m_Type>
+    <m_Value>true</m_Value>
+  </m_Conditions>
+  <m_useDeferredMovement>false</m_useDeferredMovement>
+<m_DeferredBoneName>_rootJoint</m_DeferredBoneName><m_useDeferedRotation>false</m_useDeferedRotation></animNode>

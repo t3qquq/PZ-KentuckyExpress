@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode x_extends="BearModCompat_eating.xml">
+  <m_Name>BearModCompat_eating2</m_Name>
+  <m_AnimName>Bear37_Stand_Eating_01</m_AnimName>
+  <m_Conditions x_name="781195bf-9541-4102-8317-fabb647aea7e">
+    <m_Name>eatingAnim</m_Name>
+    <m_Type>STRING</m_Type>
+    <m_Value>2</m_Value>
+  </m_Conditions>
+  <m_ConditionPriority>1001</m_ConditionPriority>
+  <m_Conditions>
+    <m_Name>BearModNativeActionVisual</m_Name>
+    <m_Type>BOOL</m_Type>
+    <m_Value>true</m_Value>
+  </m_Conditions>
+  <m_useDeferredMovement>false</m_useDeferredMovement>
+<m_DeferredBoneName>_rootJoint</m_DeferredBoneName><m_useDeferedRotation>false</m_useDeferedRotation></animNode>

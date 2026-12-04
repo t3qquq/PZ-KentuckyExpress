@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+	<m_Name>idle1</m_Name>
+	<m_AnimName>Bear37_Stand_Breathing_01</m_AnimName>
+	<m_BlendTime>0.40</m_BlendTime>
+	<m_SpeedScaleRandomMultiplierMin>0.70</m_SpeedScaleRandomMultiplierMin>
+	<m_SpeedScaleRandomMultiplierMax>1.20</m_SpeedScaleRandomMultiplierMax>
+	<m_Transitions>
+		<m_Target>idleSit</m_Target>
+		<m_AnimName>Bear37_Trans_Stand_to_Sitting</m_AnimName>
+	</m_Transitions>
+<m_DeferredBoneName>_rootJoint</m_DeferredBoneName><m_useDeferredMovement>false</m_useDeferredMovement><m_useDeferedRotation>false</m_useDeferedRotation></animNode>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+    <m_Name>bearSneak</m_Name>
+    <m_ConditionPriority>21</m_ConditionPriority>
+    <m_AnimName>Bear37_Trans_Stand_to_Sneak</m_AnimName>
+    <m_Looped>true</m_Looped>
+    <m_SpeedScale>BearModTelegraphSpeed</m_SpeedScale>
+    <m_BlendTime>0.10</m_BlendTime>
+    <m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+    <m_Conditions><m_Name>bearSneak</m_Name><m_Type>BOOL</m_Type><m_Value>true</m_Value></m_Conditions>
+    <m_Conditions><m_Name>BearModSneakWalking</m_Name><m_Type>BOOL</m_Type><m_Value>false</m_Value></m_Conditions>
+    <m_Conditions><m_Name>BearModHitStagger</m_Name><m_Type>BOOL</m_Type><m_Value>false</m_Value></m_Conditions>
+    <m_Conditions><m_Name>bearDeath</m_Name><m_Type>BOOL</m_Type><m_Value>false</m_Value></m_Conditions>
+    <m_DeferredBoneName>_rootJoint</m_DeferredBoneName>
+    <m_useDeferredMovement>false</m_useDeferredMovement>
+    <m_useDeferedRotation>false</m_useDeferedRotation>
+</animNode>

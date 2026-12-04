@@ -1,0 +1,33 @@
+module Base
+{
+    animationsMesh Bear37Anim
+    {
+        meshFile = Bear37,
+        animationDirectory = Bear37,
+        animationPrefix = Bear37_,
+    }
+
+    model Bear37
+    {
+        mesh = Bear37/Bear37_Base,
+        shader = animalEffect,
+        static = false,
+        animationsMesh = Bear37Anim,
+    }
+
+    model Bear37_Skeleton
+    {
+        mesh = Bear37/Bear37_Skeleton,
+        shader = animalEffect,
+        static = false,
+        animationsMesh = Bear37Anim,
+    }
+
+    model Bear37_Skeleton_NoHead
+    {
+        mesh = Bear37/Bear37_Skeleton_NoHead,
+        shader = animalEffect,
+        static = false,
+        animationsMesh = Bear37Anim,
+    }
+}

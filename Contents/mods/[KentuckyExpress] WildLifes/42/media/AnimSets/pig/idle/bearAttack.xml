@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+	<m_Name>bearAttack</m_Name>
+	<m_ConditionPriority>20</m_ConditionPriority>
+	<m_AnimName>FarmPig_Attack_Bite</m_AnimName>
+	<m_BlendTime>0.10</m_BlendTime>
+	<m_Conditions x_name="b34a0001-0001-4001-8001-000000000001">
+		<m_Name>bearAttack</m_Name>
+		<m_Type>BOOL</m_Type>
+		<m_Value>true</m_Value>
+	</m_Conditions>
+</animNode>

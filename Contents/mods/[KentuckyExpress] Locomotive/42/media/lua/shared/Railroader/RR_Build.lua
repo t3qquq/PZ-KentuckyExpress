@@ -53,7 +53,7 @@ Build.DATE = "2026-11-14"
 function Build.describe()
     local version = nil
     pcall(function()
-        local info = getModInfoByID("KentuckyExpress")
+        local info = getModInfoByID("t3Locomotive")
         if info then version = info:getModVersion() end
     end)
     local s = version or "?"

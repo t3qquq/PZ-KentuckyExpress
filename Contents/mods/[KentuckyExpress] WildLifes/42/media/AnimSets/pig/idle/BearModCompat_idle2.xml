@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode x_extends="BearModCompat_idle1.xml">
+  <m_Name>BearModCompat_idle2</m_Name>
+  <m_AnimName>Bear37_Stand_Idle_01</m_AnimName>
+  <m_Looped>false</m_Looped>
+  <m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+  <m_Conditions x_name="fe07b798-113b-4110-8642-4bd63ed38357">
+    <m_Name>idleAction</m_Name>
+    <m_Type>STRING</m_Type>
+    <m_Value>idle1</m_Value>
+  </m_Conditions>
+  <m_Events x_name="9addec2a-592b-4b35-922c-bb6938a91934">
+    <m_EventName>idleActionEnd</m_EventName>
+    <m_Time>End</m_Time>
+    <m_ParameterValue></m_ParameterValue>
+  </m_Events>
+  <m_ConditionPriority>1001</m_ConditionPriority>
+  <m_Conditions>
+    <m_Name>BearModNativeActionVisual</m_Name>
+    <m_Type>BOOL</m_Type>
+    <m_Value>true</m_Value>
+  </m_Conditions>
+  <m_useDeferredMovement>false</m_useDeferredMovement>
+<m_DeferredBoneName>_rootJoint</m_DeferredBoneName><m_useDeferedRotation>false</m_useDeferedRotation></animNode>

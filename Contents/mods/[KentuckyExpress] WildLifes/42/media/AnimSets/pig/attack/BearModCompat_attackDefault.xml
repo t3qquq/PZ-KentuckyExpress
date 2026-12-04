@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+  <m_Name>BearModCompat_attackDefault</m_Name>
+  <m_AnimName>Bear37_Attack_Run_01_AttackF</m_AnimName>
+  <m_SpeedScale>2.50</m_SpeedScale>
+  <m_BlendTime>0.20</m_BlendTime>
+  <m_Events x_name="4d1cfc3c-9a35-4172-9a2c-0c661417b947">
+    <m_EventName>AttackConnect</m_EventName>
+    <m_TimePc>0.95</m_TimePc>
+    <m_ParameterValue></m_ParameterValue>
+  </m_Events>
+  <m_ConditionPriority>1000</m_ConditionPriority>
+  <m_Conditions>
+    <m_Name>BearModNativeActionVisual</m_Name>
+    <m_Type>BOOL</m_Type>
+    <m_Value>true</m_Value>
+  </m_Conditions>
+  <m_useDeferredMovement>false</m_useDeferredMovement>
+<m_DeferredBoneName>_rootJoint</m_DeferredBoneName><m_useDeferedRotation>false</m_useDeferedRotation></animNode>

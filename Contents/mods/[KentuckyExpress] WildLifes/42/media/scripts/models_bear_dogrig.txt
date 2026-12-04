@@ -1,0 +1,16 @@
+module Base
+{
+    animationsMesh BearDogRigAnim
+    {
+        meshFile = Skinned/Bear_DogRig,
+        keepMeshAnimations = true,
+    }
+
+    model Bear_DogRig
+    {
+        mesh = Skinned/Bear_DogRig,
+        shader = animalEffect,
+        static = false,
+        animationsMesh = BearDogRigAnim,
+    }
+}

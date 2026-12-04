@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+  <m_Name>BearModCompat_bearChase</m_Name>
+  <m_AnimName>Bear37_Run</m_AnimName>
+  <!-- Lua raises this native FLOAT playback variable together with actual
+	     movement over 1.5 seconds, following Companion Dogs' proven pattern. -->
+  <m_SpeedScale>animalSpeed</m_SpeedScale>
+  <m_BlendTime>0.00</m_BlendTime>
+  <m_Conditions x_name="bearmod-chase-condition">
+    <m_Name>bearChase</m_Name>
+    <m_Type>BOOL</m_Type>
+    <m_Value>true</m_Value>
+  </m_Conditions>
+  <!-- MP native walk must honor the same bearChase selector as idle.
+       Do not enable animalRunning: native movement ownership stays unchanged. -->
+  <m_Events x_name="bearmod-chase-run-sound">
+    <m_EventName>PlayBreedSound</m_EventName>
+    <m_TimePc>0.31</m_TimePc>
+    <m_ParameterValue>run</m_ParameterValue>
+  </m_Events>
+  <m_ConditionPriority>1010</m_ConditionPriority>
+  <m_Conditions>
+    <m_Name>BearModNativeActionVisual</m_Name>
+    <m_Type>BOOL</m_Type>
+    <m_Value>true</m_Value>
+  </m_Conditions>
+  <m_useDeferredMovement>false</m_useDeferredMovement>
+<m_DeferredBoneName>_rootJoint</m_DeferredBoneName><m_useDeferedRotation>false</m_useDeferedRotation></animNode>

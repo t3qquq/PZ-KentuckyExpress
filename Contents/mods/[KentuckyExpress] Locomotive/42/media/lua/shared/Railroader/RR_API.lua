@@ -81,7 +81,7 @@ local API = {}
 -- should test `>=`, never `==`.
 --------------------------------------------------------------------------
 API.VERSION = 1
-API.MOD_ID  = "KentuckyExpress"
+API.MOD_ID  = "t3Locomotive"
 
 -- How many distinct routes, and how many distinct query points per route, the
 -- projection memo below will hold before it throws the lot away and starts again.

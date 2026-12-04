@@ -1,0 +1,43 @@
+VERSION = 1,
+
+option BearMod.Enabled
+{
+	type = boolean,
+	default = true,
+	page = BearMod,
+	translation = BearMod_Enabled,
+}
+
+option BearMod.SpawnRate
+{
+	type = integer,
+	min = 0,
+	max = 100,
+	default = 8,
+	page = BearMod,
+	translation = BearMod_SpawnRate,
+}
+
+option BearMod.IgnorePlayers
+{
+	type = boolean,
+	default = false,
+	page = BearMod,
+	translation = BearMod_IgnorePlayers,
+}
+
+option BearMod.DebugLogging
+{
+	type = boolean,
+	default = false,
+	page = BearMod,
+	translation = BearMod_DebugLogging,
+}
+
+option BearMod.AdminTestSpawn
+{
+	type = boolean,
+	default = false,
+	page = BearMod,
+	translation = BearMod_AdminTestSpawn,
+}

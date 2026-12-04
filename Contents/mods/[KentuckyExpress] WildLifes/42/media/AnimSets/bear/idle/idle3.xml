@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode x_extends="idle1.xml">
+	<m_Name>idle3</m_Name>
+	<m_AnimName>Bear37_Stand_Idle_02</m_AnimName>
+	<m_Looped>false</m_Looped>
+	<m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+	<m_Conditions x_name="1d558851-27fd-4d9e-910b-99e30d2b9c1f">
+		<m_Name>idleAction</m_Name>
+		<m_Type>STRING</m_Type>
+		<m_Value>idle2</m_Value>
+	</m_Conditions>
+	<m_Events x_name="88e550db-f872-4588-b3fe-69ce270a5fb3">
+		<m_EventName>idleActionEnd</m_EventName>
+		<m_Time>End</m_Time>
+		<m_ParameterValue></m_ParameterValue>
+	</m_Events>
+<m_DeferredBoneName>_rootJoint</m_DeferredBoneName><m_useDeferredMovement>false</m_useDeferredMovement><m_useDeferedRotation>false</m_useDeferedRotation></animNode>

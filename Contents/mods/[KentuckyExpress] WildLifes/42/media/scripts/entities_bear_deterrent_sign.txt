@@ -1,0 +1,53 @@
+module Base
+{
+    xuiSkin default
+    {
+        entity ES_BearMod_DeterrentSign
+        {
+            LuaWindowClass = ISEntityWindow,
+            DisplayName = IGUI_BearMod_WardName,
+            BuildDescription = IGUI_BearMod_WardDescription,
+            Icon = Build_WoodSign,
+        }
+    }
+    entity BearMod_DeterrentSign
+    {
+        component UiConfig
+        {
+            xuiSkin = default,
+            entityStyle = ES_BearMod_DeterrentSign,
+            uiEnabled = false,
+        }
+        component SpriteConfig
+        {
+            health = 200,
+            skillBaseHealth = 0,
+            OnCreate = BearMod.WardBuild.OnCreate,
+            OnIsValid = BearMod.WardBuild.OnIsValid,
+            face W
+            {
+                layer
+                {
+                    row = BearModSpawnWard_0,
+                }
+            }
+        }
+        component CraftRecipe
+        {
+            timedAction = BuildWoodenStructureSmall,
+            time = 80,
+            category = Miscellaneous,
+            SkillRequired = Woodwork:1,
+            xpAward = Woodwork:10,
+            Tooltip = Tooltip_BearMod_WardBuild,
+            inputs
+            {
+                item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],
+                item 1 tags[base:paintbrush] mode:keep,
+                item 3 [Base.Plank],
+                item 3 [Base.Nails],
+                item 1 [Base.PaintRed],
+            }
+        }
+    }
+}

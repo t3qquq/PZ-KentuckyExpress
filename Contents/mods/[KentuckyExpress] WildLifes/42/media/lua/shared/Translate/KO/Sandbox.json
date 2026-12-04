@@ -1,0 +1,12 @@
+{
+    "Sandbox_BearMod": "[KentuckyExpress] 야생동물 설정",
+    "Sandbox_BearMod_Enabled": "곰 모드 활성화",
+    "Sandbox_BearMod_SpawnRate": "숲 출현 빈도",
+    "Sandbox_BearMod_SpawnRate_tooltip": "게임시간 1시간마다 곰이 자연적으로 등장할 기본 확률(%)입니다. 기본값 8은 매 게임시간 1시간마다 8% 확률을 뜻하며, 0은 자연 생성을 끕니다. 숲, 주변 곰, 개체 수 제한 등의 조건을 만족해야 생성됩니다. 멀티에서는 매시간 무작위 플레이어 1명을 기준으로 검사합니다.",
+    "Sandbox_BearMod_IgnorePlayers": "플레이어를 공격 대상으로 무시",
+    "Sandbox_BearMod_IgnorePlayers_tooltip": "활성화하면 곰이 플레이어를 발견하거나 공격 대상으로 삼지 않습니다. 플레이어가 만든 큰 소리는 계속 조사할 수 있습니다.",
+    "Sandbox_BearMod_DebugLogging": "디버그 로그 활성화",
+    "Sandbox_BearMod_DebugLogging_tooltip": "곰의 AI, 이동, 감지, 생성 및 기타 진단 로그를 출력합니다. 문제 확인이 필요할 때만 활성화하세요.",
+    "Sandbox_BearMod_AdminTestSpawn": "관리자용 테스트 곰 소환",
+    "Sandbox_BearMod_AdminTestSpawn_tooltip": "우클릭 메뉴에 테스트 곰 소환 기능을 추가합니다. 멀티플레이에서는 관리자만 사용할 수 있으며, 싱글플레이에서는 현재 플레이어가 사용할 수 있습니다."
+}

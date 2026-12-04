@@ -1,0 +1,2 @@
+-- Retired position probe. Kept as an inert file for overwrite-only test installs.
+-- Callback timing diagnostics now live in BearMod_ClientPerf.lua.

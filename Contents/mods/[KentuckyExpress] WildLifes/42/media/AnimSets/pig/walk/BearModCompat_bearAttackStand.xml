@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+  <!-- Shared MP action phase survives native idle/walk track recreation. -->
+  <m_TrackTimeToVariable>BearModAttackPhase</m_TrackTimeToVariable>
+  <m_Name>BearModCompat_bearAttackStand</m_Name>
+  <!-- Authored close-range standing swipe. The source is four seconds long;
+	     play it at 2x for a heavy but combat-usable two-second attack. -->
+  <m_AnimName>Bear37_Attack_StandAngry_01_Low</m_AnimName>
+  <m_Looped>true</m_Looped>
+  <m_SpeedScale>2.00</m_SpeedScale>
+  <m_BlendTime>0.00</m_BlendTime>
+  <m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+  <m_Conditions x_name="b34a0001-0001-4001-8001-000000000001">
+    <m_Name>bearAttackStand</m_Name>
+    <m_Type>BOOL</m_Type>
+    <m_Value>true</m_Value>
+  </m_Conditions>
+  <m_ConditionPriority>1020</m_ConditionPriority>
+  <m_Conditions>
+    <m_Name>BearModNativeActionVisual</m_Name>
+    <m_Type>BOOL</m_Type>
+    <m_Value>true</m_Value>
+  </m_Conditions>
+  <m_useDeferredMovement>false</m_useDeferredMovement>
+<m_DeferredBoneName>_rootJoint</m_DeferredBoneName><m_useDeferedRotation>false</m_useDeferedRotation></animNode>

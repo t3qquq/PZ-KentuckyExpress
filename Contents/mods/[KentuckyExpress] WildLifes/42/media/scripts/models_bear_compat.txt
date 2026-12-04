@@ -1,0 +1,16 @@
+module Base
+{
+    animationsMesh BearCompatAnim
+    {
+        meshFile = Skinned/Bear_Compat,
+        keepMeshAnimations = true,
+    }
+
+    model Bear_Compat
+    {
+        mesh = Skinned/Bear_Compat,
+        shader = animalEffect,
+        static = false,
+        animationsMesh = BearCompatAnim,
+    }
+}

@@ -1,0 +1,8 @@
+id=t3WildLife
+name=[KentuckyExpress] WildLifes
+description=Build 42 bear wildlife mod with custom Bear37 animations, autonomous roaming, foraging, livestock hunting, combat, and obstacle destruction.
+modversion=0.9.0
+pzversion=42.20.0
+versionMin=42.18.0
+pack=BearModSpawnWard
+tiledef=BearModSpawnWard 6197

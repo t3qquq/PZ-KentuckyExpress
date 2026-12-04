@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+	<m_Name>bearAlertRise</m_Name>
+	<m_ConditionPriority>18</m_ConditionPriority>
+	<m_AnimName>Bear37_Trans_Stand_to_StandHind</m_AnimName>
+	<m_Looped>true</m_Looped>
+	<m_SpeedScale>1.55</m_SpeedScale>
+	<m_BlendTime>0.00</m_BlendTime>
+	<m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+	<m_Conditions x_name="bearmod-pathfind-alert-rise-condition">
+		<m_Name>bearAlertRise</m_Name>
+		<m_Type>BOOL</m_Type>
+		<m_Value>true</m_Value>
+	</m_Conditions>
+<m_DeferredBoneName>_rootJoint</m_DeferredBoneName><m_useDeferredMovement>false</m_useDeferredMovement><m_useDeferedRotation>false</m_useDeferedRotation></animNode>
+

@@ -1,0 +1,2 @@
+-- Retired hit-phase experiment. Intentionally no hooks or runtime code.
+-- Retained as an inert file for copy-over updates of existing installations.

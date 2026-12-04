@@ -20,7 +20,7 @@ RR = RR or {}
 local P = {}
 RR.SeatingProbe = P
 
-P.MOD_ID  = "KentuckyExpress"
+P.MOD_ID  = "t3Locomotive"
 P.TILESET = "rr_caboose_01"
 P.TILES   = 8          -- rr_caboose_01_0..7: four chair facings, four bunk lengths (row 0)
 

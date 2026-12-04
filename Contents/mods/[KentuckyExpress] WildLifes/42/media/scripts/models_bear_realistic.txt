@@ -1,0 +1,16 @@
+module Base
+{
+    animationsMesh BearRealisticAnim
+    {
+        meshFile = Skinned/Bear_Realistic,
+        keepMeshAnimations = true,
+    }
+
+    model Bear_Realistic
+    {
+        mesh = Skinned/Bear_Realistic,
+        shader = animalEffect,
+        static = false,
+        animationsMesh = BearRealisticAnim,
+    }
+}

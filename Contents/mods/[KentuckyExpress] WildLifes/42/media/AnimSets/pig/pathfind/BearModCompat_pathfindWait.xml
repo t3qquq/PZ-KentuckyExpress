@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+  <m_Name>BearModCompat_idle1</m_Name>
+  <m_AnimName>Bear37_Stand_Breathing_01</m_AnimName>
+  <m_BlendTime>0.40</m_BlendTime>
+  <m_SpeedScaleRandomMultiplierMin>0.70</m_SpeedScaleRandomMultiplierMin>
+  <m_SpeedScaleRandomMultiplierMax>1.20</m_SpeedScaleRandomMultiplierMax>
+  <m_Conditions x_name="9f3b3667-8e24-4f5d-aa9c-f801b4981fa3">
+    <m_Name>bMoving</m_Name>
+    <m_Type>BOOL</m_Type>
+    <m_Value>false</m_Value>
+  </m_Conditions>
+  <m_ConditionPriority>1001</m_ConditionPriority>
+  <m_Conditions>
+    <m_Name>BearModNativeActionVisual</m_Name>
+    <m_Type>BOOL</m_Type>
+    <m_Value>true</m_Value>
+  </m_Conditions>
+  <m_useDeferredMovement>false</m_useDeferredMovement>
+<m_DeferredBoneName>_rootJoint</m_DeferredBoneName><m_useDeferedRotation>false</m_useDeferedRotation></animNode>

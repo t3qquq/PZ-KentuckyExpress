@@ -1,0 +1,29 @@
+module Base
+{
+    // Bear charge wrapper around the vanilla small wooden gate break event.
+    // Keeping it mod-local lets us tune the bear impact without changing every
+    // ordinary gate in the game.
+    sound BearModStructureBreak
+    {
+        category = Object,
+        maxInstancesPerEmitter = 1,
+        clip
+        {
+            event = Object/WoodGateSmall/Break,
+            distanceMax = 35,
+            volume = 1.35,
+        }
+    }
+
+    sound BearModAlertGrowl
+    {
+        category = Animal,
+        maxInstancesPerEmitter = 1,
+        clip
+        {
+            file = media/sound/BearModAlertGrowl.wav,
+            distanceMax = 45,
+            volume = 0.90,
+        }
+    }
+}

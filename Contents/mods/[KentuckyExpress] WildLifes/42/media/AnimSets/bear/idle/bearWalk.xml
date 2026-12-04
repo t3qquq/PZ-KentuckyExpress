@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+	<m_Name>bearWalk</m_Name>
+	<m_ConditionPriority>10</m_ConditionPriority>
+	<!-- Use the model's authored walk cycle. Translation remains controlled by
+	     BearMod Lua, independently of this visual playback rate. -->
+	<m_AnimName>Bear37_Walk</m_AnimName>
+	<m_SpeedScale>0.65</m_SpeedScale>
+	<m_BlendTime>0.00</m_BlendTime>
+	<m_Conditions x_name="bearmod-walk-condition">
+		<m_Name>bearWalk</m_Name>
+		<m_Type>BOOL</m_Type>
+		<m_Value>true</m_Value>
+	</m_Conditions>
+	<!-- The custom predator controller remains in Idle while translating the
+	     bear, so footsteps must live on this selected node rather than only on
+	     the vanilla Walk state nodes. -->
+	<m_Events x_name="bearmod-walk-front-sound">
+		<m_EventName>PlayBreedSound</m_EventName>
+		<m_TimePc>0.25</m_TimePc>
+		<m_ParameterValue>walkFront</m_ParameterValue>
+	</m_Events>
+	<m_Events x_name="bearmod-walk-back-sound">
+		<m_EventName>PlayBreedSound</m_EventName>
+		<m_TimePc>0.75</m_TimePc>
+		<m_ParameterValue>walkBack</m_ParameterValue>
+	</m_Events>
+<m_DeferredBoneName>_rootJoint</m_DeferredBoneName><m_useDeferredMovement>false</m_useDeferredMovement><m_useDeferedRotation>false</m_useDeferedRotation></animNode>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+  <m_Name>bearSwipePhased</m_Name>
+  <m_ConditionPriority>21</m_ConditionPriority>
+  <!-- Left-paw half of the server-selected standing swipe pair. -->
+  <m_AnimName>Bear37_Attack_StandAngry_01_Low_Left</m_AnimName>
+  <m_TrackTimeToVariable>BearModSwipePhase</m_TrackTimeToVariable>
+  <m_Looped>true</m_Looped>
+  <m_SpeedScale>1.00</m_SpeedScale>
+  <m_BlendTime>0.00</m_BlendTime>
+  <m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+  <m_Conditions><m_Name>bearAttackStand</m_Name><m_Type>BOOL</m_Type><m_Value>true</m_Value></m_Conditions>
+  <m_Conditions><m_Name>BearModSwipePhased</m_Name><m_Type>BOOL</m_Type><m_Value>true</m_Value></m_Conditions>
+  <m_Conditions><m_Name>BearModSwipeLeft</m_Name><m_Type>BOOL</m_Type><m_Value>true</m_Value></m_Conditions>
+  <m_DeferredBoneName>_rootJoint</m_DeferredBoneName>
+  <m_useDeferredMovement>false</m_useDeferredMovement>
+  <m_useDeferedRotation>false</m_useDeferedRotation>
+</animNode>

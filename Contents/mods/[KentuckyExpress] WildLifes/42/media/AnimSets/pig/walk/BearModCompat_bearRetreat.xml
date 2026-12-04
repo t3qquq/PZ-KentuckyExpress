@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+  <m_Name>BearModCompat_bearRetreat</m_Name>
+  <!-- MP walk mirrors idle's backward selector. This is a baked,
+       time-reversed copy of Bear37_Walk. Lua owns the
+	     backward translation while the bear remains visually facing its target. -->
+  <m_AnimName>Bear37_Walk_Backward</m_AnimName>
+  <m_SpeedScale>0.65</m_SpeedScale>
+  <m_BlendTime>0.00</m_BlendTime>
+  <m_Conditions x_name="bearmod-retreat-condition">
+    <m_Name>bearRetreat</m_Name>
+    <m_Type>BOOL</m_Type>
+    <m_Value>true</m_Value>
+  </m_Conditions>
+  <m_ConditionPriority>1011</m_ConditionPriority>
+  <m_Conditions>
+    <m_Name>BearModNativeActionVisual</m_Name>
+    <m_Type>BOOL</m_Type>
+    <m_Value>true</m_Value>
+  </m_Conditions>
+  <m_useDeferredMovement>false</m_useDeferredMovement>
+<m_DeferredBoneName>_rootJoint</m_DeferredBoneName><m_useDeferedRotation>false</m_useDeferedRotation></animNode>

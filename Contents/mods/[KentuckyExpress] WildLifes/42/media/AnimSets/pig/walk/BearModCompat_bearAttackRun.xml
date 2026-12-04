@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+  <!-- Shared MP action phase survives native idle/walk track recreation. -->
+  <m_TrackTimeToVariable>BearModAttackPhase</m_TrackTimeToVariable>
+  <m_Name>BearModCompat_bearAttackRun</m_Name>
+  <m_AnimName>Bear37_Attack_Run_01_AttackF</m_AnimName>
+  <!-- Keep a valid pose alive until Lua clears bearAttackRun. A completed
+	     non-looping node briefly releases the custom skeleton before handoff. -->
+  <m_Looped>true</m_Looped>
+  <!-- 44 frames at 24 fps, fitted to BearMod's 1.4 s visual window. -->
+  <m_SpeedScale>1.31</m_SpeedScale>
+  <m_BlendTime>0.00</m_BlendTime>
+  <m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+  <m_Conditions x_name="b34a0001-0002-4001-8001-000000000002">
+    <m_Name>bearAttackRun</m_Name>
+    <m_Type>BOOL</m_Type>
+    <m_Value>true</m_Value>
+  </m_Conditions>
+  <m_ConditionPriority>1020</m_ConditionPriority>
+  <m_Conditions>
+    <m_Name>BearModNativeActionVisual</m_Name>
+    <m_Type>BOOL</m_Type>
+    <m_Value>true</m_Value>
+  </m_Conditions>
+  <m_useDeferredMovement>false</m_useDeferredMovement>
+<m_DeferredBoneName>_rootJoint</m_DeferredBoneName><m_useDeferedRotation>false</m_useDeferedRotation></animNode>

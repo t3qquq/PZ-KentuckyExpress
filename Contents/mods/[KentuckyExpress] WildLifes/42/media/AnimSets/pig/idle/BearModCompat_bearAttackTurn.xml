@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+  <!-- Shared MP action phase survives native idle/walk track recreation. -->
+  <m_TrackTimeToVariable>BearModAttackPhase</m_TrackTimeToVariable>
+  <m_Name>BearModCompat_bearAttackTurn</m_Name>
+  <m_AnimName>Bear37_Attack_Run_01_Turn</m_AnimName>
+  <!-- The 39-frame export preserves the source's fractional 38.4 endpoint.
+	     Play it in the original 1.6 seconds and hold the final pose until Lua
+	     atomically hands direction and selection to locomotion. -->
+  <m_Looped>false</m_Looped>
+  <m_SpeedScale>1.015625</m_SpeedScale>
+  <m_BlendTime>0.00</m_BlendTime>
+  <m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+  <m_Conditions x_name="bearmod-attack-turn-condition">
+    <m_Name>bearAttackTurn</m_Name>
+    <m_Type>BOOL</m_Type>
+    <m_Value>true</m_Value>
+  </m_Conditions>
+  <m_ConditionPriority>1021</m_ConditionPriority>
+  <m_Conditions>
+    <m_Name>BearModNativeActionVisual</m_Name>
+    <m_Type>BOOL</m_Type>
+    <m_Value>true</m_Value>
+  </m_Conditions>
+  <m_useDeferredMovement>false</m_useDeferredMovement>
+<m_DeferredBoneName>_rootJoint</m_DeferredBoneName><m_useDeferedRotation>false</m_useDeferedRotation></animNode>

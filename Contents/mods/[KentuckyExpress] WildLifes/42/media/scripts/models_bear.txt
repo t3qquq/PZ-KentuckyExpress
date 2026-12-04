@@ -1,0 +1,22 @@
+module Base
+{
+    model Bear_Body
+    {
+        mesh = Skinned/Bear_Body,
+        shader = animalEffect,
+        static = false,
+        animationsMesh = BearAnim,
+        attachment head
+        {
+            offset = -0.0106 0.2881 0.0874,
+            rotate = -179.0 -5.0 95.0,
+            bone = Dummy01,
+        }
+    }
+
+    animationsMesh BearAnim
+    {
+        meshFile = Skinned/Bear_Body,
+        keepMeshAnimations = true,
+    }
+}
