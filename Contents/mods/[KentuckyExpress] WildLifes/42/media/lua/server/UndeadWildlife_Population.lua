@@ -1,0 +1,208 @@
+require "UndeadWildlife_Core"
+
+local CHECK_TICKS = 300
+local CANDIDATE_ATTEMPTS = 32
+local SEEK_DURATION_MS = 90000
+local tickCounter = 0
+local nextCheckAt = {}
+
+local ENCOUNTER_TYPES = {
+    "infectedraccoon",
+    "infectedcockerel",
+    "infectedchicken",
+    "infectedturkey",
+    "infectedrabbit",
+    "infectedpiglet",
+    "infectedfarmpig",
+    "infecteddeerdoe",
+    "infecteddeerstag",
+    "infectedcow",
+    "infectedcowcalf",
+    "infectedewe",
+    "infectedram",
+    "infectedlamb",
+}
+
+local function getPlayers()
+    if isServer() then
+        return getOnlinePlayers()
+    end
+    return IsoPlayer.getPlayers()
+end
+
+local function getPlayerKey(player)
+    local username = player:getUsername()
+    if username and username ~= "" then
+        return username
+    end
+    return tostring(player:getOnlineID()) .. ":" .. tostring(player:getPlayerNum())
+end
+
+local function isSafehouse(square)
+    if not SafeHouse or not SafeHouse.isSafeHouse then
+        return false
+    end
+    return SafeHouse.isSafeHouse(square, nil, true) and true or false
+end
+
+local function isHiddenFromPlayers(square, players, minimumDistance)
+    for i = 0, players:size() - 1 do
+        local player = players:get(i)
+        if player and not player:isDead() then
+            local dx = square:getX() - player:getX()
+            local dy = square:getY() - player:getY()
+            if dx * dx + dy * dy < minimumDistance * minimumDistance then
+                return false
+            end
+            local visible = false
+            pcall(function()
+                visible = square:isCanSee(player:getPlayerNum())
+            end)
+            if visible then
+                return false
+            end
+        end
+    end
+    return true
+end
+
+local function findSpawnSquare(cell, player, players)
+    local detectionRange = UndeadWildlife.getOption("DetectRange", 20)
+    local maximumDistance = math.max(10, math.floor(detectionRange * 0.9))
+    local minimumDistance = math.max(7, math.floor(maximumDistance * 0.6))
+    for _ = 1, CANDIDATE_ATTEMPTS do
+        local angle = ZombRandFloat(0, math.pi * 2)
+        local distance = minimumDistance + ZombRand(maximumDistance - minimumDistance + 1)
+        local x = math.floor(player:getX() + math.cos(angle) * distance)
+        local y = math.floor(player:getY() + math.sin(angle) * distance)
+        local square = cell:getGridSquare(x, y, player:getZ())
+        if square and square:isOutside() and square:isFree(false) and not isSafehouse(square) and isHiddenFromPlayers(square, players, minimumDistance) then
+            return square
+        end
+    end
+    return nil
+end
+
+local function getDistanceToNearestPlayer(animal, players)
+    local nearestDistance = math.huge
+    for i = 0, players:size() - 1 do
+        local player = players:get(i)
+        if player and not player:isDead() then
+            nearestDistance = math.min(nearestDistance, animal:DistTo(player))
+        end
+    end
+    return nearestDistance
+end
+
+local function maintainEncounterAnimals(players)
+    local cell = getCell()
+    if not cell then
+        return
+    end
+    local despawnRange = UndeadWildlife.getOption("EncounterDespawnRange", 80)
+    local objects = cell:getObjectListForLua()
+    local toRemove = {}
+    for i = 0, objects:size() - 1 do
+        local object = objects:get(i)
+        if instanceof(object, "IsoAnimal") and not object:isDead() and object:getModData().UndeadWildlifeEncounterSpawn == true then
+            if getDistanceToNearestPlayer(object, players) > despawnRange then
+                toRemove[#toRemove + 1] = object
+            end
+        end
+    end
+    for _, animal in ipairs(toRemove) do
+        animal:removeFromWorld()
+        animal:removeFromSquare()
+    end
+end
+
+local function countNearbyEncounters(player)
+    local cell = player:getCell()
+    if not cell then
+        return 0
+    end
+    local count = 0
+    local despawnRange = UndeadWildlife.getOption("EncounterDespawnRange", 80)
+    local objects = cell:getObjectListForLua()
+    for i = 0, objects:size() - 1 do
+        local object = objects:get(i)
+        if instanceof(object, "IsoAnimal") and not object:isDead() and object:getModData().UndeadWildlifeEncounterSpawn == true and object:DistTo(player) <= despawnRange then
+            count = count + 1
+        end
+    end
+    return count
+end
+
+local function pickEncounterType()
+    return ENCOUNTER_TYPES[ZombRand(#ENCOUNTER_TYPES) + 1]
+end
+
+local function getEncounterChance()
+    local startingChance = UndeadWildlife.getOption("PopulationSpawnChance", 5)
+    local weeklyIncrease = UndeadWildlife.getOption("WeeklyEncounterIncrease", 3)
+    local maximumChance = UndeadWildlife.getOption("MaximumEncounterChance", 40)
+    local elapsedWeeks = math.floor(getGameTime():getWorldAgeHours() / (24 * 7))
+    return math.min(maximumChance, startingChance + elapsedWeeks * weeklyIncrease)
+end
+
+local function spawnEncounter(player, players)
+    local cell = player:getCell()
+    if not cell then
+        return false
+    end
+    local square = findSpawnSquare(cell, player, players)
+    if not square then
+        return false
+    end
+    local animalType = pickEncounterType()
+    local animal = IsoAnimal.new(cell, square:getX(), square:getY(), square:getZ(), animalType, UndeadWildlife.pickBreed(animalType))
+    if not animal then
+        return false
+    end
+    animal:setWild(false)
+    animal:getModData().UndeadWildlifeEncounterSpawn = true
+    animal:getModData().UndeadWildlifeEncounterTarget = getPlayerKey(player)
+    animal:getModData().UndeadWildlifeEncounterSeekUntil = getTimestampMs() + SEEK_DURATION_MS
+    animal:addToWorld()
+    return true
+end
+
+local function updateEncounters()
+    if isClient() or not UndeadWildlife.getOption("Enabled", true) or not UndeadWildlife.getOption("EncountersEnabled", true) then
+        return
+    end
+    tickCounter = tickCounter + 1
+    if tickCounter < CHECK_TICKS then
+        return
+    end
+    tickCounter = 0
+    local players = getPlayers()
+    if not players or players:size() == 0 then
+        return
+    end
+    local now = getTimestampMs()
+    local intervalMs = math.max(10, UndeadWildlife.getOption("EncounterCooldownMinutes", 10)) * 60000
+    maintainEncounterAnimals(players)
+    for i = 0, players:size() - 1 do
+        local player = players:get(i)
+        -- [KentuckyExpress] No supplemental encounters for invisible (ghost) admins.
+        if player and not player:isDead() and not player:isInvisible() then
+            local playerKey = getPlayerKey(player)
+            if player:isInARoom() then
+                nextCheckAt[playerKey] = now + intervalMs
+            elseif not nextCheckAt[playerKey] then
+                nextCheckAt[playerKey] = now + intervalMs
+            elseif now >= nextCheckAt[playerKey] then
+                nextCheckAt[playerKey] = now + intervalMs
+                if countNearbyEncounters(player) < UndeadWildlife.getOption("MaxNearby", 2) and ZombRand(100) < getEncounterChance() then
+                    local ok, result = pcall(spawnEncounter, player, players)
+                    if not ok then
+                        print("[UndeadWildlife] Encounter spawn failed: " .. tostring(result))
+                    end
+                end
+            end
+        end
+    end
+end
+
+Events.OnTick.Add(updateEncounters)

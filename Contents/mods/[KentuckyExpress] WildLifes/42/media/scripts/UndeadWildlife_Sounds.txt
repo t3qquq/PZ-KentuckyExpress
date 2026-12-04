@@ -1,0 +1,1455 @@
+
+module Base
+{
+    sound UndeadWildlife_AnimalVoiceBullIdle
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_vocal_bull_idle_01.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceBullPain
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_vocal_bull_pain_01.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceBullDeath
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_vocal_bull_death_01.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceBullStressed
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_bull_vocal_stressed_01.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceBullAttack
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_vocal_bull_attack_01.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceBullIdleV2
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_vocal_bull_idle_02.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceBullPainV2
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_vocal_bull_pain_02.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceBullDeathV2
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_vocal_bull_death_02.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceBullStressedV2
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_bull_vocal_stressed_02.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceBullAttackV2
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_vocal_bull_attack_02.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceBullIdleV3
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_vocal_bull_idle_03.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceBullPainV3
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_vocal_bull_pain_03.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceBullDeathV3
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_vocal_bull_death_03.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceBullStressedV3
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_bull_vocal_stressed_03.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceBullAttackV3
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_vocal_bull_attack_03.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceCowIdle
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_cow_vocal_idle_01.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceCowIdleV2
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_cow_vocal_idle_02.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceCowIdleV3
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_cow_vocal_idle_03.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceCowPain
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_cow_vocal_pain_01.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceCowPainV2
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_cow_vocal_pain_02.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceCowPainV3
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_cow_vocal_pain_03.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceCowDeath
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_cow_vocal_death_02.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceCowDeathV2
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_cow_vocal_death_03.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceCowDeathV3
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_cow_vocal_death_04.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceCowStressed
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_cow_vocal_stressed_02.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceCowStressedV2
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_cow_vocal_stressed_03.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceCowStressedV3
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_cow_vocal_stressed_04.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceCalfIdle
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_calf_vocal_idle_01.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceCalfIdleV2
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_calf_vocal_idle_02.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceCalfIdleV3
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_calf_vocal_idle_03.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceCalfPain
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_calf_vocal_pain_01.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceCalfPainV2
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_calf_vocal_pain_02.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceCalfPainV3
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_calf_vocal_pain_03.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceCalfDeath
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_calf_vocal_death_01.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceCalfDeathV2
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_calf_vocal_death_02.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceCalfDeathV3
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_calf_vocal_death_03.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceCalfStressed
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_calf_vocal_stressed_01.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceCalfStressedV2
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_calf_vocal_stressed_02.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceCalfStressedV3
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_calf_vocal_stressed_03.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceChickenIdleWalk
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_chicken_vocal_idle_walk_01.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceChickenIdleWalkV2
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_chicken_vocal_idle_walk_02.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceChickenIdleFly
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_chicken_vocal_idle_fly_01.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceChickenIdleFlyV2
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_chicken_vocal_idle_fly_02.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceChickenPain
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_chicken_vocal_pain_01.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceChickenPainV2
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_chicken_vocal_pain_02.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceChickenDeath
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_chicken_vocal_death_01.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceChickenDeathV2
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_chicken_vocal_death_02.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceChickenStressed
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_chicken_vocal_stressed_01.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceChickenStressedV2
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_chicken_vocal_stressed_02.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceChickenFight
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_chicken_vocal_fight_v2_01.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceChickenFightV2
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_chicken_vocal_fight_v2_02.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceRabbitIdle
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_rabbit_vocal_idle_01.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceRabbitIdleV2
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_rabbit_vocal_idle_02.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceRabbitIdleV3
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_rabbit_vocal_idle_03.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceRabbitPain
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_rabbit_vocal_pain_01.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceRabbitPainV2
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_rabbit_vocal_pain_02.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceRabbitPainV3
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_rabbit_vocal_pain_03.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceRabbitDeath
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_rabbit_vocal_death_01.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceRabbitDeathV2
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_rabbit_vocal_death_02.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceRabbitDeathV3
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_rabbit_vocal_death_03.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceRabbitStressed
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_rabbit_vocal_stressed_01.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceRabbitStressedV2
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_rabbit_vocal_stressed_02.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceRabbitStressedV3
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_rabbit_vocal_stressed_03.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceBabyRabbitPain
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_baby_rabbit_vocal_pain_01.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceBabyRabbitPainV2
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_baby_rabbit_vocal_pain_02.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceBabyRabbitPainV3
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_baby_rabbit_vocal_pain_03.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceBabyRabbitDeath
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_baby_rabbit_vocal_death_01.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceBabyRabbitDeathV2
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_baby_rabbit_vocal_death_02.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceBabyRabbitDeathV3
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_baby_rabbit_vocal_death_03.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceBabyRabbitStressed
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_baby_rabbit_vocal_stressed_01.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceBabyRabbitStressedV2
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_baby_rabbit_vocal_stressed_02.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceBabyRabbitStressedV3
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_baby_rabbit_vocal_stressed_03.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceSowIdle
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_pig_vocal_idle_01.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceSowIdleV2
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_pig_vocal_idle_02.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceSowPain
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_pig_vocal_pain_01.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceSowPainV2
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_pig_vocal_pain_02.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceSowDeath
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_pig_vocal_death_01.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceSowDeathV2
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_pig_vocal_death_02.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceSowStressed
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_pig_vocal_stressed_01.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceSowStressedV2
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_pig_vocal_stressed_02.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoicePigletIdle
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_piglet_vocal_idle_01.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoicePigletIdleV2
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_piglet_vocal_idle_02.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoicePigletPain
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_piglet_vocal_pain_01.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoicePigletPainV2
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_piglet_vocal_pain_02.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoicePigletDeath
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_piglet_vocal_death_01.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoicePigletDeathV2
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_piglet_vocal_death_02.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoicePigletStressed
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_piglet_vocal_stressed_01.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoicePigletStressedV2
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_piglet_vocal_stressed_02.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceRatIdle
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_rat_vocal_idle_01.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceRatIdleV2
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_rat_vocal_idle_02.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceRatPain
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_rat_vocal_pain_01.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceRatPainV2
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_rat_vocal_pain_02.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceRatDeath
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_rat_vocal_death_01.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceRatDeathV2
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_rat_vocal_death_02.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceRatStressed
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_rat_vocal_stressed_01.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceRatStressedV2
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_rat_vocal_stressed_02.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceLambIdle
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_vocal_lamb_idle_01.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceLambIdleV2
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_vocal_lamb_idle_02.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceLambIdleV3
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_vocal_lamb_idle_03.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceLambPain
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_vocal_lamb_pain_01.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceLambPainV2
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_vocal_lamb_pain_02.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceLambPainV3
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_vocal_lamb_pain_03.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceLambDeath
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_vocal_lamb_death_01.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceLambDeathV2
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_vocal_lamb_death_02.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceLambDeathV3
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_vocal_lamb_death_03.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceLambStressed
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_vocal_lamb_stressed_01.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceLambStressedV2
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_vocal_lamb_stressed_02.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceLambStressedV3
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_vocal_lamb_stressed_03.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceSheepIdle
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_vocal_sheep_idle_01.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceSheepIdleV2
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_vocal_sheep_idle_02.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceSheepIdleV3
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_vocal_sheep_idle_03.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceSheepPain
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_vocal_sheep_pain_01.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceSheepPainV2
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_vocal_sheep_pain_02.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceSheepPainV3
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_vocal_sheep_pain_03.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceSheepDeath
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_vocal_sheep_death_01.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceSheepDeathV2
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_vocal_sheep_death_02.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceSheepDeathV3
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_vocal_sheep_death_03.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceSheepStressed
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_vocal_sheep_stressed_01.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceSheepStressedV2
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_vocal_sheep_stressed_02.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceSheepStressedV3
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_vocal_sheep_stressed_03.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceBuckIdle
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_buck_vocal_idle_01.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceBuckPain
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_buck_vocal_pain_01.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceBuckDeath
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_buck_vocal_death_01.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceBuckStressed
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_buck_vocal_stressed_01.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceDoeIdle
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_doe_vocal_idle_01.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceDoePain
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_doe_vocal_pain_01.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceDoeDeath
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_doe_vocal_death_01.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceDoeStressed
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_doe_vocal_stressed_01.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceFawnIdle
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_fawn_vocal_idle_01.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceFawnPain
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_fawn_vocal_pain_1.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceFawnDeath
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_fawn_vocal_death_01.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceFawnStressed
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_fawn_vocal_stressed_01.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceTurkeyIdleWalk
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_turkey_vocal_idle_01.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceTurkeyPain
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_turkey_vocal_pain_01.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceTurkeyDeath
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_turkey_vocal_death_01.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceTurkeyStressed
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_turkey_vocal_stressed_01.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceTurkeyFight
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_turkey_vocal_fight_01.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceTurkeyPoultIdle
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_baby_turkey_vocal_idle_01.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceTurkeyPoultPain
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_baby_turkey_vocal_pain_01.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceTurkeyPoultDeath
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_baby_turkey_vocal_death_01.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceTurkeyPoultStressed
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_baby_turkey_vocal_stressed_01.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceRaccoonIdle
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_raccoon_vocal_idle_01.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceRaccoonPain
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_raccoon_vocal_pain_01.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceRaccoonDeath
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_raccoon_vocal_death_01.wav,
+            distanceMax = 40,
+        }
+    }
+
+    sound UndeadWildlife_AnimalVoiceRaccoonStressed
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/animal_raccoon_vocal_stressed_01.wav,
+            distanceMax = 40,
+        }
+    }
+}
+
+

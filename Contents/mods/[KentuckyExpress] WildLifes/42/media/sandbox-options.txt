@@ -541,3 +541,181 @@ option WolfPredator.DebugLogs
     page = WolfPredator,
     translation = WolfPredator_DebugLogs,
 }
+
+option UndeadWildlife.Enabled
+{
+	type = boolean,
+	default = true,
+	page = UndeadWildlife,
+	translation = UndeadWildlife_Enabled,
+}
+
+option UndeadWildlife.ReplaceExistingAnimals
+{
+	type = boolean,
+	default = false,
+	page = UndeadWildlife,
+	translation = UndeadWildlife_ReplaceExistingAnimals,
+}
+
+option UndeadWildlife.EncountersEnabled
+{
+	type = boolean,
+	default = true,
+	page = UndeadWildlife,
+	translation = UndeadWildlife_EncountersEnabled,
+}
+
+option UndeadWildlife.PopulationSpawnChance
+{
+	type = integer,
+	min = 0,
+	max = 100,
+	default = 5,
+	page = UndeadWildlife,
+	translation = UndeadWildlife_PopulationSpawnChance,
+}
+
+option UndeadWildlife.WeeklyEncounterIncrease
+{
+	type = integer,
+	min = 0,
+	max = 25,
+	default = 3,
+	page = UndeadWildlife,
+	translation = UndeadWildlife_WeeklyEncounterIncrease,
+}
+
+option UndeadWildlife.MaximumEncounterChance
+{
+	type = integer,
+	min = 0,
+	max = 100,
+	default = 40,
+	page = UndeadWildlife,
+	translation = UndeadWildlife_MaximumEncounterChance,
+}
+
+option UndeadWildlife.EncounterCooldownMinutes
+{
+	type = integer,
+	min = 10,
+	max = 120,
+	default = 10,
+	page = UndeadWildlife,
+	translation = UndeadWildlife_EncounterCooldownMinutes,
+}
+
+option UndeadWildlife.MaxNearby
+{
+	type = integer,
+	min = 1,
+	max = 20,
+	default = 2,
+	page = UndeadWildlife,
+	translation = UndeadWildlife_MaxNearby,
+}
+
+option UndeadWildlife.EncounterDespawnRange
+{
+	type = integer,
+	min = 20,
+	max = 300,
+	default = 80,
+	page = UndeadWildlife,
+	translation = UndeadWildlife_EncounterDespawnRange,
+}
+
+option UndeadWildlife.DetectRange
+{
+	type = double,
+	min = 5.0,
+	max = 50.0,
+	default = 20.0,
+	page = UndeadWildlife,
+	translation = UndeadWildlife_DetectRange,
+}
+
+option UndeadWildlife.DamageMultiplier
+{
+	type = double,
+	min = 0.25,
+	max = 4.0,
+	default = 1.0,
+	page = UndeadWildlife,
+	translation = UndeadWildlife_DamageMultiplier,
+}
+
+option UndeadWildlife.KnockdownChance
+{
+	type = integer,
+	min = 0,
+	max = 100,
+	default = 15,
+	page = UndeadWildlife,
+	translation = UndeadWildlife_KnockdownChance,
+}
+
+option UndeadWildlife.PushEnabled
+{
+	type = boolean,
+	default = true,
+	page = UndeadWildlife,
+	translation = UndeadWildlife_PushEnabled,
+}
+
+option UndeadWildlife.HealthLossMultiplier
+{
+	type = double,
+	min = 0.001,
+	max = 0.05,
+	default = 0.01,
+	page = UndeadWildlife,
+	translation = UndeadWildlife_HealthLossMultiplier,
+}
+
+option UndeadWildlife.ZombiesHuntAnimals
+{
+	type = boolean,
+	default = true,
+	page = UndeadWildlife,
+	translation = UndeadWildlife_ZombiesHuntAnimals,
+}
+
+option UndeadWildlife.ZombieAnimalDetectionRange
+{
+	type = integer,
+	min = 5,
+	max = 75,
+	default = 30,
+	page = UndeadWildlife,
+	translation = UndeadWildlife_ZombieAnimalDetectionRange,
+}
+
+option UndeadWildlife.ZombieKillReanimationChance
+{
+	type = integer,
+	min = 0,
+	max = 100,
+	default = 100,
+	page = UndeadWildlife,
+	translation = UndeadWildlife_ZombieKillReanimationChance,
+}
+
+option UndeadWildlife.ReanimationDelaySeconds
+{
+	type = integer,
+	min = 5,
+	max = 300,
+	default = 30,
+	page = UndeadWildlife,
+	translation = UndeadWildlife_ReanimationDelaySeconds,
+}
+
+option UndeadWildlife.PredationDebug
+{
+	type = boolean,
+	default = false,
+	page = UndeadWildlife,
+	translation = UndeadWildlife_PredationDebug,
+}

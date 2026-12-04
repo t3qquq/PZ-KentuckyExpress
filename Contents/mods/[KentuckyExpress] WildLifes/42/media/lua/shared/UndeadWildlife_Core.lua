@@ -1,0 +1,75 @@
+UndeadWildlife = UndeadWildlife or {}
+UndeadWildlife.HostileTypes = UndeadWildlife.HostileTypes or {}
+UndeadWildlife.KnockdownTypes = UndeadWildlife.KnockdownTypes or {}
+UndeadWildlife.SkeletalTypes = UndeadWildlife.SkeletalTypes or {}
+
+UndeadWildlife.LivingToUndead = {
+    hen = "infectedchicken",
+    cockerel = "infectedcockerel",
+    sow = "infectedfarmpig",
+    boar = "infectedfarmpig",
+    piglet = "infectedpiglet",
+    cow = "infectedcow",
+    bull = "infectedbull",
+    cowcalf = "infectedcowcalf",
+    turkeyhen = "infectedturkey",
+    gobblers = "infectedturkey",
+    rabdoe = "infectedrabbit",
+    rabbuck = "infectedrabbit",
+    doe = "infecteddeerdoe",
+    buck = "infecteddeerstag",
+    ewe = "infectedewe",
+    ram = "infectedram",
+    lamb = "infectedlamb",
+    raccoonboar = "infectedraccoon",
+}
+
+function UndeadWildlife.getOption(name, default)
+    local options = getSandboxOptions and getSandboxOptions()
+    local option = options and options:getOptionByName("UndeadWildlife." .. name)
+    if option then
+        local value = option:getValue()
+        if value ~= nil then
+            return value
+        end
+    end
+    return default
+end
+
+function UndeadWildlife.deepCopy(value)
+    if type(value) ~= "table" then
+        return value
+    end
+    local copy = {}
+    for key, child in pairs(value) do
+        copy[key] = UndeadWildlife.deepCopy(child)
+    end
+    return copy
+end
+
+function UndeadWildlife.pickBreed(animalType)
+    local definition = AnimalDefinitions and AnimalDefinitions.animals[animalType]
+    if not (definition and definition.breeds) then
+        return nil
+    end
+    local breeds = {}
+    for breed in pairs(definition.breeds) do
+        breeds[#breeds + 1] = breed
+    end
+    if #breeds == 0 then
+        return nil
+    end
+    return breeds[ZombRand(#breeds) + 1]
+end
+
+function UndeadWildlife.pickUndeadType(livingType)
+    return UndeadWildlife.LivingToUndead[livingType]
+end
+
+function UndeadWildlife.isNoButcherCorpse(corpse)
+    if not corpse or not corpse.getModData then
+        return false
+    end
+    local modData = corpse:getModData()
+    return modData and (modData.UndeadWildlifeNoButcher == true or UndeadWildlife.SkeletalTypes[modData.AnimalType] == true)
+end
