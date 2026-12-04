@@ -5970,6 +5970,25 @@ if not isServer() then
     setAttackAnim = BearMod.ClientPerf.wrap("BearMod.Behaviour.setAttackAnim", setAttackAnim)
 end
 
+-- [KentuckyExpress] Player hit ranges follow the rendered Bear37 model instead
+-- of fixed tile constants. Factors are measured model reach (model units) x 1.5
+-- (engine model-to-tile scale) x 1.2 margin, multiplied by the animal size:
+--   standing swipe paw tip 0.626 -> 1.13   run-attack paws forward 0.53 -> 0.95
+--   run-attack paws sideways 0.185 -> 0.33
+-- The run-attack rear reach is the body's rear extent (0.47 -> 0.70, no margin)
+-- because the bear travels through a stationary player before the hit frame.
+-- Zombies and animals keep the original ranges.
+BearMod.PlayerStrikeReach = BearMod.PlayerStrikeReach or {
+    swipe = 1.13, swipeMax = 2.5,
+    runForward = 0.95, runRear = 0.70, runLateral = 0.33,
+    minSize = 0.45, maxSize = 2.80, fallbackSize = 2.35,
+}
+function BearMod.PlayerStrikeReach.size(bear)
+    local reach = BearMod.PlayerStrikeReach
+    local size = tonumber(bear:getAnimalSize()) or reach.fallbackSize
+    return math.max(reach.minSize, math.min(reach.maxSize, size))
+end
+
 local function validStrikeTarget(bear, target)
     if not target or target == bear or target:isDead() or not target:getSquare() then
         return false, nil
@@ -5992,8 +6011,9 @@ local function validStrikeTarget(bear, target)
 end
 
 local function targetInsideStrike(bear, target, attackType, dirX, dirY)
-    local valid = validStrikeTarget(bear, target)
+    local valid, targetIsZombie, targetIsAnimal = validStrikeTarget(bear, target)
     if not valid then return false, nil, "invalid_target" end
+    local targetIsPlayer = not targetIsZombie and not targetIsAnimal
     local dx, dy = target:getX() - bear:getX(), target:getY() - bear:getY()
     local distance = math.sqrt(dx * dx + dy * dy)
     if distance <= 0 then return false, distance, "zero_distance" end
@@ -6015,8 +6035,20 @@ local function targetInsideStrike(bear, target, attackType, dirX, dirY)
         headingX, headingY = headingX / headingLength, headingY / headingLength
         local along = dx * headingX + dy * headingY
         local across = math.abs(dx * (-headingY) + dy * headingX)
-        local inside = math.abs(along) <= RUN_HIT_HALF_LENGTH
-            and across <= RUN_HIT_HALF_WIDTH
+        local inside
+        if targetIsPlayer then
+            local reach = BearMod.PlayerStrikeReach
+            local size = reach.size(bear)
+            inside = along <= reach.runForward * size
+                and along >= -reach.runRear * size
+                and across <= reach.runLateral * size
+            if not inside then
+                return false, distance, "outside_player_corridor"
+            end
+        else
+            inside = math.abs(along) <= RUN_HIT_HALF_LENGTH
+                and across <= RUN_HIT_HALF_WIDTH
+        end
         if not inside then return false, distance, "outside_corridor" end
         local clear = hasClearAttackLine(bear, target)
         return clear, distance, clear and "inside_clear" or "line_blocked"
@@ -6024,8 +6056,15 @@ local function targetInsideStrike(bear, target, attackType, dirX, dirY)
 
     local swipeState = BearMod.Attacks[bear:getAnimalID()]
     if swipeState and swipeState.swipeTiming then
+        local playerReach
+        if targetIsPlayer then
+            local reach = BearMod.PlayerStrikeReach
+            playerReach = math.min(reach.swipeMax,
+                reach.swipe * reach.size(bear))
+        end
         local inside, reason = BearMod.CombatTiming.insideSwipe(
-            swipeState.swipeTiming, dx, dy, swipeState.dirX, swipeState.dirY)
+            swipeState.swipeTiming, dx, dy, swipeState.dirX, swipeState.dirY,
+            playerReach, playerReach)
         if not inside then return false, distance, reason end
         local clear = hasClearAttackLine(bear, target)
         return clear, distance, clear and reason or "line_blocked"

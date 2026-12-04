@@ -142,7 +142,9 @@ end
 
 -- An elongated sector measured from the committed starting heading, not the
 -- target's current direction. The non-sweeping side retains the 40-degree limit.
-function T.insideSwipe(t, dx, dy, hx, hy)
+-- forwardReach/lateralReach optionally override the snapshot's reach (used for
+-- model-sized player hits); nil keeps the configured values.
+function T.insideSwipe(t, dx, dy, hx, hy, forwardReach, lateralReach)
     local along, left = dx*hx+dy*hy, dx*hy-dy*hx
     local distance = math.sqrt(dx*dx+dy*dy)
     if distance <= 0 then return false, "zero_distance" end
@@ -151,7 +153,9 @@ function T.insideSwipe(t, dx, dy, hx, hy)
     if angle < -t.rightArcDegrees or angle > t.leftArcDegrees then
         return false, "outside_swipe_arc"
     end
-    if (along/t.forwardReach)^2 + (left/t.lateralReach)^2 > 1 then
+    forwardReach = forwardReach or t.forwardReach
+    lateralReach = lateralReach or t.lateralReach
+    if (along/forwardReach)^2 + (left/lateralReach)^2 > 1 then
         return false, "outside_swipe_reach"
     end
     return true, "inside_swipe"
