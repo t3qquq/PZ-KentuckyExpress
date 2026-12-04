@@ -48,9 +48,18 @@ local function clickedCoordinates(playerIndex, player, worldobjects)
     return nil
 end
 
+-- [KentuckyExpress] Admin bear removal, handled by BearMod.onClientCommand.
+-- radius=nil removes every loaded bear. Same 100-tile radius as the wolf menu.
+local function removeBears(player, x, y, z, radius)
+    if not player then return end
+    print(string.format("[KentuckyExpress] bear admin remove request x=%d y=%d z=%d radius=%s",
+        x, y, z, tostring(radius)))
+    sendClientCommand(player, "BearMod", "adminRemove",
+        { x = x, y = y, z = z, radius = radius })
+end
+
 local function addTestMenu(playerIndex, context, worldobjects, test)
     if test or not BearMod or not BearMod.isEnabled() then return end
-    if not BearMod.isTestSpawnEnabled() then return end
     local player = getSpecificPlayer(playerIndex)
     if not player or not KentuckyExpress.isAdmin(player) then return end
     local x, y, z = clickedCoordinates(playerIndex, player, worldobjects)
@@ -58,10 +67,16 @@ local function addTestMenu(playerIndex, context, worldobjects, test)
     -- [KentuckyExpress] Admin -> Wildlife -> Bear.
     local menu = KentuckyExpress.adminSubMenu(context,
         "IGUI_KentuckyExpress_Wildlife", "IGUI_KentuckyExpress_Bear")
-    menu:addOption(getText("IGUI_BearMod_AdminSpawnNormal"),
-        player, spawnTestBear, x, y, z)
-    menu:addOption(getText("IGUI_BearMod_AdminSpawnHungry"),
-        player, spawnHungryBear, x, y, z)
+    if BearMod.isTestSpawnEnabled() then
+        menu:addOption(getText("IGUI_BearMod_AdminSpawnNormal"),
+            player, spawnTestBear, x, y, z)
+        menu:addOption(getText("IGUI_BearMod_AdminSpawnHungry"),
+            player, spawnHungryBear, x, y, z)
+    end
+    menu:addOption(getText("IGUI_BearMod_AdminRemoveNearby"),
+        player, removeBears, x, y, z, 100)
+    menu:addOption(getText("IGUI_BearMod_AdminRemoveAllLoaded"),
+        player, removeBears, x, y, z, nil)
 end
 
 Events.OnFillWorldObjectContextMenu.Add(BearMod.ClientPerf.wrap("BearMod_TestMenu.OnFillWorldObjectContextMenu.addTestMenu", addTestMenu))

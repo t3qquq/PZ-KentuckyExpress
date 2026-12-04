@@ -18193,7 +18193,75 @@ function BearMod.spawnTestBear(player, args)
     end
 end
 
+-- [KentuckyExpress] Admin bear removal from the shared admin menu
+-- (Admin -> Wildlife -> Bear). radius=nil removes every loaded bear; otherwise
+-- bears on the same floor within radius tiles of (x, y). The retirement record
+-- is closed first so a removed bear never returns as a revenge/retired bear.
+local function adminRemoveBears(player, args)
+    args = args or {}
+    local radius = tonumber(args.radius)
+    local cx = tonumber(args.x) or (player and player:getX()) or 0
+    local cy = tonumber(args.y) or (player and player:getY()) or 0
+    local cz = math.floor(tonumber(args.z) or (player and player:getZ()) or 0)
+    local targets = {}
+    local animals = getCell() and getCell():getObjectList()
+    if animals then
+        for i = 0, animals:size() - 1 do
+            local animal = animals:get(i)
+            if instanceof(animal, "IsoAnimal") then
+                local animalType = animal:getAnimalType()
+                if animalType == "bearmale" or animalType == "bearfemale" or animalType == "bearcub" then
+                    local keep = true
+                    if radius then
+                        local dx, dy = animal:getX() - cx, animal:getY() - cy
+                        keep = math.floor(animal:getZ()) == cz and dx * dx + dy * dy <= radius * radius
+                    end
+                    if keep then targets[#targets + 1] = animal end
+                end
+            end
+        end
+    end
+    local removed = 0
+    local retirement = BearMod.Retirement
+    for i = 1, #targets do
+        local bear = targets[i]
+        local ok, err = pcall(function()
+            local token = bear:getModData().BearModRetirementToken
+            if token and retirement and retirement.store then
+                local record = retirement.store().records[token]
+                if record then record.phase = "retired"; record.data = nil end
+                if retirement.refs then retirement.refs[token] = nil end
+                if retirement.runtime then retirement.runtime[token] = nil end
+            end
+            BearMod.unregisterBear(bear, "admin_remove")
+            bear:remove()
+        end)
+        if ok then removed = removed + 1 else print("BMADMIN remove_failed err=" .. tostring(err)) end
+    end
+    print(string.format("BMADMIN remove_bears radius=%s center=%.0f,%.0f,%d found=%d removed=%d",
+        tostring(radius), cx, cy, cz, #targets, removed))
+    if player then pcall(function() player:Say("Bears removed: " .. tostring(removed)) end) end
+end
+
+local function isAdminCommandPlayer(player)
+    if not isServer() then return true end
+    local accessLevel = ""
+    if player and player.getAccessLevel then
+        local ok, value = pcall(function() return player:getAccessLevel() end)
+        if ok then accessLevel = string.lower(tostring(value or "")) end
+    end
+    return accessLevel == "admin"
+end
+
 function BearMod.onClientCommand(module, command, player, args)
+    if module == "BearMod" and command == "adminRemove" then
+        if not isAdminCommandPlayer(player) then
+            print("BMADMIN remove_rejected reason=admin_required")
+            return
+        end
+        adminRemoveBears(player, args)
+        return
+    end
     if module ~= "BearMod" or command ~= "spawnTest" then return end
     if not BearMod.isTestSpawnEnabled() then
         if BearMod.isDebug("SPAWN") then
