@@ -3873,8 +3873,12 @@ BearMod.setAlertAnim = setAlertAnim
 
 local function playAlertGrowl(bear)
     if isServer() then
+        -- [KentuckyExpress] The position travels with the command so a client
+        -- that has not loaded this bear yet still hears the growl from where
+        -- it was let out (zombies within 24 tiles react to it either way).
         sendServerCommand("BearMod", "alertSound", {
-            id = BearMod.clientAnimalId(bear)
+            id = BearMod.clientAnimalId(bear),
+            x = bear:getX(), y = bear:getY(), z = bear:getZ(),
         })
     else
         pcall(function() bear:getEmitter():playSound("BearModAlertGrowl") end)

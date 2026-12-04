@@ -627,6 +627,29 @@ local function onServerCommand(module, command, args)
         end
         return
     end
+    if command == "alertSound" then
+        -- [KentuckyExpress] A bear this client has not loaded (or not matched
+        -- yet) used to drop the growl silently while nearby zombies still came.
+        -- Fall back to a world emitter at the position sent by the server.
+        local played = false
+        if bear then
+            local emitter = bear:getEmitter()
+            played = pcall(function() emitter:playSoundImpl("BearModAlertGrowl", nil) end)
+            if not played then
+                played = pcall(function() emitter:playSound("BearModAlertGrowl") end)
+            end
+        end
+        local x, y = tonumber(args.x), tonumber(args.y)
+        if not played and x and y then
+            local z = tonumber(args.z) or 0
+            played = pcall(function()
+                getWorld():getFreeEmitter(x, y, z):playSound("BearModAlertGrowl")
+            end)
+            print(string.format("BMSOUND client_growl_fallback id=%s pos=%.1f,%.1f,%.0f played=%s",
+                tostring(args.id), x, y, z, tostring(played)))
+        end
+        return
+    end
     if BearMod.VisualEventCommands[command] then
         local sync = BearMod.ClientVisualEventSync
         local key = tostring(args.id)
@@ -670,12 +693,6 @@ local function onServerCommand(module, command, args)
     if not bear then return end
     if command == "healthVisual" then
         applyHealthVisual(bear, args.stage, args.texture)
-        return
-    end
-    if command == "alertSound" then
-        local emitter = bear:getEmitter()
-        local ok = pcall(function() emitter:playSoundImpl("BearModAlertGrowl", nil) end)
-        if not ok then pcall(function() emitter:playSound("BearModAlertGrowl") end) end
         return
     end
     if command == "locomotionAnim" then
