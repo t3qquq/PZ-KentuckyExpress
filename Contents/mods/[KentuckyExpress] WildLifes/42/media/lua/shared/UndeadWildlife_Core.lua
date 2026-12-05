@@ -32,7 +32,7 @@ UndeadWildlife.FIXED = {
     ZombiesHuntAnimals = false, -- zombies do not hunt living animals
     ReplaceExistingAnimals = false,
     DetectRange = 20,
-    DamageMultiplier = 1.0,
+    DamageMultiplier = 20.0, -- base damage 0.06-0.40 was harmless next to wolves/moose (12); x20 = 1.2-8
     KnockdownChance = 15,
     PushEnabled = true,
 }
