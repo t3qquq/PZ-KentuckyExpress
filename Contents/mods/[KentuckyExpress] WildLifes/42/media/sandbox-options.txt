@@ -62,64 +62,6 @@ option WolfPredator.ZoneFilterEnabled
     translation = WolfPredator_ZoneFilterEnabled,
 }
 
-option WolfPredator.DeepForestSpawnWeight
-{
-    type = double,
-    min = 0.0,
-    max = 100.0,
-    default = 100.0,
-    page = BearMod,
-    translation = WolfPredator_DeepForestSpawnWeight,
-}
-
-option WolfPredator.ForestSpawnWeight
-{
-    type = double,
-    min = 0.0,
-    max = 100.0,
-    default = 70.0,
-    page = BearMod,
-    translation = WolfPredator_ForestSpawnWeight,
-}
-
-option WolfPredator.FarmSpawnWeight
-{
-    type = double,
-    min = 0.0,
-    max = 100.0,
-    default = 40.0,
-    page = BearMod,
-    translation = WolfPredator_FarmSpawnWeight,
-}
-
-option WolfPredator.NoZoneSpawnWeight
-{
-    type = double,
-    min = 0.0,
-    max = 100.0,
-    default = 40.0,
-    page = BearMod,
-    translation = WolfPredator_NoZoneSpawnWeight,
-}
-
-option WolfPredator.TownZoneSpawnWeight
-{
-    type = double,
-    min = 0.0,
-    max = 100.0,
-    default = 1.0,
-    page = BearMod,
-    translation = WolfPredator_TownZoneSpawnWeight,
-}
-
-option WolfPredator.DebugForceSpawn
-{
-    type = boolean,
-    default = false,
-    page = BearMod,
-    translation = WolfPredator_DebugForceSpawn,
-}
-
 option WolfPredator.DebugLogs
 {
     type = boolean,

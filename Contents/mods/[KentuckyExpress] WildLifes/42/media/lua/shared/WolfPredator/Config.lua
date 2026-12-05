@@ -46,7 +46,14 @@ WolfPredatorConfig.FIXED = {
     SafehouseBuffer = 0,
     WanderRadius = 48.0,
     ZoneDepletionEnabled = false,
+    -- Terrain acceptance rolls (%), used while ZoneFilterEnabled is on.
+    DeepForestSpawnWeight = 100.0,
+    ForestSpawnWeight = 70.0,
+    FarmSpawnWeight = 40.0,
+    NoZoneSpawnWeight = 40.0,
     RoadSpawnWeight = 15.0,
+    TownZoneSpawnWeight = 1.0,
+    DebugForceSpawn = false,
 }
 
 function WolfPredatorConfig.isFixed(name)

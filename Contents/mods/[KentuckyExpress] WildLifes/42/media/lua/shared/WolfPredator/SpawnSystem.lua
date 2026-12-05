@@ -652,10 +652,8 @@ end
 function WolfPredatorSpawn.initialize()
     WolfPredatorSpawn.applySandbox()
     log("spawn system initialized")
-    if SandboxVars and SandboxVars.WolfPredator and SandboxVars.WolfPredator.DebugForceSpawn ~= nil then
-        WolfPredatorSpawn.config.debugForceSpawnOnStart = SandboxVars.WolfPredator.DebugForceSpawn == true
-        log("sandbox override: debugForceSpawnOnStart=" .. tostring(WolfPredatorSpawn.config.debugForceSpawnOnStart))
-    end
+    -- [KentuckyExpress] DebugForceSpawn is fixed off in WolfPredatorConfig.FIXED;
+    -- the direct SandboxVars override was removed with the option.
     local realMs = nowRealMs()
     WolfPredatorSpawn.state.nextConfigRefreshMs = realMs + WolfPredatorSpawn.config.configRefreshIntervalMs
     WolfPredatorSpawn.state.nextTrackingMs = realMs
