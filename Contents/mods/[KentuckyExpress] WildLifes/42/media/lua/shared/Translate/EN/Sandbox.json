@@ -25,7 +25,7 @@
     "Sandbox_BearMod_Divider_Hunting": "___________________ Moose & Feral Hogs ___________________",
     "Sandbox_BearMod_Divider_Hunting_tooltip": "Divider (no setting).",
     "Sandbox_HuntingAnimals_MooseSpawnChance": "Moose spawn chance (%%)",
-    "Sandbox_HuntingAnimals_MooseSpawnChance_tooltip": "Chance per game hour for each player outdoors. Rolled every 10 game minutes at a sixth of this value. Needs no moose within 100 squares and some trees nearby; a bull and a cow (a calf one time in two) appear 28 to 45 squares from the player. 0 turns natural moose spawns off. The default 10 is about 2.4 a day for a player outdoors all day.",
+    "Sandbox_HuntingAnimals_MooseSpawnChance_tooltip": "Chance per game hour for each player outdoors. Rolled every 10 game minutes at a sixth of this value. Needs no moose within 100 squares and some trees nearby; a bull and a cow (a calf one time in two) appear 60 to 80 squares from the player. 0 turns natural moose spawns off. The default 10 is about 2.4 a day for a player outdoors all day.",
     "Sandbox_HuntingAnimals_HogSpawnChance": "Wild boar spawn chance (%%)",
-    "Sandbox_HuntingAnimals_HogSpawnChance_tooltip": "Chance per game hour for each player outdoors. Rolled every 10 game minutes at a sixth of this value. Needs no wild boar within 100 squares; a herd of one boar and 2 to 6 sows (half of them with a piglet) appears 28 to 45 squares from the player. 0 turns natural wild boar spawns off. The default 6 is about 1.4 a day for a player outdoors all day."
+    "Sandbox_HuntingAnimals_HogSpawnChance_tooltip": "Chance per game hour for each player outdoors. Rolled every 10 game minutes at a sixth of this value. Needs no wild boar within 100 squares; a herd of one boar and 2 to 6 sows (half of them with a piglet) appears 60 to 80 squares from the player. 0 turns natural wild boar spawns off. The default 6 is about 1.4 a day for a player outdoors all day."
 }

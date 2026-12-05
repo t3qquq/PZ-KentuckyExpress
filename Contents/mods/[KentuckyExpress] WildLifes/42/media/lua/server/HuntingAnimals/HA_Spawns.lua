@@ -343,7 +343,8 @@ Spawns.inTown = inTown
 -- sight). A moving player (on foot, noclip or driving) gets it 32 to 50 squares AHEAD, off to either
 -- side of the way he goes: placed behind, a traveller never met a group (owner's noclip run, 2026-11-25).
 -- 50 stays inside the loaded ground round the player.
-local function spawnSquare(player, vx, vy)
+-- Kentucky Express: dminOver/dmaxOver replace the distance band (the hourly rolls use 60 to 80)
+local function spawnSquare(player, vx, vy, dminOver, dmaxOver)
     local px, py = player:getX(), player:getY()
     local base, spread, dmin, dmax
     if vx and (vx * vx + vy * vy) > 0 then
@@ -353,6 +354,7 @@ local function spawnSquare(player, vx, vy)
         pcall(function() local v = player:getForwardDirection(); fx, fy = v:getX(), v:getY() end)
         base, spread, dmin, dmax = math.atan2(-fy, -fx), 1.4, 28, 45
     end
+    if dminOver and dmaxOver then dmin, dmax = dminOver, dmaxOver end
     local cell = getCell()
     for _ = 1, 24 do
         local a = base + ZombRandFloat(-spread, spread)
@@ -752,8 +754,10 @@ end
 -- mod's bears and wolves, every player outdoors gets one roll per species every 10 game minutes (sandbox
 -- HuntingAnimals.<option> is the chance per HOUR in percent; each roll uses a sixth of it). A hit needs none of that species within `near` squares and, for
 -- the moose, some trees about; the group (Spawns.group: moose a bull and a cow, a calf one time in two;
--- hogs a boar, 2 to 6 sows and a piglet for half of them) is set 28 to 45 squares behind the player by
+-- hogs a boar, 2 to 6 sows and a piglet for half of them) is set 60 to 80 squares behind the player by
 -- the same ground rules as before (no roads, towns, pens or houses).
+-- how far from the player a group is set: the same band as this mod's bears, wolves and infected animals
+local SPAWN_MIN, SPAWN_MAX = 60, 80
 local ROLLS_PER_HOUR = 6                     -- Spawns.hourly runs on EveryTenMinutes
 local HOURLY = {
     -- trees: share of tree squares within 30 squares of the player that the species needs
@@ -790,7 +794,7 @@ local function hourlyRoll(p, h, chance)
         log(("%s roll hit for %s, skipped: trees %.1f%% (need %.1f%%)"):format(sp, who, share * 100, h.trees * 100))
         return
     end
-    local sq = spawnSquare(p)
+    local sq = spawnSquare(p, nil, nil, SPAWN_MIN, SPAWN_MAX)
     if not sq then log(("%s roll hit for %s, skipped: no free ground"):format(sp, who)); return end
     local n = Spawns.group(sp, sq)
     log(("%s x%d for %s at %d,%d (roll chance %.2f%%, roll %.2f, trees %.1f%%)"):format(
