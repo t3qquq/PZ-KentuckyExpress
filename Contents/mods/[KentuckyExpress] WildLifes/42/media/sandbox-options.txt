@@ -114,54 +114,6 @@ option WolfPredator.AnimalStressIntervalSeconds
     translation = WolfPredator_AnimalStressIntervalSeconds,
 }
 
-option WolfPredator.KillSuppressionPerWolf
-{
-    type = double,
-    min = 0.0,
-    max = 100.0,
-    default = 35.0,
-    page = BearMod,
-    translation = WolfPredator_KillSuppressionPerWolf,
-}
-
-option WolfPredator.ZoneRecoveryHours
-{
-    type = double,
-    min = 1.0,
-    max = 720.0,
-    default = 72.0,
-    page = BearMod,
-    translation = WolfPredator_ZoneRecoveryHours,
-}
-
-option WolfPredator.MinRepopulationSpawnFactor
-{
-    type = double,
-    min = 0.0,
-    max = 100.0,
-    default = 10.0,
-    page = BearMod,
-    translation = WolfPredator_MinRepopulationSpawnFactor,
-}
-
-option WolfPredator.ReplenishAsPups
-{
-    type = boolean,
-    default = true,
-    page = BearMod,
-    translation = WolfPredator_ReplenishAsPups,
-}
-
-option WolfPredator.ReplenishPupChance
-{
-    type = double,
-    min = 0.0,
-    max = 100.0,
-    default = 100.0,
-    page = BearMod,
-    translation = WolfPredator_ReplenishPupChance,
-}
-
 option WolfPredator.ZoneFilterEnabled
 {
     type = boolean,
