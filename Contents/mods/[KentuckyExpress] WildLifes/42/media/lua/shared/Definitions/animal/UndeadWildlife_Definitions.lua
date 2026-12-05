@@ -82,6 +82,12 @@ UndeadWildlife.HostileTypes["undeadraccoon"] = true
 UndeadWildlife.KnockdownTypes = UndeadWildlife.KnockdownTypes or {}
 
 local function getOption(name, default)
+    -- [KentuckyExpress] Fixed values from UndeadWildlife_Core take priority.
+    if UndeadWildlife and UndeadWildlife.FIXED
+            and string.sub(name, 1, 15) == "UndeadWildlife." then
+        local fixed = UndeadWildlife.FIXED[string.sub(name, 16)]
+        if fixed ~= nil then return fixed end
+    end
     local option = getSandboxOptions():getOptionByName(name)
     if option then
         local value = option:getValue()

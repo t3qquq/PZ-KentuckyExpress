@@ -30,6 +30,11 @@ UndeadWildlife.FIXED = {
     Enabled = true,
     MaxNearby = 7,
     ZombiesHuntAnimals = false, -- zombies do not hunt living animals
+    ReplaceExistingAnimals = false,
+    DetectRange = 20,
+    DamageMultiplier = 1.0,
+    KnockdownChance = 15,
+    PushEnabled = true,
 }
 
 function UndeadWildlife.getOption(name, default)

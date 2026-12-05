@@ -78,22 +78,6 @@ option BearMod.Divider_Infected
 	translation = BearMod_Divider_Infected,
 }
 
-option UndeadWildlife.ReplaceExistingAnimals
-{
-	type = boolean,
-	default = false,
-	page = BearMod,
-	translation = UndeadWildlife_ReplaceExistingAnimals,
-}
-
-option BearMod.Divider_InfectedEncounter
-{
-	type = boolean,
-	default = false,
-	page = BearMod,
-	translation = BearMod_Divider_InfectedEncounter,
-}
-
 option UndeadWildlife.EncountersEnabled
 {
 	type = boolean,
@@ -150,50 +134,4 @@ option UndeadWildlife.EncounterDespawnRange
 	default = 80,
 	page = BearMod,
 	translation = UndeadWildlife_EncounterDespawnRange,
-}
-
-option BearMod.Divider_InfectedCombat
-{
-	type = boolean,
-	default = false,
-	page = BearMod,
-	translation = BearMod_Divider_InfectedCombat,
-}
-
-option UndeadWildlife.DetectRange
-{
-	type = double,
-	min = 5.0,
-	max = 50.0,
-	default = 20.0,
-	page = BearMod,
-	translation = UndeadWildlife_DetectRange,
-}
-
-option UndeadWildlife.DamageMultiplier
-{
-	type = double,
-	min = 0.25,
-	max = 4.0,
-	default = 1.0,
-	page = BearMod,
-	translation = UndeadWildlife_DamageMultiplier,
-}
-
-option UndeadWildlife.KnockdownChance
-{
-	type = integer,
-	min = 0,
-	max = 100,
-	default = 15,
-	page = BearMod,
-	translation = UndeadWildlife_KnockdownChance,
-}
-
-option UndeadWildlife.PushEnabled
-{
-	type = boolean,
-	default = true,
-	page = BearMod,
-	translation = UndeadWildlife_PushEnabled,
 }
