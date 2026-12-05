@@ -141,32 +141,34 @@ local function updateEncounters()
         return
     end
 
-    -- [KentuckyExpress] One roll per player per in-game hour, like bears and
-    -- wolves. Only players who are outdoors when the hour turns are rolled.
-    local worldHour = math.floor(getGameTime():getWorldAgeHours())
+    -- [KentuckyExpress] One roll per player per 10 in-game minutes, like bears
+    -- and wolves. Only players who are outdoors at that moment are rolled.
+    -- PopulationSpawnChance stays a per-hour percentage: each roll uses a sixth
+    -- of it. worldHour below is the 10-minute slot number (hours * 6).
+    local worldHour = math.floor(getGameTime():getWorldAgeHours() * 6)
     if lastRollWorldHour == worldHour then
         return
     end
     lastRollWorldHour = worldHour
-    local chance = getEncounterChance()
+    local chance = getEncounterChance() / 6
     local cap = UndeadWildlife.getOption("MaxGlobal", 10)
     local loaded = countLoadedEncounters()
     for i = 0, players:size() - 1 do
         if loaded >= cap then
-            print("[UndeadWildlife] hourly roll hour=" .. tostring(worldHour)
+            print("[UndeadWildlife] 10min roll slot=" .. tostring(worldHour)
                 .. " stopped: loaded=" .. tostring(loaded) .. " cap=" .. tostring(cap))
             break
         end
         local player = players:get(i)
         -- [KentuckyExpress] No supplemental encounters for invisible (ghost) admins.
         if player and not player:isDead() and not player:isInvisible() and not player:isInARoom() then
-            local roll = ZombRand(100)
+            local roll = ZombRandFloat(0, 100)
             if roll < chance then
                 local ok, result = pcall(spawnEncounter, player, players)
                 if ok and result == true then
                     loaded = loaded + 1
                 end
-                print("[UndeadWildlife] hourly roll hour=" .. tostring(worldHour)
+                print("[UndeadWildlife] 10min roll slot=" .. tostring(worldHour)
                     .. " player=" .. tostring(getPlayerKey(player))
                     .. " roll=" .. tostring(roll) .. " chance=" .. tostring(chance)
                     .. " result=spawn ok=" .. tostring(ok) .. " spawned=" .. tostring(result)

@@ -1229,10 +1229,12 @@ local function onTick()
         return
     end
 
-    -- [KentuckyExpress] One automatic roll per eligible player per in-game
-    -- hour, like natural bear spawns. The 5 s scan keeps running for tracking;
-    -- only the roll is gated. Caps (global, sector) still bound the total.
-    local worldHour = math.floor(WolfPredatorSpawn.worldHours())
+    -- [KentuckyExpress] One automatic roll per eligible player per 10 in-game
+    -- minutes, like natural bear spawns. The 5 s scan keeps running for
+    -- tracking; only the roll is gated. Caps (global, sector) still bound the
+    -- total. SpawnChance stays a per-hour percentage: each roll uses a sixth
+    -- of it. worldHour below is the 10-minute slot number (hours * 6).
+    local worldHour = math.floor(WolfPredatorSpawn.worldHours() * 6)
     if WolfPredatorSpawn.state.lastRollWorldHour == worldHour then return end
     WolfPredatorSpawn.state.lastRollWorldHour = worldHour
 
@@ -1246,18 +1248,18 @@ local function onTick()
         local player = candidates[((offset - 1 + n) % count) + 1]
         if not registryFresh then refreshLoadedWolfRegistry() registryFresh = true end
         updatePlayerMovement(player)
-        local chance = getSpawnChance(player)
+        local chance = getSpawnChance(player) / 6
         if WolfPredatorSpawn.config.debugLogEveryCheck then
             log(string.format("scan player=%s moved=%.1f loaded=%d tracked=%d auto=%s chance=%.2f", playerUniqueKey(player), getPlayerMovement(player), countLoadedWolvesGlobal(), WolfPredatorSpawn.state.activeWolfCount, tostring(WolfPredatorSpawn.config.autoSpawn), chance))
         end
         if not canSpawn(player) then
-            log("hourly roll skipped hour=" .. tostring(worldHour) .. " player=" .. tostring(playerUniqueKey(player)) .. " (blocked)")
+            log("10min roll skipped slot=" .. tostring(worldHour) .. " player=" .. tostring(playerUniqueKey(player)) .. " (blocked)")
         else
-            local automaticRoll = ZombRand(1000) / 1000.0
+            local automaticRoll = ZombRandFloat(0, 1)
             if automaticRoll >= chance then
-                log(string.format("hourly roll hour=%s player=%s roll=%.3f chance=%.3f result=miss", tostring(worldHour), tostring(playerUniqueKey(player)), automaticRoll, chance))
+                log(string.format("10min roll slot=%s player=%s roll=%.3f chance=%.3f result=miss", tostring(worldHour), tostring(playerUniqueKey(player)), automaticRoll, chance))
             else
-                print(string.format("[WolfPredator] [KentuckyExpress] hourly roll hour=%s player=%s roll=%.3f chance=%.3f result=spawn",
+                print(string.format("[WolfPredator] [KentuckyExpress] 10min roll slot=%s player=%s roll=%.3f chance=%.3f result=spawn",
                     tostring(worldHour), tostring(playerUniqueKey(player)), automaticRoll, chance))
                 spawnPackInternal(player, "automatic", true, false, false)
                 registryFresh = false

@@ -749,11 +749,12 @@ end
 
 -- ---------------------------------------------------------------------------- Kentucky Express
 -- Natural spawns here do not use the area timers above (Spawns.tick is not hooked up below). Like this
--- mod's bears and wolves, every player outdoors gets one roll per species each game hour (sandbox
--- HuntingAnimals.<option>, percent). A hit needs none of that species within `near` squares and, for
+-- mod's bears and wolves, every player outdoors gets one roll per species every 10 game minutes (sandbox
+-- HuntingAnimals.<option> is the chance per HOUR in percent; each roll uses a sixth of it). A hit needs none of that species within `near` squares and, for
 -- the moose, some trees about; the group (Spawns.group: moose a bull and a cow, a calf one time in two;
 -- hogs a boar, 2 to 6 sows and a piglet for half of them) is set 28 to 45 squares behind the player by
 -- the same ground rules as before (no roads, towns, pens or houses).
+local ROLLS_PER_HOUR = 6                     -- Spawns.hourly runs on EveryTenMinutes
 local HOURLY = {
     -- trees: share of tree squares within 30 squares of the player that the species needs
     { species = "moose", option = "MooseSpawnChance", near = 100, trees = 0.05 },
@@ -792,7 +793,7 @@ local function hourlyRoll(p, h, chance)
     local sq = spawnSquare(p)
     if not sq then log(("%s roll hit for %s, skipped: no free ground"):format(sp, who)); return end
     local n = Spawns.group(sp, sq)
-    log(("%s x%d for %s at %d,%d (chance %.1f%%, roll %.1f, trees %.1f%%)"):format(
+    log(("%s x%d for %s at %d,%d (roll chance %.2f%%, roll %.2f, trees %.1f%%)"):format(
         sp, n, who, sq:getX(), sq:getY(), chance, roll, share * 100))
 end
 
@@ -800,6 +801,7 @@ function Spawns.hourly()
     for _, h in ipairs(HOURLY) do
         local chance = sb(h.option, 0)
         if type(chance) == "number" and chance > 0 then
+            chance = chance / ROLLS_PER_HOUR
             for _, p in ipairs(players()) do
                 local ok, err = pcall(hourlyRoll, p, h, chance)
                 if not ok then log(h.species .. " roll failed: " .. tostring(err)) end
@@ -855,7 +857,7 @@ end
 if Events then
     -- Kentucky Express: the original area-timer spawner (Spawns.tick) is not used; see Spawns.hourly
     Events.EveryTenMinutes.Add(function() pcall(Spawns.thin) end)
-    Events.EveryHours.Add(function() pcall(Spawns.hourly) end)
+    Events.EveryTenMinutes.Add(function() pcall(Spawns.hourly) end)
     if isServer() then
         Events.OnClientCommand.Add(function(module, command, player, args)
             if module ~= "HuntingAnimals" then return end

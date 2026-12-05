@@ -18088,7 +18088,7 @@ function BearMod.tryNaturalSpawn()
     local options = SandboxVars and SandboxVars.BearMod
     local players = BearMod.NaturalSpawn.players()
     if #players == 0 then return end
-    -- [KentuckyExpress] One roll per player per in-game hour (was one random
+    -- [KentuckyExpress] One roll per player per 10 in-game minutes (was one random
     -- anchor for the whole server). Start from a random player so the
     -- players*2 cap does not always favour the same connection order.
     local start = ZombRand(1, #players + 1)
@@ -18111,8 +18111,10 @@ function BearMod.NaturalSpawn.tryForAnchor(options, players, anchor)
     local baseChance = tonumber(options and options.SpawnRate) or 8
     local pressureBonus = BearMod.HuntingPressure.bonusAt(
         anchor:getX(), anchor:getY())
-    local chance = math.max(0, math.min(100, baseChance + pressureBonus))
-    if chance <= 0 or ZombRand(0, 100) >= chance then
+    -- [KentuckyExpress] SpawnRate stays a per-hour percentage; the roll runs
+    -- every 10 in-game minutes, so each roll uses a sixth of it.
+    local chance = math.max(0, math.min(100, baseChance + pressureBonus)) / 6
+    if chance <= 0 or ZombRandFloat(0, 100) >= chance then
         if DEBUG_AI_STATE then print("BMSPAWNLIMIT phase=skip reason=chance chance=" .. tostring(chance)) end
         return
     end
@@ -18150,7 +18152,7 @@ function BearMod.NaturalSpawn.tryForAnchor(options, players, anchor)
 end
 
 if not isClient() and Events.EveryHours then
-    Events.EveryHours.Add(BearMod.tryNaturalSpawn)
+    Events.EveryTenMinutes.Add(BearMod.tryNaturalSpawn)
 end
 
 function BearMod.spawnTestBear(player, args)
