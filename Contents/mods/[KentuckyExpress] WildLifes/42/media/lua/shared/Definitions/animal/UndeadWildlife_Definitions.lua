@@ -71,6 +71,10 @@ local HERD_DEFINITIONS = {
 }
 
 local MAX_DAMAGE = 0.40
+-- [KentuckyExpress] Fixed balance value (no sandbox option). This is the
+-- healthLossMultiplier of the strongest entry (damage == MAX_DAMAGE); weaker
+-- animals scale up from it in registerHerdEntry. Higher = dies faster.
+local HEALTH_LOSS_MULTIPLIER = 0.03
 
 UndeadWildlife.HostileTypes = UndeadWildlife.HostileTypes or {}
 UndeadWildlife.HostileTypes["undeadraccoon"] = true
@@ -189,11 +193,13 @@ local function registerHerdEntry(entry, healthLossMultiplier, damageMultiplier)
 end
 
 local function registerSkeletonHerd()
-    local healthLossMultiplier = getOption("UndeadWildlife.HealthLossMultiplier", 0.01)
+    local healthLossMultiplier = HEALTH_LOSS_MULTIPLIER
     local damageMultiplier = getOption("UndeadWildlife.DamageMultiplier", 1.0)
     for _, entry in ipairs(HERD_DEFINITIONS) do
         registerHerdEntry(entry, healthLossMultiplier, damageMultiplier)
     end
+    print("[UndeadWildlife] herd registered healthLossMultiplier=" .. tostring(healthLossMultiplier)
+        .. " damageMultiplier=" .. tostring(damageMultiplier))
 end
 
 Events.OnGameBoot.Add(registerSkeletonHerd)

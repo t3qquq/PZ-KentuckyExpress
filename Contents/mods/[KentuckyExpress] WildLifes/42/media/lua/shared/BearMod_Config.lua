@@ -64,8 +64,10 @@ function BearMod.isDebug(category)
     return not categories or categories[category] ~= false
 end
 
+-- [KentuckyExpress] Always on (sandbox option removed). The menu and the
+-- server command are still restricted to admins.
 function BearMod.isTestSpawnEnabled()
-    return sandboxBoolean("AdminTestSpawn", BearMod.ENABLE_TEST_SPAWN)
+    return true
 end
 
 function BearMod.debugPrint(category, ...)

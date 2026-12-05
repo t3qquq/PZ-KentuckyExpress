@@ -24,7 +24,16 @@ UndeadWildlife.LivingToUndead = {
     raccoonboar = "infectedraccoon",
 }
 
+-- [KentuckyExpress] Fixed values; these options were removed from
+-- sandbox-options.txt, so getOption returns them before the sandbox.
+UndeadWildlife.FIXED = {
+    MaxNearby = 7,
+}
+
 function UndeadWildlife.getOption(name, default)
+    if UndeadWildlife.FIXED[name] ~= nil then
+        return UndeadWildlife.FIXED[name]
+    end
     local options = getSandboxOptions and getSandboxOptions()
     local option = options and options:getOptionByName("UndeadWildlife." .. name)
     if option then

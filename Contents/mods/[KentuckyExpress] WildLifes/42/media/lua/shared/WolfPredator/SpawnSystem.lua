@@ -41,8 +41,19 @@ function WolfPredatorSpawn.applyPreset()
     end
     local preset = WolfPredatorSpawn.PRESETS[presetIndex]
     if not preset then return presetIndex end -- 1 = Manual, sliders untouched
+    -- [KentuckyExpress] Presets must not override the fixed values in
+    -- WolfPredatorConfig.FIXED (spawn-config key -> sandbox option name).
+    local fixedKeys = {
+        maxWolvesLoadedGlobal = "MaxWolvesGlobal",
+        minDistanceFromAnyPlayer = "MinSpawnDistanceFromPlayers",
+        zoneDepletionEnabled = "ZoneDepletionEnabled",
+    }
     for key, value in pairs(preset) do
-        WolfPredatorSpawn.config[key] = value
+        local optionName = fixedKeys[key]
+        if not (optionName and WolfPredatorConfig and WolfPredatorConfig.isFixed
+                and WolfPredatorConfig.isFixed(optionName)) then
+            WolfPredatorSpawn.config[key] = value
+        end
     end
     return presetIndex
 end
