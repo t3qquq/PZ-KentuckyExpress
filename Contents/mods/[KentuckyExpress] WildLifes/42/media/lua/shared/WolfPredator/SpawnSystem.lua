@@ -585,7 +585,7 @@ function WolfPredatorSpawn.applySandbox()
     if WolfPredatorConfig then
         WolfPredatorSpawn.config.enabled = WolfPredatorConfig.bool("Enabled", true)
         WolfPredatorSpawn.config.autoSpawn = WolfPredatorConfig.bool("AutoSpawn", true)
-        WolfPredatorSpawn.config.baseSpawnChance = WolfPredatorConfig.number("SpawnChance", 12.0) / 100.0
+        WolfPredatorSpawn.config.baseSpawnChance = WolfPredatorConfig.number("SpawnChance", 8.0) / 100.0
         WolfPredatorSpawn.config.minTimeBetweenSpawns = WolfPredatorConfig.integer("SpawnCooldownMinutes", 60) * 60
         WolfPredatorSpawn.config.packSizeMin = math.max(1, WolfPredatorConfig.integer("PackMin", 1))
         WolfPredatorSpawn.config.packSizeMax = math.max(WolfPredatorSpawn.config.packSizeMin, WolfPredatorConfig.integer("PackMax", 2))
@@ -865,7 +865,8 @@ end
 
 local function getSpawnChance(player)
     local hour = getGameTime():getHour()
-    local timeMultiplier = (hour >= 20 or hour < 6) and 1.5 or 1.0
+    -- [KentuckyExpress] Night (20:00-06:00) doubles the hourly chance.
+    local timeMultiplier = (hour >= 20 or hour < 6) and 2.0 or 1.0
     local distanceMoved = getPlayerMovement(player)
     local distanceBonus = math.floor(distanceMoved / WolfPredatorSpawn.config.distanceMilestone) * WolfPredatorSpawn.config.distanceSpawnBonus
     local chance = math.min(1.0, (WolfPredatorSpawn.config.baseSpawnChance + distanceBonus) * timeMultiplier)
@@ -1229,6 +1230,13 @@ local function onTick()
         return
     end
 
+    -- [KentuckyExpress] One automatic roll per in-game hour, like natural bear
+    -- spawns. The 5 s scan keeps running for tracking; only the roll is gated.
+    -- The hour is consumed even when the roll is blocked (caps, no square).
+    local worldHour = math.floor(WolfPredatorSpawn.worldHours())
+    if WolfPredatorSpawn.state.lastRollWorldHour == worldHour then return end
+    WolfPredatorSpawn.state.lastRollWorldHour = worldHour
+
     -- Exactly one eligible player and one automatic probability roll per global
     -- scan. Sorting plus a rotating cursor prevents connection-order bias.
     local player = selectRoundRobinCandidate(candidates)
@@ -1239,12 +1247,17 @@ local function onTick()
     end
 
     local can = canSpawn(player)
-    if not can then return end
-    local automaticRoll = ZombRand(1000) / 1000.0
-    if automaticRoll >= chance then
-        log(string.format("spawn blocked: single global roll %.3f >= %.3f", automaticRoll, chance))
+    if not can then
+        log("hourly roll skipped hour=" .. tostring(worldHour) .. " (blocked)")
         return
     end
+    local automaticRoll = ZombRand(1000) / 1000.0
+    if automaticRoll >= chance then
+        log(string.format("hourly roll hour=%s roll=%.3f chance=%.3f result=miss", tostring(worldHour), automaticRoll, chance))
+        return
+    end
+    print(string.format("[WolfPredator] [KentuckyExpress] hourly roll hour=%s roll=%.3f chance=%.3f result=spawn",
+        tostring(worldHour), automaticRoll, chance))
     spawnPackInternal(player, "automatic", true, false, false)
 end
 

@@ -13,6 +13,7 @@ WolfPredatorConfig.FIXED = {
     Enabled = true,
     AutoSpawn = true,
     Preset = 1, -- manual: the spawn presets (2-4) are disabled
+    SpawnCooldownMinutes = 0, -- spawning is gated to one roll per in-game hour instead
     PackMin = 4,
     PackMax = 8,
     MaxWolvesPerCell = 20,
