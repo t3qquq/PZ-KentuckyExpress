@@ -190,12 +190,7 @@ local function isAdminPlayer(player)
     return string.lower(tostring(access or "")) == "admin"
 end
 
-local function onAdminCommand(module, command, player, args)
-    if module ~= "UndeadWildlife" or command ~= "AdminSpawn" then return end
-    if not isAdminPlayer(player) then
-        print("[UndeadWildlife] AdminSpawn denied: insufficient access level")
-        return
-    end
+local function adminSpawn(player, args)
     args = args or {}
     local animalType = tostring(args.type or "")
     local x, y, z = tonumber(args.x), tonumber(args.y), tonumber(args.z) or 0
@@ -216,6 +211,64 @@ local function onAdminCommand(module, command, player, args)
     end)
     print(string.format("[UndeadWildlife] AdminSpawn type=%s at %d,%d,%d ok=%s result=%s",
         animalType, x, y, z, tostring(ok), tostring(result)))
+end
+
+-- [KentuckyExpress] Admin infected removal (Admin -> Wildlife -> Infected
+-- animals). radius=nil removes every loaded infected animal; otherwise those on
+-- the same floor within radius tiles of (x, y). Only "infected*" types match,
+-- so vanilla livestock and wildlife are never touched. Same removal as bears.
+local function adminRemove(player, args)
+    args = args or {}
+    local radius = tonumber(args.radius)
+    local cx = tonumber(args.x) or (player and player:getX()) or 0
+    local cy = tonumber(args.y) or (player and player:getY()) or 0
+    local cz = math.floor(tonumber(args.z) or (player and player:getZ()) or 0)
+    local targets = {}
+    local cell = getCell()
+    local objects = cell and cell:getObjectList()
+    if objects then
+        for i = 0, objects:size() - 1 do
+            local animal = objects:get(i)
+            if instanceof(animal, "IsoAnimal") then
+                local animalType = tostring(animal:getAnimalType() or "")
+                if string.sub(animalType, 1, 8) == "infected" then
+                    local keep = true
+                    if radius then
+                        local dx, dy = animal:getX() - cx, animal:getY() - cy
+                        keep = math.floor(animal:getZ()) == cz and dx * dx + dy * dy <= radius * radius
+                    end
+                    if keep then targets[#targets + 1] = animal end
+                end
+            end
+        end
+    end
+    local removed = 0
+    for i = 1, #targets do
+        local animal = targets[i]
+        local ok, err = pcall(function() animal:remove() end)
+        if ok then
+            removed = removed + 1
+        else
+            print("[UndeadWildlife] AdminRemove failed err=" .. tostring(err))
+        end
+    end
+    print(string.format("[UndeadWildlife] AdminRemove radius=%s center=%.0f,%.0f,%d found=%d removed=%d",
+        tostring(radius), cx, cy, cz, #targets, removed))
+    if player then pcall(function() player:Say("Infected animals removed: " .. tostring(removed)) end) end
+end
+
+local function onAdminCommand(module, command, player, args)
+    if module ~= "UndeadWildlife" then return end
+    if command ~= "AdminSpawn" and command ~= "AdminRemove" then return end
+    if not isAdminPlayer(player) then
+        print("[UndeadWildlife] " .. command .. " denied: insufficient access level")
+        return
+    end
+    if command == "AdminSpawn" then
+        adminSpawn(player, args)
+    else
+        adminRemove(player, args)
+    end
 end
 
 Events.OnClientCommand.Add(onAdminCommand)
