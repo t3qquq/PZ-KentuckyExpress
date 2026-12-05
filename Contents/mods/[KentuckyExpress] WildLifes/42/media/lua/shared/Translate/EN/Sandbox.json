@@ -21,5 +21,21 @@
     "Sandbox_BearMod_Divider_Wolf": "___________________ Wolves ___________________",
     "Sandbox_BearMod_Divider_Wolf_tooltip": "Divider (no setting).",
     "Sandbox_BearMod_Divider_Infected": "______________ Infected Animals ______________",
-    "Sandbox_BearMod_Divider_Infected_tooltip": "Divider (no setting)."
+    "Sandbox_BearMod_Divider_Infected_tooltip": "Divider (no setting).",
+    "Sandbox_BearMod_Divider_Hunting": "___________________ Moose & Feral Hogs ___________________",
+    "Sandbox_BearMod_Divider_Hunting_tooltip": "Divider (no setting).",
+    "Sandbox_HuntingAnimals_WildSpawns": "Wild animals spawn",
+    "Sandbox_HuntingAnimals_WildSpawns_tooltip": "The mod's wild animals turn up near players by region: the state on the Real USA map, the region below on other maps.",
+    "Sandbox_HuntingAnimals_SpawnRate": "Wild animal spawn rate, in percent",
+    "Sandbox_HuntingAnimals_SpawnRate_tooltip": "100 is about one group per area every one to three days. 0 stops new groups.",
+    "Sandbox_HuntingAnimals_Region": "Region on maps other than Real USA",
+    "Sandbox_HuntingAnimals_Region_tooltip": "The two-letter US state whose animals live on this map. KY is the vanilla Kentucky map's own set.",
+    "Sandbox_HuntingAnimals_Predators": "Predators attack people",
+    "Sandbox_HuntingAnimals_Predators_tooltip": "Bears, mountain lions, wolves, coyotes, alligators, moose, bison, wild sheep and hogs can charge and attack players. Off: they only keep away.",
+    "Sandbox_HuntingAnimals_PredatorsHuntAnimals": "Predators hunt other animals",
+    "Sandbox_HuntingAnimals_PredatorsHuntAnimals_tooltip": "Wolves hunt deer, coyotes and foxes take rabbits and chickens, alligators take anything at the water's edge.",
+    "Sandbox_HuntingAnimals_Spawn_moose": "Moose (big game)",
+    "Sandbox_HuntingAnimals_Spawn_moose_tooltip": "On: it turns up in the wild where it lives. Off: no new ones appear; those already in the world stay.",
+    "Sandbox_HuntingAnimals_Spawn_feralhog": "Feral hog (predators)",
+    "Sandbox_HuntingAnimals_Spawn_feralhog_tooltip": "On: it turns up in the wild where it lives. Off: no new ones appear; those already in the world stay."
 }

@@ -1,0 +1,980 @@
+module Base
+{
+    sound HuntingElkBugleFar
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/hunting/elk_bugle_01_far.ogg,
+            distanceMin = 12,
+            distanceMax = 300,
+        }
+        clip
+        {
+            file = media/sound/hunting/elk_bugle_02_far.ogg,
+            distanceMin = 12,
+            distanceMax = 300,
+        }
+        clip
+        {
+            file = media/sound/hunting/elk_bugle_03_far.ogg,
+            distanceMin = 12,
+            distanceMax = 300,
+        }
+        clip
+        {
+            file = media/sound/hunting/elk_bugle_04_far.ogg,
+            distanceMin = 12,
+            distanceMax = 300,
+        }
+        clip
+        {
+            file = media/sound/hunting/elk_far_01.ogg,
+            distanceMin = 12,
+            distanceMax = 300,
+        }
+        clip
+        {
+            file = media/sound/hunting/elk_far_02.ogg,
+            distanceMin = 12,
+            distanceMax = 300,
+        }
+    }
+
+    sound HuntingElkBugle
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/hunting/elk_bugle_02.ogg,
+            distanceMin = 8,
+            distanceMax = 200,
+        }
+        clip
+        {
+            file = media/sound/hunting/elk_bugle_04.ogg,
+            distanceMin = 8,
+            distanceMax = 200,
+        }
+        clip
+        {
+            file = media/sound/hunting/elk_bugle_05.ogg,
+            distanceMin = 8,
+            distanceMax = 200,
+        }
+        clip
+        {
+            file = media/sound/hunting/elk_bugle_06.ogg,
+            distanceMin = 8,
+            distanceMax = 200,
+        }
+        clip
+        {
+            file = media/sound/hunting/elk_bugle_08.ogg,
+            distanceMin = 8,
+            distanceMax = 200,
+        }
+        clip
+        {
+            file = media/sound/hunting/elk_bugle_09.ogg,
+            distanceMin = 8,
+            distanceMax = 200,
+        }
+    }
+
+    sound HuntingElkMew
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/hunting/elk_mew_01.ogg,
+            distanceMin = 3,
+            distanceMax = 70,
+        }
+        clip
+        {
+            file = media/sound/hunting/elk_mew_01_p94.ogg,
+            distanceMin = 3,
+            distanceMax = 70,
+        }
+        clip
+        {
+            file = media/sound/hunting/elk_mew_01_p106.ogg,
+            distanceMin = 3,
+            distanceMax = 70,
+        }
+    }
+
+    sound HuntingBisonBellow
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/hunting/bison_bellow_01.ogg,
+            distanceMin = 6,
+            distanceMax = 150,
+        }
+        clip
+        {
+            file = media/sound/hunting/bison_bellow_01_p93.ogg,
+            distanceMin = 6,
+            distanceMax = 150,
+        }
+        clip
+        {
+            file = media/sound/hunting/bison_bellow_02.ogg,
+            distanceMin = 6,
+            distanceMax = 150,
+        }
+        clip
+        {
+            file = media/sound/hunting/bison_bellow_02_p106.ogg,
+            distanceMin = 6,
+            distanceMax = 150,
+        }
+        clip
+        {
+            file = media/sound/hunting/bison_bellow_03.ogg,
+            distanceMin = 6,
+            distanceMax = 150,
+        }
+        clip
+        {
+            file = media/sound/hunting/bison_bellow_05.ogg,
+            distanceMin = 6,
+            distanceMax = 150,
+        }
+        clip
+        {
+            file = media/sound/hunting/bison_bellow_05_p94.ogg,
+            distanceMin = 6,
+            distanceMax = 150,
+        }
+        clip
+        {
+            file = media/sound/hunting/bison_bellow_06.ogg,
+            distanceMin = 6,
+            distanceMax = 150,
+        }
+        clip
+        {
+            file = media/sound/hunting/bison_bellow_07.ogg,
+            distanceMin = 6,
+            distanceMax = 150,
+        }
+        clip
+        {
+            file = media/sound/hunting/bison_bellow_08.ogg,
+            distanceMin = 6,
+            distanceMax = 150,
+        }
+        clip
+        {
+            file = media/sound/hunting/bison_bellow_09.ogg,
+            distanceMin = 6,
+            distanceMax = 150,
+        }
+    }
+
+    sound HuntingBisonBellowFar
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/hunting/bison_bellow_01_far.ogg,
+            distanceMin = 12,
+            distanceMax = 300,
+        }
+        clip
+        {
+            file = media/sound/hunting/bison_bellow_04_far.ogg,
+            distanceMin = 12,
+            distanceMax = 300,
+        }
+        clip
+        {
+            file = media/sound/hunting/bison_bellow_05_far.ogg,
+            distanceMin = 12,
+            distanceMax = 300,
+        }
+        clip
+        {
+            file = media/sound/hunting/bison_bellow_08_far.ogg,
+            distanceMin = 12,
+            distanceMax = 300,
+        }
+    }
+
+    sound HuntingWolfHowl
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/hunting/wolf_howl_01.ogg,
+            distanceMin = 10,
+            distanceMax = 250,
+        }
+        clip
+        {
+            file = media/sound/hunting/wolf_howl_02.ogg,
+            distanceMin = 10,
+            distanceMax = 250,
+        }
+        clip
+        {
+            file = media/sound/hunting/wolf_howl_03.ogg,
+            distanceMin = 10,
+            distanceMax = 250,
+        }
+        clip
+        {
+            file = media/sound/hunting/wolf_howl_05.ogg,
+            distanceMin = 10,
+            distanceMax = 250,
+        }
+    }
+
+    sound HuntingWolfHowlFar
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/hunting/wolf_howl_01_far.ogg,
+            distanceMin = 14,
+            distanceMax = 350,
+        }
+        clip
+        {
+            file = media/sound/hunting/wolf_howl_02_far.ogg,
+            distanceMin = 14,
+            distanceMax = 350,
+        }
+        clip
+        {
+            file = media/sound/hunting/wolf_howl_03_far.ogg,
+            distanceMin = 14,
+            distanceMax = 350,
+        }
+    }
+
+    sound HuntingCoyoteHowlFar
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/hunting/coyote_howl_01_far.ogg,
+            distanceMin = 12,
+            distanceMax = 300,
+        }
+        clip
+        {
+            file = media/sound/hunting/coyote_howl_02_far.ogg,
+            distanceMin = 12,
+            distanceMax = 300,
+        }
+        clip
+        {
+            file = media/sound/hunting/coyote_yip_02_far.ogg,
+            distanceMin = 12,
+            distanceMax = 300,
+        }
+        clip
+        {
+            file = media/sound/hunting/coyote_howl_11_far.ogg,
+            distanceMin = 12,
+            distanceMax = 300,
+        }
+        clip
+        {
+            file = media/sound/hunting/coyote_howl_13_far.ogg,
+            distanceMin = 12,
+            distanceMax = 300,
+        }
+    }
+
+    sound HuntingBearGrowl
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/hunting/bear_growl_01_p92.ogg,
+            distanceMin = 2,
+            distanceMax = 60,
+        }
+        clip
+        {
+            file = media/sound/hunting/bear_growl_03.ogg,
+            distanceMin = 2,
+            distanceMax = 60,
+        }
+        clip
+        {
+            file = media/sound/hunting/bear_growl_04.ogg,
+            distanceMin = 2,
+            distanceMax = 60,
+        }
+    }
+
+    sound HuntingBearVoice
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/hunting/bear_voice_01.ogg,
+            distanceMin = 3,
+            distanceMax = 70,
+        }
+        clip
+        {
+            file = media/sound/hunting/bear_voice_04.ogg,
+            distanceMin = 3,
+            distanceMax = 70,
+        }
+    }
+
+    sound HuntingFoxBark
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/hunting/fox_bark_01.ogg,
+            distanceMin = 4,
+            distanceMax = 100,
+        }
+    }
+
+    sound HuntingElkBark
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/hunting/elk_bark_01.ogg,
+            distanceMin = 5,
+            distanceMax = 120,
+        }
+        clip
+        {
+            file = media/sound/hunting/elk_bark_01_p94.ogg,
+            distanceMin = 5,
+            distanceMax = 120,
+        }
+        clip
+        {
+            file = media/sound/hunting/elk_bark_01_p107.ogg,
+            distanceMin = 5,
+            distanceMax = 120,
+        }
+    }
+
+    sound HuntingBearHuff
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/hunting/bear_huff_02.ogg,
+            distanceMin = 2,
+            distanceMax = 40,
+        }
+    }
+
+    sound HuntingBearCub
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/hunting/bear_cub_01.ogg,
+            distanceMin = 2,
+            distanceMax = 60,
+        }
+        clip
+        {
+            file = media/sound/hunting/bear_cub_02.ogg,
+            distanceMin = 2,
+            distanceMax = 60,
+        }
+    }
+
+    sound HuntingCougarHiss
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/hunting/cougar_hiss_01.ogg,
+            distanceMin = 2,
+            distanceMax = 30,
+        }
+        clip
+        {
+            file = media/sound/hunting/cougar_hiss_02.ogg,
+            distanceMin = 2,
+            distanceMax = 30,
+        }
+        clip
+        {
+            file = media/sound/hunting/cougar_hiss_11.ogg,
+            distanceMin = 2,
+            distanceMax = 30,
+        }
+        clip
+        {
+            file = media/sound/hunting/cougar_hiss_14.ogg,
+            distanceMin = 2,
+            distanceMax = 30,
+        }
+    }
+
+    sound HuntingCougarGrowl
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/hunting/cougar_growl_01.ogg,
+            distanceMin = 2,
+            distanceMax = 50,
+        }
+        clip
+        {
+            file = media/sound/hunting/cougar_growl_03.ogg,
+            distanceMin = 2,
+            distanceMax = 50,
+        }
+        clip
+        {
+            file = media/sound/hunting/cougar_growl_05.ogg,
+            distanceMin = 2,
+            distanceMax = 50,
+        }
+        clip
+        {
+            file = media/sound/hunting/cougar_growl_06.ogg,
+            distanceMin = 2,
+            distanceMax = 50,
+        }
+        clip
+        {
+            file = media/sound/hunting/cougar_growl_11.ogg,
+            distanceMin = 2,
+            distanceMax = 50,
+        }
+        clip
+        {
+            file = media/sound/hunting/cougar_growl_12.ogg,
+            distanceMin = 2,
+            distanceMax = 50,
+        }
+        clip
+        {
+            file = media/sound/hunting/cougar_growl_13.ogg,
+            distanceMin = 2,
+            distanceMax = 50,
+        }
+        clip
+        {
+            file = media/sound/hunting/cougar_growl_14.ogg,
+            distanceMin = 2,
+            distanceMax = 50,
+        }
+    }
+
+    sound HuntingCougarSnarl
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/hunting/cougar_snarl_01.ogg,
+            distanceMin = 2,
+            distanceMax = 40,
+        }
+        clip
+        {
+            file = media/sound/hunting/cougar_snarl_02.ogg,
+            distanceMin = 2,
+            distanceMax = 40,
+        }
+        clip
+        {
+            file = media/sound/hunting/cougar_snarl_04.ogg,
+            distanceMin = 2,
+            distanceMax = 40,
+        }
+        clip
+        {
+            file = media/sound/hunting/cougar_snarl_11.ogg,
+            distanceMin = 2,
+            distanceMax = 40,
+        }
+        clip
+        {
+            file = media/sound/hunting/cougar_snarl_12.ogg,
+            distanceMin = 2,
+            distanceMax = 40,
+        }
+        clip
+        {
+            file = media/sound/hunting/cougar_snarl_13.ogg,
+            distanceMin = 2,
+            distanceMax = 40,
+        }
+        clip
+        {
+            file = media/sound/hunting/cougar_snarl_15.ogg,
+            distanceMin = 2,
+            distanceMax = 40,
+        }
+        clip
+        {
+            file = media/sound/hunting/cougar_snarl_16.ogg,
+            distanceMin = 2,
+            distanceMax = 40,
+        }
+    }
+
+    sound HuntingWolfGrowl
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/hunting/wolf_warn_01.ogg,
+            distanceMin = 2,
+            distanceMax = 50,
+        }
+        clip
+        {
+            file = media/sound/hunting/wolf_warn_02.ogg,
+            distanceMin = 2,
+            distanceMax = 50,
+        }
+        clip
+        {
+            file = media/sound/hunting/wolf_warn_02_p94.ogg,
+            distanceMin = 2,
+            distanceMax = 50,
+        }
+    }
+
+    sound HuntingWolfSnarl
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/hunting/wolf_attack_01.ogg,
+            distanceMin = 2,
+            distanceMax = 40,
+        }
+        clip
+        {
+            file = media/sound/hunting/wolf_attack_03.ogg,
+            distanceMin = 2,
+            distanceMax = 40,
+        }
+        clip
+        {
+            file = media/sound/hunting/wolf_attack_04.ogg,
+            distanceMin = 2,
+            distanceMax = 40,
+        }
+        clip
+        {
+            file = media/sound/hunting/wolf_attack_05.ogg,
+            distanceMin = 2,
+            distanceMax = 40,
+        }
+        clip
+        {
+            file = media/sound/hunting/wolf_attack_06.ogg,
+            distanceMin = 2,
+            distanceMax = 40,
+        }
+    }
+
+    sound HuntingCoyoteYip
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/hunting/coyote_yip_02.ogg,
+            distanceMin = 4,
+            distanceMax = 100,
+        }
+        clip
+        {
+            file = media/sound/hunting/coyote_yip_02_p94.ogg,
+            distanceMin = 4,
+            distanceMax = 100,
+        }
+    }
+
+    sound HuntingCoyoteHowl
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/hunting/coyote_howl_11.ogg,
+            distanceMin = 8,
+            distanceMax = 200,
+        }
+        clip
+        {
+            file = media/sound/hunting/coyote_howl_13.ogg,
+            distanceMin = 8,
+            distanceMax = 200,
+        }
+        clip
+        {
+            file = media/sound/hunting/coyote_howl_14.ogg,
+            distanceMin = 8,
+            distanceMax = 200,
+        }
+        clip
+        {
+            file = media/sound/hunting/coyote_howl_15.ogg,
+            distanceMin = 8,
+            distanceMax = 200,
+        }
+    }
+
+    sound HuntingGooseHonk
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/hunting/goose_honk_12.ogg,
+            distanceMin = 6,
+            distanceMax = 150,
+        }
+        clip
+        {
+            file = media/sound/hunting/goose_honk_13.ogg,
+            distanceMin = 6,
+            distanceMax = 150,
+        }
+        clip
+        {
+            file = media/sound/hunting/goose_honk_15.ogg,
+            distanceMin = 6,
+            distanceMax = 150,
+        }
+    }
+
+    sound HuntingBearEat
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/hunting/bear_eat_11.ogg,
+            distanceMin = 2,
+            distanceMax = 25,
+        }
+        clip
+        {
+            file = media/sound/hunting/bear_eat_12.ogg,
+            distanceMin = 2,
+            distanceMax = 25,
+        }
+    }
+
+    sound HuntingCougarScream
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/hunting/cougar_scream_01.ogg,
+            distanceMin = 8,
+            distanceMax = 200,
+        }
+        clip
+        {
+            file = media/sound/hunting/cougar_scream_02.ogg,
+            distanceMin = 8,
+            distanceMax = 200,
+        }
+        clip
+        {
+            file = media/sound/hunting/cougar_scream_04.ogg,
+            distanceMin = 8,
+            distanceMax = 200,
+        }
+        clip
+        {
+            file = media/sound/hunting/cougar_scream_11.ogg,
+            distanceMin = 8,
+            distanceMax = 200,
+        }
+        clip
+        {
+            file = media/sound/hunting/cougar_scream_12.ogg,
+            distanceMin = 8,
+            distanceMax = 200,
+        }
+        clip
+        {
+            file = media/sound/hunting/cougar_scream_12_p94.ogg,
+            distanceMin = 8,
+            distanceMax = 200,
+        }
+    }
+
+    sound HuntingCougarCall
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/hunting/cougar_call_11.ogg,
+            distanceMin = 2,
+            distanceMax = 60,
+        }
+    }
+
+    sound HuntingCougarChirp
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/hunting/cougar_chirp_11.ogg,
+            distanceMin = 2,
+            distanceMax = 40,
+        }
+    }
+
+    sound HuntingWolfPain
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/hunting/wolf_pain_01.ogg,
+            distanceMin = 2,
+            distanceMax = 60,
+        }
+        clip
+        {
+            file = media/sound/hunting/wolf_pain_02.ogg,
+            distanceMin = 2,
+            distanceMax = 60,
+        }
+        clip
+        {
+            file = media/sound/hunting/wolf_pain_03.ogg,
+            distanceMin = 2,
+            distanceMax = 60,
+        }
+        clip
+        {
+            file = media/sound/hunting/wolf_pain_04.ogg,
+            distanceMin = 2,
+            distanceMax = 60,
+        }
+        clip
+        {
+            file = media/sound/hunting/wolf_pain_05.ogg,
+            distanceMin = 2,
+            distanceMax = 60,
+        }
+    }
+
+    sound HuntingWolfDeath
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/hunting/wolf_death_01.ogg,
+            distanceMin = 2,
+            distanceMax = 50,
+        }
+        clip
+        {
+            file = media/sound/hunting/wolf_death_02.ogg,
+            distanceMin = 2,
+            distanceMax = 50,
+        }
+        clip
+        {
+            file = media/sound/hunting/wolf_death_03.ogg,
+            distanceMin = 2,
+            distanceMax = 50,
+        }
+    }
+
+    sound HuntingCoyotePain
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/hunting/coyote_pain_01.ogg,
+            distanceMin = 2,
+            distanceMax = 60,
+        }
+        clip
+        {
+            file = media/sound/hunting/coyote_pain_02.ogg,
+            distanceMin = 2,
+            distanceMax = 60,
+        }
+        clip
+        {
+            file = media/sound/hunting/coyote_pain_03.ogg,
+            distanceMin = 2,
+            distanceMax = 60,
+        }
+        clip
+        {
+            file = media/sound/hunting/coyote_pain_04.ogg,
+            distanceMin = 2,
+            distanceMax = 60,
+        }
+    }
+
+    sound HuntingCoyoteDeath
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/hunting/coyote_death_01.ogg,
+            distanceMin = 2,
+            distanceMax = 50,
+        }
+        clip
+        {
+            file = media/sound/hunting/coyote_death_02.ogg,
+            distanceMin = 2,
+            distanceMax = 50,
+        }
+        clip
+        {
+            file = media/sound/hunting/coyote_death_03.ogg,
+            distanceMin = 2,
+            distanceMax = 50,
+        }
+    }
+
+    sound HuntingBearPain
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/hunting/bear_pain_01.ogg,
+            distanceMin = 3,
+            distanceMax = 80,
+        }
+        clip
+        {
+            file = media/sound/hunting/bear_pain_01_p92.ogg,
+            distanceMin = 3,
+            distanceMax = 80,
+        }
+        clip
+        {
+            file = media/sound/hunting/bear_pain_02.ogg,
+            distanceMin = 3,
+            distanceMax = 80,
+        }
+        clip
+        {
+            file = media/sound/hunting/bear_pain_02_p92.ogg,
+            distanceMin = 3,
+            distanceMax = 80,
+        }
+        clip
+        {
+            file = media/sound/hunting/bear_pain_03.ogg,
+            distanceMin = 3,
+            distanceMax = 80,
+        }
+    }
+
+    sound HuntingBearDeath
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/hunting/bear_death_01.ogg,
+            distanceMin = 3,
+            distanceMax = 70,
+        }
+        clip
+        {
+            file = media/sound/hunting/bear_death_02.ogg,
+            distanceMin = 3,
+            distanceMax = 70,
+        }
+    }
+
+    sound HuntingCougarPain
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/hunting/cougar_pain_01.ogg,
+            distanceMin = 2,
+            distanceMax = 60,
+        }
+        clip
+        {
+            file = media/sound/hunting/cougar_pain_02.ogg,
+            distanceMin = 2,
+            distanceMax = 60,
+        }
+        clip
+        {
+            file = media/sound/hunting/cougar_pain_03.ogg,
+            distanceMin = 2,
+            distanceMax = 60,
+        }
+    }
+
+    sound HuntingCougarDeath
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/hunting/cougar_death_01.ogg,
+            distanceMin = 2,
+            distanceMax = 50,
+        }
+        clip
+        {
+            file = media/sound/hunting/cougar_death_02.ogg,
+            distanceMin = 2,
+            distanceMax = 50,
+        }
+    }
+
+    sound HuntingGrouseDrum
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/hunting/grouse_drum_02.ogg,
+            distanceMin = 5,
+            distanceMax = 120,
+        }
+    }
+
+    sound HuntingDuckQuack
+    {
+        category = Animals,
+        clip
+        {
+            file = media/sound/hunting/duck_quack_01.ogg,
+            distanceMin = 3,
+            distanceMax = 80,
+        }
+        clip
+        {
+            file = media/sound/hunting/duck_quack_02.ogg,
+            distanceMin = 3,
+            distanceMax = 80,
+        }
+        clip
+        {
+            file = media/sound/hunting/duck_quack_02_p106.ogg,
+            distanceMin = 3,
+            distanceMax = 80,
+        }
+        clip
+        {
+            file = media/sound/hunting/duck_quack_03.ogg,
+            distanceMin = 3,
+            distanceMax = 80,
+        }
+    }
+}

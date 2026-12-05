@@ -1,3 +1,23 @@
 {
-    "Tooltip_BearMod_WardBuild": "Prevents natural bear spawns and revenge returns within 30 tiles. Existing bears can enter and destroy the sign. Ground floor only. Protection survives saving and terrain unloading."
+    "Tooltip_BearMod_WardBuild": "Prevents natural bear spawns and revenge returns within 30 tiles. Existing bears can enter and destroy the sign. Ground floor only. Protection survives saving and terrain unloading.",
+    "Tooltip_HuntingCallGrunt": "Bucks answer a grunt and come in, does less often. Twice as far in the rut (October, November).",
+    "Tooltip_HuntingCallElk": "A bugle that bulls answer from far off, and louder in the rut. Zombies hear it too.",
+    "Tooltip_HuntingCallTurkey": "Yelps that bring gobblers in, best in spring.",
+    "Tooltip_HuntingCallPredator": "A dying-rabbit squeal. Coyotes, foxes, bears and raccoons come to see. So do zombies.",
+    "Tooltip_HuntingFoxUrine": "Cover scent: for hours, animals downwind smell you from much closer.",
+    "Tooltip_HuntingPineScent": "Cover scent: for a few hours, animals downwind smell you from much closer.",
+    "Tooltip_HuntingDoeScent": "Hang it where deer pass: bucks come to it, mostly in the rut.",
+    "Tooltip_HuntingGutPile": "What field dressing leaves behind. The smell draws zombies for days.",
+    "Tooltip_HuntingCuredMeat": "Raw meat cured in salt. Keeps a month.",
+    "Tooltip_HuntingJerky": "Salted, dried strips. Keeps for months.",
+    "Tooltip_HuntingSmokedMeat": "Smoked over a campfire. Ready to eat, keeps two weeks.",
+    "Tooltip_craft_huntingBlindDesc": "Brush and branches to hide in. Animals that notice you settle down more often while you are in or next to it.",
+    "Tooltip_craft_huntingStandDesc": "Build it next to a tree. Standing at it hides you better than a blind and lifts your scent above the animals.",
+    "Tooltip_HuntingQuarter": "Four quarters on the ground, the head and the hide to you, the bones left. Each quarter is cut up later, anywhere, into a quarter of what a butcher hook gives.",
+    "Tooltip_HuntingGameQuarter": "A quarter of a carcass. Cut it up with a knife; the longer you wait, the less meat it gives.",
+    "Tooltip_HuntingGameDrag": "With this in your inventory you can pick up a carcass of any weight whole.",
+    "Tooltip_HuntingDecoy": "Set out on or by water, decoys draw ducks and geese in, best in the spring and fall migration. They stay until you pick them up.",
+    "Tooltip_HuntingCallGoose": "Honks that bring ducks and geese in, twice as far in the spring and fall migration. Zombies hear it too.",
+    "Tooltip_HuntingCallDuck": "A hen mallard's quacks: brings ducks and geese in, twice as far in the spring and fall migration. Quieter than the goose call.",
+    "Tooltip_HuntingCallMoose": "The long moan of a cow moose. Bulls answer from far off, more in the rut (October, November)."
 }

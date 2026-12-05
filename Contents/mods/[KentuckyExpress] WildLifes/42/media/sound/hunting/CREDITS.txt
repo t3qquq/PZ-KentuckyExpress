@@ -1,0 +1,101 @@
+Sound credits, Hunting skill mod
+================================
+
+National Park Service (Yellowstone National Park sound library)
+---------------------------------------------------------------
+Recorded in Yellowstone National Park, public domain. The park's sound library says the files
+"may be downloaded and used without limitation" and asks for credit to the National Park Service
+where appropriate. Source page: https://www.nps.gov/yell/learn/photosmultimedia/soundlibrary.htm
+
+More recordings made by NPS staff in Denali, Great Sand Dunes and Rocky Mountain national parks
+(works of the US government, so public domain; those pages carry no separate licence statement): https://www.nps.gov/subjects/sound/gallery.htm ,
+https://www.nps.gov/subjects/bears/sounds.htm ,
+https://www.nps.gov/romo/learn/photosmultimedia/sounds-wildlife-soundscapes.htm
+
+Credit: National Park Service (Yellowstone, Denali, Great Sand Dunes and Rocky Mountain national parks;
+NPS Natural Sounds and Night Skies Division; NPS and MSU Acoustic Atlas, Jennifer Jerrett;
+NPS, Dan Bergum; NPS, Chad Hults).
+
+Clips made from these recordings (cut, cleaned, levelled and in some cases pitched or made distant
+for the game; the original files are listed in the mod's source repository, assets/sounds/sources.txt):
+  elk_*      American elk: bull bugles, distant rut chorus, alarm bark, cow and calf mews
+  bison_*    American bison: rut bellows
+  wolf_howl_*   Gray wolf: pack howls
+  coyote_*   Coyote: distant choruses, yips (all but coyote_yip_02)
+  bear_*     Grizzly bear: growls, huffs, vocalizations, cubs (all but bear_growl_04)
+  fox_*      Red fox: barks
+  grouse_drum_02   Ruffed grouse: a cock drumming near Mammoth Hot Springs (NPS and MSU Acoustic Atlas,
+                   Jennifer Jerrett), https://www.nps.gov/yell/learn/photosmultimedia/sounds-ruffedgrouse.htm
+
+Freesound (freesound.org), Creative Commons 0
+---------------------------------------------
+CC0 needs no credit; given anyway, with thanks:
+  bear_growl_04      "Bear Angry Growl" by celldroid, a wild black bear near Whistler, B.C.
+                     https://freesound.org/people/celldroid/sounds/763026/
+  cougar_hiss_02     "Wild Cats - Siberian Lynx, Huff" by TheKingOfGeeks360, slowed for a bigger cat.
+                     https://freesound.org/people/TheKingOfGeeks360/sounds/844316/
+  cougar_hiss_01, cougar_growl_01..02
+                     "G12-45-Tiger Hiss and Growl" by craigsmith (vintage Hollywood effects
+                     library), sped up for a smaller cat. https://freesound.org/people/craigsmith/sounds/437978/
+  cougar_growl_03..06
+                     "S28-08 Panther growl slowed down to create a monster" by craigsmith, brought
+                     back up to speed. https://freesound.org/people/craigsmith/sounds/675503/
+  cougar_snarl_*     "G12-46-Growls and Snarls" by craigsmith. https://freesound.org/people/craigsmith/sounds/437979/
+  coyote_howl_11..14, coyote_yip_11..12 (and _far)
+                     "coyotes howling in santa fe" by buzzatsea. https://freesound.org/people/buzzatsea/sounds/711262/
+  coyote_howl_15..16, coyote_far_11..12
+                     "coyotes howling" by SamsterBirdies. https://freesound.org/people/SamsterBirdies/sounds/640060/
+  coyote_howl_17     "Lone Coyote" by Danjocross. https://freesound.org/people/Danjocross/sounds/164268/
+  goose_honk_11..14  "Canada Geese Honks" by Kinoton. https://freesound.org/people/Kinoton/sounds/423346/
+  goose_honk_15..16  "CanadaGeese1" by AlanCat. https://freesound.org/people/AlanCat/sounds/389302/
+  goose_honk_17      "Canadian Geese flying in the sky" by isabelled. https://freesound.org/people/isabelled/sounds/744344/
+  goose_honk_18      "canda geese" by keweldog. https://freesound.org/people/keweldog/sounds/201726/
+  bear_eat_11..13    "Dog Eating Raw Chicken Wing w Bone" by qubodup, slowed for a bear.
+                     https://freesound.org/people/qubodup/sounds/861818/
+  wolf_pain_*, wolf_death_01..02, coyote_death_03
+                     "Whining Dog Training" by qubodup (a Belgian Malinois).
+                     https://freesound.org/people/qubodup/sounds/825629/
+  coyote_pain_03..04 "Barking and Yelping" by qubodup. https://freesound.org/people/qubodup/sounds/827541/
+  coyote_pain_01..02 "Dog's Yelping 7" by unfa. https://freesound.org/people/unfa/sounds/160478/
+  wolf_death_03, coyote_death_01
+                     "dog whining" by 5ro4. https://freesound.org/people/5ro4/sounds/701268/
+  coyote_death_02    "dog whine" by jedg. https://freesound.org/people/jedg/sounds/505827/
+  bear_pain_*, bear_death_*
+                     "R19-13-Bear Roaring" by craigsmith. https://freesound.org/people/craigsmith/sounds/479825/
+  cougar_pain_01, cougar_death_01
+                     "Cat Screams" by StormMiguel, slowed. https://freesound.org/people/StormMiguel/sounds/191938/
+  cougar_pain_02, cougar_death_02
+                     "Cat scream" by Sadiquecat, slowed. https://freesound.org/people/Sadiquecat/sounds/766726/
+  cougar_pain_03     "cat scream" by cognito perceptu, slowed. https://freesound.org/people/cognito%20perceptu/sounds/537990/
+
+Pixabay (pixabay.com), supplied by the mod's author
+---------------------------------------------------
+Used under the Pixabay Content License (use in games allowed, credit not required; given anyway):
+  wolf_warn_*        "Snarls and growls" by voicebosch (Pixabay 172823), slowed and EQ'd.
+  wolf_attack_*      "Scary wolf growling" by alice_soundz (Pixabay 224086).
+  coyote_yip_02*     "Coyotes yipping distantly" by dragon-studio (Pixabay 487656).
+
+xeno-canto (xeno-canto.org), Creative Commons 0
+-----------------------------------------------
+  duck_quack_*       XC838988, Mallard (Anas platyrhynchos), recorded in France on 2023-08-19 by
+                     Grégoire Chauvot and Mélia Roger, CC0 1.0. https://xeno-canto.org/838988
+
+directory.audio, Creative Commons Attribution 3.0
+-------------------------------------------------
+  cougar_scream_11, cougar_scream_12, cougar_scream_12_p94
+                     This mod contains "Mountain lion screech", licensed under a Creative Commons
+                     Attribution licence (https://creativecommons.org/licenses/by/3.0/).
+                     Source: https://directory.audio/sound-effects/animals/29001-mountain-lion-screech
+                     Author: freesman. Changes: cut into two clips, background reduced, levelled, one
+                     clip pitched down 6 %.
+
+Supplied by the mod's author, free to use
+-----------------------------------------
+  cougar_scream_01..05, cougar_call_*, cougar_chirp_*, cougar_hiss_11..14, cougar_growl_11..14, cougar_snarl_11..18
+                     From "Mountain Lion, Cougar, Puma Sound Effects" uploaded to YouTube by Steve Myers,
+                     https://www.youtube.com/watch?v=_qk2MBD8S9g . Free to use with no copyright, as the mod's
+                     author confirmed; credit given anyway, with thanks.
+
+Project Zomboid (The Indie Stone)
+---------------------------------
+Hogs and wild turkeys use the game's own boar, sow and turkey sound events. No files are copied.

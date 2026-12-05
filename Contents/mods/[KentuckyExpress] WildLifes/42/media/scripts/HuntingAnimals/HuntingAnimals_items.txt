@@ -1,0 +1,147 @@
+module Base
+{
+    /* Hunting Animals: butchering items the game has nothing for (HA_Parts.lua hands them out).
+       Each is a copy of its closest vanilla item with its icon and models; only the name, the food
+       values and the weight are changed. Hides are all vanilla items: the leather recipes map their
+       output by item name, so a new hide would enter them and come out as nothing. */
+
+    /* wolf, coyote, red fox, mountain lion, bobcat: a copy of Venison, lean and tough */
+    item HA_CarnivoreMeat
+    {
+        DisplayCategory = Food,
+        ItemType = base:food,
+        Weight = 0.5,
+        Icon = Venison,
+        BadCold = true,
+        BadInMicrowave = true,
+        DangerousUncooked = true,
+        EvolvedRecipe = Pizza:20;Stew:20;Stir fry:20;Sandwich:5|Cooked;Salad:10|Cooked;Pasta:20;Rice:20;Taco:5|Cooked;Burrito:10|Cooked;AddBaitToChum:20,
+        FoodType = Game,
+        GoodHot = true,
+        IsCookable = true,
+        MinutesToCook = 50,
+        MinutesToBurn = 70,
+        DaysFresh = 2,
+        DaysTotallyRotten = 4,
+        HungerChange = -70.0,
+        Calories = 380.0,
+        Carbohydrates = 0.0,
+        Lipids = 12.0,
+        Proteins = 60.0,
+        FishingLure = true,
+        StaticModel = Venison,
+        WorldStaticModel = Venison,
+        CookingSound = FryingFood,
+    }
+
+    /* black bear, grizzly: a copy of Pork, fattier */
+    item HA_BearMeat
+    {
+        DisplayCategory = Food,
+        ItemType = base:food,
+        Weight = 0.5,
+        Icon = PorkLoin,
+        BadCold = true,
+        BadInMicrowave = true,
+        DangerousUncooked = true,
+        EvolvedRecipe = Soup:15;Stew:15;Pie:15;Stir fry:15;Sandwich:5|Cooked;Burger:10|Cooked;Salad:10|Cooked;Rice:15;Pasta:15,
+        FoodType = Meat,
+        GoodHot = true,
+        IsCookable = true,
+        MinutesToCook = 50,
+        MinutesToBurn = 70,
+        DaysFresh = 2,
+        DaysTotallyRotten = 4,
+        HungerChange = -60.0,
+        Calories = 400.0,
+        Carbohydrates = 0.0,
+        Lipids = 20.0,
+        Proteins = 50.0,
+        StaticModel = Pork,
+        WorldStaticModel = Pork,
+        EvolvedRecipeName = Bear,
+        CookingSound = FryingFood,
+    }
+
+    /* black bear, grizzly: a copy of Lard (cooking fat, base:bakingfat) */
+    item HA_BearFat
+    {
+        DisplayCategory = Food,
+        ItemType = base:food,
+        Weight = 0.3,
+        Icon = Lard,
+        EvolvedRecipe = Sandwich:2;Stir fry:4;Pasta:4;Taco:2;Burrito:2;Toast:2;Soup:4;Stew:4,
+        FoodType = NoExplicit,
+        Spice = true,
+        Packaged = true,
+        HungerChange = -24.0,
+        UnhappyChange = 30,
+        Calories = 4095.0,
+        Carbohydrates = 0.0,
+        Lipids = 454.0,
+        Proteins = 0.0,
+        StaticModel = Lard_Ground,
+        WorldStaticModel = Lard_Ground,
+        Tags = base:bakingfat,
+    }
+
+    /* alligator: a copy of FrogMeat, a bigger lean cut. The butchering multiplies the food values by
+       the animal's size (about 4.7 for a bull), so these are small on purpose */
+    item HA_GatorMeat
+    {
+        DisplayCategory = Food,
+        ItemType = base:food,
+        Weight = 0.4,
+        Icon = Frogmeat,
+        BadCold = true,
+        BadInMicrowave = true,
+        DangerousUncooked = true,
+        EvolvedRecipe = Soup:10;Stew:10;Stir fry:10;Salad:10|Cooked;AddBaitToChum:8,
+        FoodType = Game,
+        GoodHot = true,
+        IsCookable = true,
+        MinutesToCook = 30,
+        MinutesToBurn = 60,
+        DaysFresh = 4,
+        DaysTotallyRotten = 8,
+        HungerChange = -10.0,
+        Calories = 95.0,
+        Carbohydrates = 0.0,
+        Lipids = 1.5,
+        Proteins = 20.0,
+        FishingLure = true,
+        StaticModel = FrogMeat_Ground,
+        WorldStaticModel = FrogMeat_Ground,
+        EvolvedRecipeName = Alligator,
+        CookingSound = FryingFood,
+    }
+
+    /* mallard, Canada goose: a copy of Smallbirdmeat, dark and fatty */
+    item HA_WaterfowlMeat
+    {
+        DisplayCategory = Food,
+        ItemType = base:food,
+        Weight = 0.3,
+        Icon = Smallbirdmeat,
+        BadCold = true,
+        BadInMicrowave = true,
+        DangerousUncooked = true,
+        EvolvedRecipe = Soup:15;Stew:15;Pie:15;Stir fry:15;Sandwich:5|Cooked;Burger:10|Cooked;Salad:10|Cooked;Rice:15;Pasta:15;AddBaitToChum:15,
+        FoodType = Game,
+        GoodHot = true,
+        IsCookable = true,
+        MinutesToCook = 25,
+        MinutesToBurn = 70,
+        DaysFresh = 2,
+        DaysTotallyRotten = 4,
+        HungerChange = -20.0,
+        Calories = 350.0,
+        Carbohydrates = 0.0,
+        Lipids = 16.0,
+        Proteins = 40.0,
+        FishingLure = true,
+        StaticModel = SmallBirdMeat_Ground,
+        WorldStaticModel = SmallBirdMeat_Ground,
+        CookingSound = FryingFood,
+    }
+}
