@@ -34,24 +34,6 @@ option BearMod.Divider_Wolf
 	translation = BearMod_Divider_Wolf,
 }
 
-option WolfPredator.Preset
-{
-    type = enum,
-    numValues = 4,
-    valueTranslation = WolfPredator_Preset,
-    default = 1,
-    page = BearMod,
-    translation = WolfPredator_Preset,
-}
-
-option WolfPredator.AutoSpawn
-{
-    type = boolean,
-    default = true,
-    page = BearMod,
-    translation = WolfPredator_AutoSpawn,
-}
-
 option WolfPredator.SpawnChance
 {
     type = double,

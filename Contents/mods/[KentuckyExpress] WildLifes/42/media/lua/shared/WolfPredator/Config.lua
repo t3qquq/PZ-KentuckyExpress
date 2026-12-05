@@ -11,6 +11,8 @@ end
 -- AvoidSafehouses=false removes the safehouse spawn exclusion entirely.
 WolfPredatorConfig.FIXED = {
     Enabled = true,
+    AutoSpawn = true,
+    Preset = 1, -- manual: the spawn presets (2-4) are disabled
     MaxWolvesGlobal = 10,
     MinSpawnDistanceFromPlayers = 80.0,
     PursuitRadius = 10.0,
