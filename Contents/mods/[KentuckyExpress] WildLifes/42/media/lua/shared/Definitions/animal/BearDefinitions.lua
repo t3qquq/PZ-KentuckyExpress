@@ -43,14 +43,15 @@ AnimalDefinitions.genome["bear"] = { genes = {
     strength = "strength", aggressiveness = "aggressiveness", ageToGrow = "ageToGrow",
 } }
 
--- Reuse Build 42's large boar footsteps.  The bear Walk/Run AnimNodes already
--- emit PlayBreedSound at authored paw-contact frames (walkFront, walkBack,
--- and run), so defining these keys keeps audio synchronized without a Lua
--- cadence timer or an external sound asset.
+-- [KentuckyExpress] Reuse the vanilla bull footsteps (FMOD events from
+-- sounds_animal_bull.txt), exactly like CowDefinitions' bull_sounds. The bear
+-- Walk/Run AnimNodes emit PlayBreedSound (walkFront, walkBack, run), which
+-- the engine routes through AnimalFootstepManager, so no mod-local sound
+-- asset or Lua cadence timer is involved.
 local bear_sounds = {
-    walkFront = { name = "BearModFootstepsWalkFront" },
-    walkBack = { name = "BearModFootstepsWalkBack" },
-    run = { name = "BearModFootstepsRun" },
+    walkFront = { name = "AnimalFootstepsBullWalkFront" },
+    walkBack = { name = "AnimalFootstepsBullWalkBack" },
+    run = { name = "AnimalFootstepsBullRun" },
 }
 
 AnimalDefinitions.breeds["bear"].breeds["brown"].sounds = bear_sounds

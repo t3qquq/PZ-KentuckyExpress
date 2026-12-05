@@ -8,7 +8,12 @@
 		<m_Value>true</m_Value>
 	</m_Conditions>
 	<m_Events x_name="14c9bfba-f4df-4730-afca-f77cb58293c9">
-		<m_Time>Start</m_Time>
+		<m_TimePc>0.31</m_TimePc>
 		<m_ParameterValue>run</m_ParameterValue>
+	</m_Events>
+	<m_Events x_name="b9b18d0d-fe95-41cd-9900-a83d3d753ae0">
+		<m_EventName></m_EventName>
+		<m_Time>Start</m_Time>
+		<m_ParameterValue></m_ParameterValue>
 	</m_Events>
 <m_DeferredBoneName>_rootJoint</m_DeferredBoneName><m_useDeferredMovement>false</m_useDeferredMovement><m_useDeferedRotation>false</m_useDeferedRotation></animNode>

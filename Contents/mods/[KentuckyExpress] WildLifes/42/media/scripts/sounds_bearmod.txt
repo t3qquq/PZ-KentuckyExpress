@@ -26,35 +26,4 @@ module Base
             volume = 0.90,
         }
     }
-
-    // [KentuckyExpress] Grizzly footsteps. BearDefinitions.lua maps the breed
-    // sound keys walkFront / walkBack / run to these names; the Walk/Run
-    // AnimNodes fire them through PlayBreedSound at paw-contact frames.
-    // Loudness is baked into the .ogg files, so keep volume at 1.0 here.
-    sound BearModFootstepsWalkFront
-    {
-        category = Animals,
-        clip { file = media/sound/BearModFootstepsWalkFront_01.ogg, distanceMax = 14, volume = 1.0, }
-        clip { file = media/sound/BearModFootstepsWalkFront_02.ogg, distanceMax = 14, volume = 1.0, }
-        clip { file = media/sound/BearModFootstepsWalkFront_03.ogg, distanceMax = 14, volume = 1.0, }
-        clip { file = media/sound/BearModFootstepsWalkFront_04.ogg, distanceMax = 14, volume = 1.0, }
-    }
-
-    sound BearModFootstepsWalkBack
-    {
-        category = Animals,
-        clip { file = media/sound/BearModFootstepsWalkBack_01.ogg, distanceMax = 14, volume = 1.0, }
-        clip { file = media/sound/BearModFootstepsWalkBack_02.ogg, distanceMax = 14, volume = 1.0, }
-        clip { file = media/sound/BearModFootstepsWalkBack_03.ogg, distanceMax = 14, volume = 1.0, }
-        clip { file = media/sound/BearModFootstepsWalkBack_04.ogg, distanceMax = 14, volume = 1.0, }
-    }
-
-    sound BearModFootstepsRun
-    {
-        category = Animals,
-        clip { file = media/sound/BearModFootstepsRun_01.ogg, distanceMax = 24, volume = 1.0, }
-        clip { file = media/sound/BearModFootstepsRun_02.ogg, distanceMax = 24, volume = 1.0, }
-        clip { file = media/sound/BearModFootstepsRun_03.ogg, distanceMax = 24, volume = 1.0, }
-        clip { file = media/sound/BearModFootstepsRun_04.ogg, distanceMax = 24, volume = 1.0, }
-    }
 }
