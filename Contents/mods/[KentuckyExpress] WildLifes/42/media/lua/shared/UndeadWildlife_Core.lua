@@ -28,7 +28,7 @@ UndeadWildlife.LivingToUndead = {
 -- sandbox-options.txt, so getOption returns them before the sandbox.
 UndeadWildlife.FIXED = {
     Enabled = true,
-    MaxNearby = 7,
+    MaxGlobal = 10, -- loaded encounter animals server-wide, like MaxWolvesGlobal
     ZombiesHuntAnimals = false, -- zombies do not hunt living animals
     ReplaceExistingAnimals = false,
     DetectRange = 20,

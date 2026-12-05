@@ -83,50 +83,18 @@ local function findSpawnSquare(cell, player, players)
     return nil
 end
 
-local function getDistanceToNearestPlayer(animal, players)
-    local nearestDistance = math.huge
-    for i = 0, players:size() - 1 do
-        local player = players:get(i)
-        if player and not player:isDead() then
-            nearestDistance = math.min(nearestDistance, animal:DistTo(player))
-        end
-    end
-    return nearestDistance
-end
-
-local function maintainEncounterAnimals(players)
+-- [KentuckyExpress] Encounter animals persist like bears and wolves. Only the
+-- loaded ones are counted against the server-wide cap (same as wolves).
+local function countLoadedEncounters()
     local cell = getCell()
-    if not cell then
-        return
-    end
-    local despawnRange = UndeadWildlife.getOption("EncounterDespawnRange", 80)
-    local objects = cell:getObjectListForLua()
-    local toRemove = {}
-    for i = 0, objects:size() - 1 do
-        local object = objects:get(i)
-        if instanceof(object, "IsoAnimal") and not object:isDead() and object:getModData().UndeadWildlifeEncounterSpawn == true then
-            if getDistanceToNearestPlayer(object, players) > despawnRange then
-                toRemove[#toRemove + 1] = object
-            end
-        end
-    end
-    for _, animal in ipairs(toRemove) do
-        animal:removeFromWorld()
-        animal:removeFromSquare()
-    end
-end
-
-local function countNearbyEncounters(player)
-    local cell = player:getCell()
     if not cell then
         return 0
     end
     local count = 0
-    local despawnRange = UndeadWildlife.getOption("EncounterDespawnRange", 80)
     local objects = cell:getObjectListForLua()
     for i = 0, objects:size() - 1 do
         local object = objects:get(i)
-        if instanceof(object, "IsoAnimal") and not object:isDead() and object:getModData().UndeadWildlifeEncounterSpawn == true and object:DistTo(player) <= despawnRange then
+        if instanceof(object, "IsoAnimal") and not object:isDead() and object:getModData().UndeadWildlifeEncounterSpawn == true then
             count = count + 1
         end
     end
@@ -138,11 +106,7 @@ local function pickEncounterType()
 end
 
 local function getEncounterChance()
-    local startingChance = UndeadWildlife.getOption("PopulationSpawnChance", 17)
-    local weeklyIncrease = UndeadWildlife.getOption("WeeklyEncounterIncrease", 1)
-    local maximumChance = UndeadWildlife.getOption("MaximumEncounterChance", 21)
-    local elapsedWeeks = math.floor(getGameTime():getWorldAgeHours() / (24 * 7))
-    return math.min(maximumChance, startingChance + elapsedWeeks * weeklyIncrease)
+    return UndeadWildlife.getOption("PopulationSpawnChance", 19)
 end
 
 local function spawnEncounter(player, players)
@@ -180,7 +144,6 @@ local function updateEncounters()
     if not players or players:size() == 0 then
         return
     end
-    maintainEncounterAnimals(players)
 
     -- [KentuckyExpress] One roll per player per in-game hour, like bears and
     -- wolves. Only players who are outdoors when the hour turns are rolled.
@@ -190,20 +153,28 @@ local function updateEncounters()
     end
     lastRollWorldHour = worldHour
     local chance = getEncounterChance()
+    local cap = UndeadWildlife.getOption("MaxGlobal", 10)
+    local loaded = countLoadedEncounters()
     for i = 0, players:size() - 1 do
+        if loaded >= cap then
+            print("[UndeadWildlife] hourly roll hour=" .. tostring(worldHour)
+                .. " stopped: loaded=" .. tostring(loaded) .. " cap=" .. tostring(cap))
+            break
+        end
         local player = players:get(i)
         -- [KentuckyExpress] No supplemental encounters for invisible (ghost) admins.
         if player and not player:isDead() and not player:isInvisible() and not player:isInARoom() then
-            local nearby = countNearbyEncounters(player)
-            if nearby < UndeadWildlife.getOption("MaxNearby", 2) then
-                local roll = ZombRand(100)
-                if roll < chance then
-                    local ok, result = pcall(spawnEncounter, player, players)
-                    print("[UndeadWildlife] hourly roll hour=" .. tostring(worldHour)
-                        .. " player=" .. tostring(getPlayerKey(player))
-                        .. " roll=" .. tostring(roll) .. " chance=" .. tostring(chance)
-                        .. " result=spawn ok=" .. tostring(ok) .. " spawned=" .. tostring(result))
+            local roll = ZombRand(100)
+            if roll < chance then
+                local ok, result = pcall(spawnEncounter, player, players)
+                if ok and result == true then
+                    loaded = loaded + 1
                 end
+                print("[UndeadWildlife] hourly roll hour=" .. tostring(worldHour)
+                    .. " player=" .. tostring(getPlayerKey(player))
+                    .. " roll=" .. tostring(roll) .. " chance=" .. tostring(chance)
+                    .. " result=spawn ok=" .. tostring(ok) .. " spawned=" .. tostring(result)
+                    .. " loaded=" .. tostring(loaded) .. "/" .. tostring(cap))
             end
         end
     end
