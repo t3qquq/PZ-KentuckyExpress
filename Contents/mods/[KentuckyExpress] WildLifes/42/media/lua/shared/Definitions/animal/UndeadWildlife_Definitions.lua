@@ -164,6 +164,21 @@ local function registerHerdEntry(entry, healthLossMultiplier, damageMultiplier)
     end
 
     AnimalDefinitions.animals[entry.key] = def
+
+    -- ISAnimalUI / ISVehicleAnimalUI index AnimalAvatarDefinition[animalType]
+    -- without a nil check, so every registered type needs an entry. Reuse the
+    -- living source animal's framing. hook stays off so hook butchering keeps
+    -- behaving as before (it was already rejected for these types).
+    local avatarSource = AnimalAvatarDefinition and AnimalAvatarDefinition[entry.source]
+    if avatarSource then
+        local avatar = deepCopy(avatarSource)
+        avatar.hook = false
+        AnimalAvatarDefinition[entry.key] = avatar
+    else
+        print("[UndeadWildlife] WARN no avatar definition for source=" .. tostring(entry.source)
+            .. " key=" .. tostring(entry.key) .. " (animal info UI will error)")
+    end
+
     UndeadWildlife.HostileTypes[entry.key] = true
     if string.sub(entry.key, 1, 6) == "undead" then
         UndeadWildlife.SkeletalTypes[entry.key] = true
