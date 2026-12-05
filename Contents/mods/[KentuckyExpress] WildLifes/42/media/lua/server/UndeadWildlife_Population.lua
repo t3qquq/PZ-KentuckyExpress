@@ -17,6 +17,7 @@ local ENCOUNTER_TYPES = {
     "infecteddeerdoe",
     "infecteddeerstag",
     "infectedcow",
+    "infectedbull", -- [KentuckyExpress] the original left the bull out of random encounters
     "infectedcowcalf",
     "infectedewe",
     "infectedram",

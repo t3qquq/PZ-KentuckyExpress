@@ -13,7 +13,7 @@
     "Sandbox_WolfPredator_DebugLogs": "Debug logs",
     "Sandbox_WolfPredator_DebugLogs_tooltip": "Print Wolf Predator debug logs to console.txt. Disable after testing.",
     "Sandbox_UndeadWildlife_EncountersEnabled": "Supplemental Encounters",
-    "Sandbox_UndeadWildlife_EncountersEnabled_tooltip": "Every 10 in-game minutes, rolls separately for each outdoor survivor and spawns one random non-bull undead animal nearby on success. Survivors indoors at that moment are skipped. Spawned animals persist; no more spawn while 10 loaded encounter animals exist server-wide.",
+    "Sandbox_UndeadWildlife_EncountersEnabled_tooltip": "Every 10 in-game minutes, rolls separately for each outdoor survivor and spawns one random undead animal nearby on success. Survivors indoors at that moment are skipped. Spawned animals persist; no more spawn while 10 loaded encounter animals exist server-wide.",
     "Sandbox_UndeadWildlife_PopulationSpawnChance": "Encounter Chance (%%)",
     "Sandbox_UndeadWildlife_PopulationSpawnChance_tooltip": "Chance per in-game hour for each player. Rolled every 10 in-game minutes at a sixth of this value. The default of 19 gives about 4.6 encounters per day spent fully outdoors.",
     "Sandbox_BearMod_Divider_Bear": "___________________ Bears ___________________",
