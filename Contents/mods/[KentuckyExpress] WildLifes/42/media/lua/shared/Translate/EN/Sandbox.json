@@ -58,16 +58,6 @@
     "Sandbox_UndeadWildlife_KnockdownChance_tooltip": "Chance that an attack from a large undead animal knocks the survivor down.",
     "Sandbox_UndeadWildlife_PushEnabled": "Allow Shoving",
     "Sandbox_UndeadWildlife_PushEnabled_tooltip": "Allows bare-hand shoves to stagger undead wildlife and force them backward. Larger animals resist more of the movement.",
-    "Sandbox_UndeadWildlife_ZombiesHuntAnimals": "Zombies Hunt Living Animals",
-    "Sandbox_UndeadWildlife_ZombiesHuntAnimals_tooltip": "Allows unoccupied zombies to pursue and visibly attack living vanilla animals. Undead wildlife is never treated as prey.",
-    "Sandbox_UndeadWildlife_ZombieAnimalDetectionRange": "Zombie Animal Detection Range",
-    "Sandbox_UndeadWildlife_ZombieAnimalDetectionRange_tooltip": "Maximum distance at which an available zombie can acquire a living animal.",
-    "Sandbox_UndeadWildlife_ZombieKillReanimationChance": "Zombie-Kill Reanimation Chance (%%)",
-    "Sandbox_UndeadWildlife_ZombieKillReanimationChance_tooltip": "Chance that an animal killed during a tracked zombie attack reanimates as infected wildlife.",
-    "Sandbox_UndeadWildlife_ReanimationDelaySeconds": "Reanimation Delay (Seconds)",
-    "Sandbox_UndeadWildlife_ReanimationDelaySeconds_tooltip": "Real-world delay between a zombie-caused animal death and the corpse rising again.",
-    "Sandbox_UndeadWildlife_PredationDebug": "Predation Debug Logging",
-    "Sandbox_UndeadWildlife_PredationDebug_tooltip": "Writes zombie-animal targeting, chase, attack, miss, damage, and release details to the console for testing. Leave disabled during normal play.",
     "Sandbox_BearMod_Divider_Bear": "___________________ Bears ___________________",
     "Sandbox_BearMod_Divider_Bear_tooltip": "Divider (no setting).",
     "Sandbox_BearMod_Divider_Wolf": "___________________ Wolves ___________________",
@@ -77,7 +67,5 @@
     "Sandbox_BearMod_Divider_InfectedEncounter": "___________ Infected - Encounters ___________",
     "Sandbox_BearMod_Divider_InfectedEncounter_tooltip": "Divider (no setting).",
     "Sandbox_BearMod_Divider_InfectedCombat": "_____________ Infected - Combat _____________",
-    "Sandbox_BearMod_Divider_InfectedCombat_tooltip": "Divider (no setting).",
-    "Sandbox_BearMod_Divider_InfectedPredation": "________ Infected - Zombie Predation ________",
-    "Sandbox_BearMod_Divider_InfectedPredation_tooltip": "Divider (no setting)."
+    "Sandbox_BearMod_Divider_InfectedCombat_tooltip": "Divider (no setting)."
 }

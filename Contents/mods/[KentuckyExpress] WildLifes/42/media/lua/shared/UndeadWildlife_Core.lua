@@ -29,6 +29,7 @@ UndeadWildlife.LivingToUndead = {
 UndeadWildlife.FIXED = {
     Enabled = true,
     MaxNearby = 7,
+    ZombiesHuntAnimals = false, -- zombies do not hunt living animals
 }
 
 function UndeadWildlife.getOption(name, default)

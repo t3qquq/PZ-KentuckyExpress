@@ -58,16 +58,6 @@
     "Sandbox_UndeadWildlife_KnockdownChance_tooltip": "큰 감염 동물의 공격이 플레이어를 넘어뜨릴 확률입니다.",
     "Sandbox_UndeadWildlife_PushEnabled": "밀치기 허용",
     "Sandbox_UndeadWildlife_PushEnabled_tooltip": "맨손 밀치기로 감염 동물을 비틀거리게 하고 뒤로 밀 수 있습니다. 큰 동물일수록 덜 밀립니다.",
-    "Sandbox_UndeadWildlife_ZombiesHuntAnimals": "좀비가 동물 사냥",
-    "Sandbox_UndeadWildlife_ZombiesHuntAnimals_tooltip": "목표가 없는 좀비가 살아 있는 동물을 쫓아가 공격합니다. 감염 동물은 사냥 대상이 아닙니다.",
-    "Sandbox_UndeadWildlife_ZombieAnimalDetectionRange": "좀비의 동물 감지 거리",
-    "Sandbox_UndeadWildlife_ZombieAnimalDetectionRange_tooltip": "좀비가 살아 있는 동물을 목표로 삼을 수 있는 최대 거리입니다.",
-    "Sandbox_UndeadWildlife_ZombieKillReanimationChance": "좀비에게 죽은 동물 감염 확률 (%%)",
-    "Sandbox_UndeadWildlife_ZombieKillReanimationChance_tooltip": "좀비에게 죽은 동물이 감염 동물로 되살아날 확률입니다.",
-    "Sandbox_UndeadWildlife_ReanimationDelaySeconds": "되살아나는 시간 (초)",
-    "Sandbox_UndeadWildlife_ReanimationDelaySeconds_tooltip": "동물이 좀비에게 죽은 뒤 사체가 되살아나기까지의 현실 시간입니다.",
-    "Sandbox_UndeadWildlife_PredationDebug": "사냥 디버그 로그",
-    "Sandbox_UndeadWildlife_PredationDebug_tooltip": "좀비의 동물 추적·공격 과정을 콘솔에 기록합니다. 평소에는 꺼 두세요.",
     "Sandbox_BearMod_Divider_Bear": "_____________________ 곰 _____________________",
     "Sandbox_BearMod_Divider_Bear_tooltip": "구분선 (설정 없음).",
     "Sandbox_BearMod_Divider_Wolf": "_____________________ 늑대 _____________________",
@@ -77,7 +67,5 @@
     "Sandbox_BearMod_Divider_InfectedEncounter": "______________ 감염 동물 - 조우 ______________",
     "Sandbox_BearMod_Divider_InfectedEncounter_tooltip": "구분선 (설정 없음).",
     "Sandbox_BearMod_Divider_InfectedCombat": "______________ 감염 동물 - 전투 ______________",
-    "Sandbox_BearMod_Divider_InfectedCombat_tooltip": "구분선 (설정 없음).",
-    "Sandbox_BearMod_Divider_InfectedPredation": "__________ 감염 동물 - 좀비의 사냥 __________",
-    "Sandbox_BearMod_Divider_InfectedPredation_tooltip": "구분선 (설정 없음)."
+    "Sandbox_BearMod_Divider_InfectedCombat_tooltip": "구분선 (설정 없음)."
 }
