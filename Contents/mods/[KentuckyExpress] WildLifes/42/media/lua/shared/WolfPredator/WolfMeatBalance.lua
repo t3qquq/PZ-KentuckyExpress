@@ -16,8 +16,9 @@ end
 function WolfPredatorNutrition.configuredHungerPercent()
     local value = DEFAULT_HUNGER_PERCENT
     local ok = pcall(function()
-        local vars = SandboxVars and SandboxVars.WolfPredator or nil
-        value = tonumber(vars and vars.WolfMeatHungerPercent) or DEFAULT_HUNGER_PERCENT
+        -- [KentuckyExpress] Fixed in WolfPredatorConfig.FIXED (sandbox option removed).
+        local fixed = WolfPredatorConfig and WolfPredatorConfig.FIXED
+        value = tonumber(fixed and fixed.WolfMeatHungerPercent) or DEFAULT_HUNGER_PERCENT
     end)
     if not ok then value = DEFAULT_HUNGER_PERCENT end
     return clamp(value, 5.0, 80.0)
