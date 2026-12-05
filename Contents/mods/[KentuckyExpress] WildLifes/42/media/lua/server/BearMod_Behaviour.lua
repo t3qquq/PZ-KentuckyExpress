@@ -101,11 +101,8 @@ BearMod.HuntRushDistance = 9.0
 -- option existed. The live value is read dynamically so SP and MP servers use
 -- the authoritative SandboxVars setting.
 BearMod.IgnorePlayersForTesting = false
+-- [KentuckyExpress] Bears are hostile to players (sandbox option removed).
 function BearMod.shouldIgnorePlayers()
-    local options = SandboxVars and SandboxVars.BearMod
-    if options and options.IgnorePlayers ~= nil then
-        return options.IgnorePlayers == true
-    end
     return BearMod.IgnorePlayersForTesting == true
 end
 -- [KentuckyExpress] Invisible (ghost) admins must never be sensed, targeted,

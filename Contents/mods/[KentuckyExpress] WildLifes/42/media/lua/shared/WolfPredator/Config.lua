@@ -10,6 +10,7 @@ end
 -- caller (AI, spawn system, animal definitions) sees the same fixed value.
 -- AvoidSafehouses=false removes the safehouse spawn exclusion entirely.
 WolfPredatorConfig.FIXED = {
+    Enabled = true,
     MaxWolvesGlobal = 10,
     MinSpawnDistanceFromPlayers = 80.0,
     PursuitRadius = 10.0,

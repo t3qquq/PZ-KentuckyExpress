@@ -27,6 +27,7 @@ UndeadWildlife.LivingToUndead = {
 -- [KentuckyExpress] Fixed values; these options were removed from
 -- sandbox-options.txt, so getOption returns them before the sandbox.
 UndeadWildlife.FIXED = {
+    Enabled = true,
     MaxNearby = 7,
 }
 

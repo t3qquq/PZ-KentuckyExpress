@@ -508,7 +508,7 @@ BearMod.RETREAT = {
     navigatorRouteCacheMs = 120000,
 }
 
+-- [KentuckyExpress] Bears are always on (sandbox option removed).
 function BearMod.isEnabled()
-    local options = SandboxVars and SandboxVars.BearMod
-    return not options or options.Enabled ~= false
+    return true
 end
