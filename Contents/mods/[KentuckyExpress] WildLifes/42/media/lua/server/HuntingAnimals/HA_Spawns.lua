@@ -747,6 +747,90 @@ local function allowed(player)
     return ok
 end
 
+-- ---------------------------------------------------------------------------- Kentucky Express
+-- Moose: the catalog keeps them out of Kentucky, so the area timers above never make one. Like this
+-- mod's bears and wolves, every player outdoors gets one roll each game hour (sandbox
+-- HuntingAnimals.MooseSpawnChance, percent). A hit needs no moose within MOOSE_NEAR squares and some
+-- trees about; the group (a bull and a cow, a calf one time in two) is set 28 to 45 squares behind the
+-- player by the same ground rules as the rest (no roads, towns, pens or houses).
+local MOOSE_NEAR = 100
+local MOOSE_TREES = 0.05                     -- share of tree squares within 30 squares of the player
+
+local function speciesNear(species, x, y, r)
+    local n = 0
+    pcall(function()
+        local list = getCell():getAnimals()
+        for i = 0, list:size() - 1 do
+            local a = list:get(i)
+            if not a:isDead() and HA.speciesOfType(a:getAnimalType()) == species then
+                local dx, dy = a:getX() - x, a:getY() - y
+                if dx * dx + dy * dy < r * r then n = n + 1 end
+            end
+        end
+    end)
+    return n
+end
+
+function Spawns.hourlyMoose()
+    local chance = sb("MooseSpawnChance", 5)
+    if type(chance) ~= "number" or chance <= 0 then return end
+    for _, p in ipairs(players()) do
+        local ok, err = pcall(function()
+            if p:isDead() or not p:isOutside() then return end
+            local roll = ZombRandFloat(0, 100)
+            if roll >= chance then return end
+            local x, y = p:getX(), p:getY()
+            local who = tostring(p:getUsername())
+            if inTown(x, y) then log(("moose roll hit for %s, skipped: in a town"):format(who)); return end
+            local near = speciesNear("moose", x, y, MOOSE_NEAR)
+            if near > 0 then log(("moose roll hit for %s, skipped: %d moose within %d"):format(who, near, MOOSE_NEAR)); return end
+            local _, share = forestDensity(x, y, false)
+            if share < MOOSE_TREES then
+                log(("moose roll hit for %s, skipped: trees %.1f%% (need %.1f%%)"):format(who, share * 100, MOOSE_TREES * 100))
+                return
+            end
+            local sq = spawnSquare(p)
+            if not sq then log(("moose roll hit for %s, skipped: no free ground"):format(who)); return end
+            local n = Spawns.group("moose", sq)
+            log(("moose x%d for %s at %d,%d (chance %.1f%%, roll %.1f, trees %.1f%%)"):format(
+                n, who, sq:getX(), sq:getY(), chance, roll, share * 100))
+        end)
+        if not ok then log("moose roll failed: " .. tostring(err)) end
+    end
+end
+
+-- The [KentuckyExpress] admin menu (client/HuntingAnimals/KE_AdminMenu.lua): one animal on the clicked
+-- square, or every loaded animal of a species within a radius of the admin removed.
+function Spawns.adminCommand(player, command, args)
+    if not player or not allowed(player) or type(args) ~= "table" then return end
+    local species = tostring(args.species)
+    local made = HA.added[species]
+    if not made then log("admin: unknown species " .. species); return end
+    local who = tostring(player:getUsername())
+    if command == "keSpawn" then
+        local typ = made[tostring(args.role)]
+        local x, y = tonumber(args.x), tonumber(args.y)
+        if not typ or not x or not y then log("admin: bad spawn request from " .. who); return end
+        local a = put(typ, math.floor(x), math.floor(y))
+        log(("admin: %s spawned %s at %d,%d: %s"):format(who, typ, x, y, a and "ok" or "FAILED"))
+    elseif command == "keClear" then
+        local r = tonumber(args.radius) or 60
+        local px, py = player:getX(), player:getY()
+        local n = 0
+        local list = getCell():getAnimals()
+        for i = list:size() - 1, 0, -1 do
+            local a = list:get(i)
+            if HA.speciesOfType(a:getAnimalType()) == species then
+                local dx, dy = a:getX() - px, a:getY() - py
+                if dx * dx + dy * dy <= r * r then
+                    if pcall(function() a:remove() end) then n = n + 1 end
+                end
+            end
+        end
+        log(("admin: %s removed %d %s within %d"):format(who, n, species, r))
+    end
+end
+
 function Spawns.debugCommand(player, command)
     if not player or not allowed(player) then return nil end
     local lines = nil
@@ -762,9 +846,15 @@ end
 if Events then
     Events.EveryOneMinute.Add(function() pcall(Spawns.tick) end)
     Events.EveryTenMinutes.Add(function() pcall(Spawns.thin) end)
+    Events.EveryHours.Add(function() pcall(Spawns.hourlyMoose) end)
     if isServer() then
         Events.OnClientCommand.Add(function(module, command, player, args)
             if module ~= "HuntingAnimals" then return end
+            if command == "keSpawn" or command == "keClear" then
+                local ok, err = pcall(Spawns.adminCommand, player, command, args)
+                if not ok then log("admin command failed: " .. tostring(err)) end
+                return
+            end
             local lines = Spawns.debugCommand(player, command)
             if lines then sendServerCommand(player, "HuntingAnimals", "debugReply", { text = table.concat(lines, "\n") }) end
         end)

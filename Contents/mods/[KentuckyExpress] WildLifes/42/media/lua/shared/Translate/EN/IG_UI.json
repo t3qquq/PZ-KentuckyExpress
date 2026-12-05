@@ -4,6 +4,7 @@
     "IGUI_KentuckyExpress_Bear": "Bear",
     "IGUI_KentuckyExpress_Wolf": "Wolf",
     "IGUI_KentuckyExpress_Infected": "Infected Animals",
+    "IGUI_KentuckyExpress_Moose": "Moose",
     "IGUI_KentuckyExpress_InfectedTypes": "Types",
     "IGUI_UndeadWildlife_AdminRemoveNearby": "Remove nearby infected animals",
     "IGUI_UndeadWildlife_AdminRemoveAllLoaded": "Remove all loaded infected animals",
@@ -522,5 +523,9 @@
     "IGUI_perks_Hunting_Description7": "New: skinning also gives 1 to 4 leather strips 20% of the time. You feel watched within 20 squares. <LINE> Clean kill 30% | Meat +21% | Gut shots 22.5% | Calls answered 58% | Concealment +14%",
     "IGUI_perks_Hunting_Description8": "New: carve duck decoys. When you feel watched you know if it is a mountain lion or wolves, within 24 squares. A predator waiting you out gives itself away more often. Leather strips 40% of the time. <LINE> Clean kill 34% | Meat +24% | Gut shots 20% | Calls answered 62% | Concealment +16%",
     "IGUI_perks_Hunting_Description9": "Leather strips 60% of the time. You feel watched within 28 squares. <LINE> Clean kill 38% | Meat +27% | Gut shots 17.5% | Calls answered 66% | Concealment +18%",
-    "IGUI_perks_Hunting_Description10": "Leather strips 80% of the time. You feel watched within 32 squares. <LINE> Clean kill 42% | Meat +30% | Gut shots 15% | Calls answered 70% | Concealment +20%"
+    "IGUI_perks_Hunting_Description10": "Leather strips 80% of the time. You feel watched within 32 squares. <LINE> Clean kill 42% | Meat +30% | Gut shots 15% | Calls answered 70% | Concealment +20%",
+    "IGUI_KE_Hunting_SpawnMale": "Male",
+    "IGUI_KE_Hunting_SpawnFemale": "Female",
+    "IGUI_KE_Hunting_SpawnBaby": "Young",
+    "IGUI_KE_Hunting_ClearNearby": "Remove nearby (60 squares)"
 }

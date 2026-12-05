@@ -190,7 +190,9 @@ end
 
 -- ghost-mode and invisible players are never followed or attacked (the game's own attack skips them too)
 local function usable(p)
+    -- Kentucky Express: an admin with "zombies don't attack" on is left alone too (god mode is not)
     return p and not p:isDead() and p:getVehicle() == nil and not p:isGhostMode() and not p:isInvisible()
+        and not p:isZombiesDontAttack()
 end
 
 local function inside(p)
@@ -279,7 +281,7 @@ local function alive(p) return p ~= nil and not p:isDead() and p:getCurrentSquar
 local function sheltered(p) return p:getVehicle() ~= nil or inside(p) end
 local function hidden(p)
     local yes = false
-    pcall(function() yes = p:isGhostMode() or p:isInvisible() end)
+    pcall(function() yes = p:isGhostMode() or p:isInvisible() or p:isZombiesDontAttack() end)
     return yes
 end
 
@@ -608,7 +610,8 @@ function R.guard(a, sp, def, s)
     end
     if s.mode == "charge" then
         if now() > s.until_ or d > reach * 2.5 or inside(p) then
-            s.mode, s.cool = nil, now() + 45000
+            -- Kentucky Express: the rest after a charge is per species (catalog chargeRest)
+            s.mode, s.cool = nil, now() + (def.chargeRest or 45000)
             release(a, s)
             walkTo(a, a:getX() + (a:getX() - p:getX()), a:getY() + (a:getY() - p:getY()))
         else
@@ -618,7 +621,8 @@ function R.guard(a, sp, def, s)
     end
     if d < reach and not inside(p) and not (s.cool and now() < s.cool) then
         once("guard", "first guard charge (" .. sp .. ")")
-        s.mode, s.until_ = "charge", now() + 9000
+        -- Kentucky Express: how long a charge lasts is per species (catalog chargeTime)
+        s.mode, s.until_ = "charge", now() + (def.chargeTime or 9000)
         attack(a, p, s, 1800)
     end
 end

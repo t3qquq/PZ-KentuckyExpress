@@ -104,6 +104,16 @@ option BearMod.Divider_Hunting
 	translation = BearMod_Divider_Hunting,
 }
 
+option HuntingAnimals.MooseSpawnChance
+{
+	type = double,
+	min = 0.0,
+	max = 100.0,
+	default = 5.0,
+	page = BearMod,
+	translation = HuntingAnimals_MooseSpawnChance,
+}
+
 option HuntingAnimals.WildSpawns
 {
 	type = boolean,
@@ -144,14 +154,6 @@ option HuntingAnimals.PredatorsHuntAnimals
 	default = true,
 	page = BearMod,
 	translation = HuntingAnimals_PredatorsHuntAnimals,
-}
-
-option HuntingAnimals.Spawn_moose
-{
-	type = boolean,
-	default = true,
-	page = BearMod,
-	translation = HuntingAnimals_Spawn_moose,
 }
 
 option HuntingAnimals.Spawn_feralhog

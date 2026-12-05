@@ -4,6 +4,7 @@
     "IGUI_KentuckyExpress_Bear": "곰",
     "IGUI_KentuckyExpress_Wolf": "늑대",
     "IGUI_KentuckyExpress_Infected": "감염된 동물",
+    "IGUI_KentuckyExpress_Moose": "무스",
     "IGUI_KentuckyExpress_InfectedTypes": "종류",
     "IGUI_UndeadWildlife_AdminRemoveNearby": "주변 감염된 동물 제거",
     "IGUI_UndeadWildlife_AdminRemoveAllLoaded": "로드된 감염된 동물 전부 제거",
@@ -22,9 +23,9 @@
     "IGUI_AnimalType_femalewolf": "암컷 늑대",
     "IGUI_AnimalType_wolfpup": "새끼 늑대",
     "IGUI_WolfPredator_PlaceCorpse": "늑대 사체 놓기",
-"IGUI_WolfPredator_AdminSpawnSingle": "1마리",
+    "IGUI_WolfPredator_AdminSpawnSingle": "1마리",
     "IGUI_WolfPredator_AdminSpawnPack": "늑대 무리",
-        "IGUI_WolfPredator_AdminClearNearby": "주변 늑대 제거",
+    "IGUI_WolfPredator_AdminClearNearby": "주변 늑대 제거",
     "IGUI_WolfPredator_AdminClearAllLoaded": "로드된 늑대 전부 제거",
     "IGUI_Animal_Group_bear": "곰",
     "IGUI_Animal_Group_infectedraccoon": "감염된 라쿤",
@@ -134,5 +135,9 @@
     "IGUI_Animal_Group_undeadfarmpigletfullhead": "해골 새끼 돼지",
     "IGUI_AnimalType_undeadfarmpigletfullhead": "해골 새끼 돼지",
     "IGUI_Animal_Group_undeadraccoonnohead": "해골 라쿤 (머리 없음)",
-    "IGUI_AnimalType_undeadraccoonnohead": "해골 라쿤 (머리 없음)"
+    "IGUI_AnimalType_undeadraccoonnohead": "해골 라쿤 (머리 없음)",
+    "IGUI_KE_Hunting_SpawnMale": "수컷",
+    "IGUI_KE_Hunting_SpawnFemale": "암컷",
+    "IGUI_KE_Hunting_SpawnBaby": "새끼",
+    "IGUI_KE_Hunting_ClearNearby": "주변 60칸 제거"
 }
