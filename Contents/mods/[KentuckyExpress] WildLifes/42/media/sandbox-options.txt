@@ -74,36 +74,6 @@ option WolfPredator.WanderIntervalSeconds
     translation = WolfPredator_WanderIntervalSeconds,
 }
 
-option WolfPredator.AnimalStressRadius
-{
-    type = double,
-    min = 0.0,
-    max = 80.0,
-    default = 12.0,
-    page = BearMod,
-    translation = WolfPredator_AnimalStressRadius,
-}
-
-option WolfPredator.AnimalStressTarget
-{
-    type = double,
-    min = 0.0,
-    max = 100.0,
-    default = 75.0,
-    page = BearMod,
-    translation = WolfPredator_AnimalStressTarget,
-}
-
-option WolfPredator.AnimalStressIntervalSeconds
-{
-    type = integer,
-    min = 1,
-    max = 120,
-    default = 5,
-    page = BearMod,
-    translation = WolfPredator_AnimalStressIntervalSeconds,
-}
-
 option WolfPredator.ZoneFilterEnabled
 {
     type = boolean,
