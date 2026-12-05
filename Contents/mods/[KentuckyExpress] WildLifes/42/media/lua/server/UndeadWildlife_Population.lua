@@ -4,7 +4,7 @@ local CHECK_TICKS = 300
 local CANDIDATE_ATTEMPTS = 32
 local SEEK_DURATION_MS = 90000
 local tickCounter = 0
-local nextCheckAt = {}
+local lastRollWorldHour = nil
 
 local ENCOUNTER_TYPES = {
     "infectedraccoon",
@@ -138,9 +138,9 @@ local function pickEncounterType()
 end
 
 local function getEncounterChance()
-    local startingChance = UndeadWildlife.getOption("PopulationSpawnChance", 5)
-    local weeklyIncrease = UndeadWildlife.getOption("WeeklyEncounterIncrease", 3)
-    local maximumChance = UndeadWildlife.getOption("MaximumEncounterChance", 40)
+    local startingChance = UndeadWildlife.getOption("PopulationSpawnChance", 17)
+    local weeklyIncrease = UndeadWildlife.getOption("WeeklyEncounterIncrease", 1)
+    local maximumChance = UndeadWildlife.getOption("MaximumEncounterChance", 21)
     local elapsedWeeks = math.floor(getGameTime():getWorldAgeHours() / (24 * 7))
     return math.min(maximumChance, startingChance + elapsedWeeks * weeklyIncrease)
 end
@@ -180,25 +180,29 @@ local function updateEncounters()
     if not players or players:size() == 0 then
         return
     end
-    local now = getTimestampMs()
-    local intervalMs = math.max(10, UndeadWildlife.getOption("EncounterCooldownMinutes", 10)) * 60000
     maintainEncounterAnimals(players)
+
+    -- [KentuckyExpress] One roll per player per in-game hour, like bears and
+    -- wolves. Only players who are outdoors when the hour turns are rolled.
+    local worldHour = math.floor(getGameTime():getWorldAgeHours())
+    if lastRollWorldHour == worldHour then
+        return
+    end
+    lastRollWorldHour = worldHour
+    local chance = getEncounterChance()
     for i = 0, players:size() - 1 do
         local player = players:get(i)
         -- [KentuckyExpress] No supplemental encounters for invisible (ghost) admins.
-        if player and not player:isDead() and not player:isInvisible() then
-            local playerKey = getPlayerKey(player)
-            if player:isInARoom() then
-                nextCheckAt[playerKey] = now + intervalMs
-            elseif not nextCheckAt[playerKey] then
-                nextCheckAt[playerKey] = now + intervalMs
-            elseif now >= nextCheckAt[playerKey] then
-                nextCheckAt[playerKey] = now + intervalMs
-                if countNearbyEncounters(player) < UndeadWildlife.getOption("MaxNearby", 2) and ZombRand(100) < getEncounterChance() then
+        if player and not player:isDead() and not player:isInvisible() and not player:isInARoom() then
+            local nearby = countNearbyEncounters(player)
+            if nearby < UndeadWildlife.getOption("MaxNearby", 2) then
+                local roll = ZombRand(100)
+                if roll < chance then
                     local ok, result = pcall(spawnEncounter, player, players)
-                    if not ok then
-                        print("[UndeadWildlife] Encounter spawn failed: " .. tostring(result))
-                    end
+                    print("[UndeadWildlife] hourly roll hour=" .. tostring(worldHour)
+                        .. " player=" .. tostring(getPlayerKey(player))
+                        .. " roll=" .. tostring(roll) .. " chance=" .. tostring(chance)
+                        .. " result=spawn ok=" .. tostring(ok) .. " spawned=" .. tostring(result))
                 end
             end
         end

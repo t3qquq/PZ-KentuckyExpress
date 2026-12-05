@@ -91,7 +91,7 @@ option UndeadWildlife.PopulationSpawnChance
 	type = integer,
 	min = 0,
 	max = 100,
-	default = 5,
+	default = 17,
 	page = BearMod,
 	translation = UndeadWildlife_PopulationSpawnChance,
 }
@@ -101,7 +101,7 @@ option UndeadWildlife.WeeklyEncounterIncrease
 	type = integer,
 	min = 0,
 	max = 25,
-	default = 3,
+	default = 1,
 	page = BearMod,
 	translation = UndeadWildlife_WeeklyEncounterIncrease,
 }
@@ -111,19 +111,9 @@ option UndeadWildlife.MaximumEncounterChance
 	type = integer,
 	min = 0,
 	max = 100,
-	default = 40,
+	default = 21,
 	page = BearMod,
 	translation = UndeadWildlife_MaximumEncounterChance,
-}
-
-option UndeadWildlife.EncounterCooldownMinutes
-{
-	type = integer,
-	min = 10,
-	max = 120,
-	default = 10,
-	page = BearMod,
-	translation = UndeadWildlife_EncounterCooldownMinutes,
 }
 
 option UndeadWildlife.EncounterDespawnRange

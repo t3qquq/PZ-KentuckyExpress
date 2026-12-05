@@ -1228,35 +1228,41 @@ local function onTick()
         return
     end
 
-    -- [KentuckyExpress] One automatic roll per in-game hour, like natural bear
-    -- spawns. The 5 s scan keeps running for tracking; only the roll is gated.
-    -- The hour is consumed even when the roll is blocked (caps, no square).
+    -- [KentuckyExpress] One automatic roll per eligible player per in-game
+    -- hour, like natural bear spawns. The 5 s scan keeps running for tracking;
+    -- only the roll is gated. Caps (global, sector) still bound the total.
     local worldHour = math.floor(WolfPredatorSpawn.worldHours())
     if WolfPredatorSpawn.state.lastRollWorldHour == worldHour then return end
     WolfPredatorSpawn.state.lastRollWorldHour = worldHour
 
-    -- Exactly one eligible player and one automatic probability roll per global
-    -- scan. Sorting plus a rotating cursor prevents connection-order bias.
-    local player = selectRoundRobinCandidate(candidates)
-    updatePlayerMovement(player)
-    local chance = getSpawnChance(player)
-    if WolfPredatorSpawn.config.debugLogEveryCheck then
-        log(string.format("scan player=%s moved=%.1f loaded=%d tracked=%d auto=%s chance=%.2f", playerUniqueKey(player), getPlayerMovement(player), countLoadedWolvesGlobal(), WolfPredatorSpawn.state.activeWolfCount, tostring(WolfPredatorSpawn.config.autoSpawn), chance))
+    -- Rotate the starting player each hour so caps do not always favour the
+    -- same connection order.
+    local count = #candidates
+    selectRoundRobinCandidate(candidates)
+    local offset = tonumber(WolfPredatorSpawn.state.roundRobinCursor) or 1
+    local registryFresh = true
+    for n = 0, count - 1 do
+        local player = candidates[((offset - 1 + n) % count) + 1]
+        if not registryFresh then refreshLoadedWolfRegistry() registryFresh = true end
+        updatePlayerMovement(player)
+        local chance = getSpawnChance(player)
+        if WolfPredatorSpawn.config.debugLogEveryCheck then
+            log(string.format("scan player=%s moved=%.1f loaded=%d tracked=%d auto=%s chance=%.2f", playerUniqueKey(player), getPlayerMovement(player), countLoadedWolvesGlobal(), WolfPredatorSpawn.state.activeWolfCount, tostring(WolfPredatorSpawn.config.autoSpawn), chance))
+        end
+        if not canSpawn(player) then
+            log("hourly roll skipped hour=" .. tostring(worldHour) .. " player=" .. tostring(playerUniqueKey(player)) .. " (blocked)")
+        else
+            local automaticRoll = ZombRand(1000) / 1000.0
+            if automaticRoll >= chance then
+                log(string.format("hourly roll hour=%s player=%s roll=%.3f chance=%.3f result=miss", tostring(worldHour), tostring(playerUniqueKey(player)), automaticRoll, chance))
+            else
+                print(string.format("[WolfPredator] [KentuckyExpress] hourly roll hour=%s player=%s roll=%.3f chance=%.3f result=spawn",
+                    tostring(worldHour), tostring(playerUniqueKey(player)), automaticRoll, chance))
+                spawnPackInternal(player, "automatic", true, false, false)
+                registryFresh = false
+            end
+        end
     end
-
-    local can = canSpawn(player)
-    if not can then
-        log("hourly roll skipped hour=" .. tostring(worldHour) .. " (blocked)")
-        return
-    end
-    local automaticRoll = ZombRand(1000) / 1000.0
-    if automaticRoll >= chance then
-        log(string.format("hourly roll hour=%s roll=%.3f chance=%.3f result=miss", tostring(worldHour), automaticRoll, chance))
-        return
-    end
-    print(string.format("[WolfPredator] [KentuckyExpress] hourly roll hour=%s roll=%.3f chance=%.3f result=spawn",
-        tostring(worldHour), automaticRoll, chance))
-    spawnPackInternal(player, "automatic", true, false, false)
 end
 
 -- B42.20.3 IsoAnimal exposes remove(), which performs the animal-specific

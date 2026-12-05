@@ -18086,7 +18086,20 @@ function BearMod.tryNaturalSpawn()
     local options = SandboxVars and SandboxVars.BearMod
     local players = BearMod.NaturalSpawn.players()
     if #players == 0 then return end
-    local anchor = players[ZombRand(1, #players + 1)]
+    -- [KentuckyExpress] One roll per player per in-game hour (was one random
+    -- anchor for the whole server). Start from a random player so the
+    -- players*2 cap does not always favour the same connection order.
+    local start = ZombRand(1, #players + 1)
+    for n = 0, #players - 1 do
+        local anchor = players[((start - 1 + n) % #players) + 1]
+        if not anchor:isInvisible() then
+            local ok, err = pcall(BearMod.NaturalSpawn.tryForAnchor, options, players, anchor)
+            if not ok then print("BMSPAWN natural_error error=" .. tostring(err)) end
+        end
+    end
+end
+
+function BearMod.NaturalSpawn.tryForAnchor(options, players, anchor)
     -- Diagnostics must not interrupt natural spawning if snapshot APIs fail.
     if DEBUG_AI_STATE then
         local ok, err = pcall(BearMod.NaturalSpawn.logLimitSnapshot, players, anchor)
@@ -18128,8 +18141,8 @@ function BearMod.tryNaturalSpawn()
     bear:addToWorld()
     BearMod.registerBear(bear)
     print(string.format(
-        "BMSPAWN natural_success id=%s base=%.2f pressure=%.2f chance=%.2f zone=%s pos=%.1f,%.1f,0",
-        tostring(bear:getAnimalID()), baseChance, pressureBonus, chance,
+        "BMSPAWN natural_success id=%s anchor=%s base=%.2f pressure=%.2f chance=%.2f zone=%s pos=%.1f,%.1f,0",
+        tostring(bear:getAnimalID()), tostring(anchor:getUsername()), baseChance, pressureBonus, chance,
         tostring(square:getZone() and square:getZone():getType() or "none"),
         x, y))
 end
