@@ -1,6 +1,6 @@
 -- [KentuckyExpress] admin menu entries for the Hunting Animals species.
--- World right-click -> [KentuckyExpress] admin -> Wildlife -> Moose:
---   spawn a bull / cow / calf on the clicked square, or remove the moose near the admin.
+-- World right-click -> [KentuckyExpress] admin -> Wildlife -> Moose / Wild boar:
+--   spawn a male / female / young on the clicked square, or remove that species near the admin.
 -- Single player calls the spawn rules directly; a multiplayer client asks the server
 -- (HA_Spawns.lua Spawns.adminCommand, admins only).
 
@@ -26,6 +26,11 @@ end
 
 local MENUS = {
     { key = "IGUI_KentuckyExpress_Moose", species = "moose", roles = {
+        { "male", "IGUI_KE_Hunting_SpawnMale" },
+        { "female", "IGUI_KE_Hunting_SpawnFemale" },
+        { "baby", "IGUI_KE_Hunting_SpawnBaby" },
+    } },
+    { key = "IGUI_KentuckyExpress_Boar", species = "feralhog", roles = {
         { "male", "IGUI_KE_Hunting_SpawnMale" },
         { "female", "IGUI_KE_Hunting_SpawnFemale" },
         { "baby", "IGUI_KE_Hunting_SpawnBaby" },

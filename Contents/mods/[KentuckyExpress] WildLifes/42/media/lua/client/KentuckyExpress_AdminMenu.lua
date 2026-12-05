@@ -49,6 +49,7 @@ KentuckyExpress.AdminMenuOrder = KentuckyExpress.AdminMenuOrder or {
         "IGUI_KentuckyExpress_Wolf",
         "IGUI_KentuckyExpress_Infected",
         "IGUI_KentuckyExpress_Moose",
+        "IGUI_KentuckyExpress_Boar",
     },
 }
 

@@ -114,52 +114,12 @@ option HuntingAnimals.MooseSpawnChance
 	translation = HuntingAnimals_MooseSpawnChance,
 }
 
-option HuntingAnimals.WildSpawns
+option HuntingAnimals.HogSpawnChance
 {
-	type = boolean,
-	default = true,
+	type = double,
+	min = 0.0,
+	max = 100.0,
+	default = 8.0,
 	page = BearMod,
-	translation = HuntingAnimals_WildSpawns,
-}
-
-option HuntingAnimals.SpawnRate
-{
-	type = integer,
-	min = 0,
-	max = 500,
-	default = 100,
-	page = BearMod,
-	translation = HuntingAnimals_SpawnRate,
-}
-
-option HuntingAnimals.Region
-{
-	type = string,
-	default = KY,
-	page = BearMod,
-	translation = HuntingAnimals_Region,
-}
-
-option HuntingAnimals.Predators
-{
-	type = boolean,
-	default = true,
-	page = BearMod,
-	translation = HuntingAnimals_Predators,
-}
-
-option HuntingAnimals.PredatorsHuntAnimals
-{
-	type = boolean,
-	default = true,
-	page = BearMod,
-	translation = HuntingAnimals_PredatorsHuntAnimals,
-}
-
-option HuntingAnimals.Spawn_feralhog
-{
-	type = boolean,
-	default = true,
-	page = BearMod,
-	translation = HuntingAnimals_Spawn_feralhog,
+	translation = HuntingAnimals_HogSpawnChance,
 }

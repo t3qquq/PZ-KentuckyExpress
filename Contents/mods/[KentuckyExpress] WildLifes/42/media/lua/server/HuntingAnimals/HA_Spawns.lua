@@ -748,13 +748,17 @@ local function allowed(player)
 end
 
 -- ---------------------------------------------------------------------------- Kentucky Express
--- Moose: the catalog keeps them out of Kentucky, so the area timers above never make one. Like this
--- mod's bears and wolves, every player outdoors gets one roll each game hour (sandbox
--- HuntingAnimals.MooseSpawnChance, percent). A hit needs no moose within MOOSE_NEAR squares and some
--- trees about; the group (a bull and a cow, a calf one time in two) is set 28 to 45 squares behind the
--- player by the same ground rules as the rest (no roads, towns, pens or houses).
-local MOOSE_NEAR = 100
-local MOOSE_TREES = 0.05                     -- share of tree squares within 30 squares of the player
+-- Natural spawns here do not use the area timers above (Spawns.tick is not hooked up below). Like this
+-- mod's bears and wolves, every player outdoors gets one roll per species each game hour (sandbox
+-- HuntingAnimals.<option>, percent). A hit needs none of that species within `near` squares and, for
+-- the moose, some trees about; the group (Spawns.group: moose a bull and a cow, a calf one time in two;
+-- hogs a boar, 2 to 6 sows and a piglet for half of them) is set 28 to 45 squares behind the player by
+-- the same ground rules as before (no roads, towns, pens or houses).
+local HOURLY = {
+    -- trees: share of tree squares within 30 squares of the player that the species needs
+    { species = "moose", option = "MooseSpawnChance", near = 100, trees = 0.05 },
+    { species = "feralhog", option = "HogSpawnChance", near = 100, trees = 0 },
+}
 
 local function speciesNear(species, x, y, r)
     local n = 0
@@ -771,31 +775,36 @@ local function speciesNear(species, x, y, r)
     return n
 end
 
-function Spawns.hourlyMoose()
-    local chance = sb("MooseSpawnChance", 5)
-    if type(chance) ~= "number" or chance <= 0 then return end
-    for _, p in ipairs(players()) do
-        local ok, err = pcall(function()
-            if p:isDead() or not p:isOutside() then return end
-            local roll = ZombRandFloat(0, 100)
-            if roll >= chance then return end
-            local x, y = p:getX(), p:getY()
-            local who = tostring(p:getUsername())
-            if inTown(x, y) then log(("moose roll hit for %s, skipped: in a town"):format(who)); return end
-            local near = speciesNear("moose", x, y, MOOSE_NEAR)
-            if near > 0 then log(("moose roll hit for %s, skipped: %d moose within %d"):format(who, near, MOOSE_NEAR)); return end
-            local _, share = forestDensity(x, y, false)
-            if share < MOOSE_TREES then
-                log(("moose roll hit for %s, skipped: trees %.1f%% (need %.1f%%)"):format(who, share * 100, MOOSE_TREES * 100))
-                return
+local function hourlyRoll(p, h, chance)
+    if p:isDead() or not p:isOutside() then return end
+    local roll = ZombRandFloat(0, 100)
+    if roll >= chance then return end
+    local x, y = p:getX(), p:getY()
+    local sp, who = h.species, tostring(p:getUsername())
+    if inTown(x, y) then log(("%s roll hit for %s, skipped: in a town"):format(sp, who)); return end
+    local near = speciesNear(sp, x, y, h.near)
+    if near > 0 then log(("%s roll hit for %s, skipped: %d within %d"):format(sp, who, near, h.near)); return end
+    local _, share = forestDensity(x, y, false)
+    if share < h.trees then
+        log(("%s roll hit for %s, skipped: trees %.1f%% (need %.1f%%)"):format(sp, who, share * 100, h.trees * 100))
+        return
+    end
+    local sq = spawnSquare(p)
+    if not sq then log(("%s roll hit for %s, skipped: no free ground"):format(sp, who)); return end
+    local n = Spawns.group(sp, sq)
+    log(("%s x%d for %s at %d,%d (chance %.1f%%, roll %.1f, trees %.1f%%)"):format(
+        sp, n, who, sq:getX(), sq:getY(), chance, roll, share * 100))
+end
+
+function Spawns.hourly()
+    for _, h in ipairs(HOURLY) do
+        local chance = sb(h.option, 0)
+        if type(chance) == "number" and chance > 0 then
+            for _, p in ipairs(players()) do
+                local ok, err = pcall(hourlyRoll, p, h, chance)
+                if not ok then log(h.species .. " roll failed: " .. tostring(err)) end
             end
-            local sq = spawnSquare(p)
-            if not sq then log(("moose roll hit for %s, skipped: no free ground"):format(who)); return end
-            local n = Spawns.group("moose", sq)
-            log(("moose x%d for %s at %d,%d (chance %.1f%%, roll %.1f, trees %.1f%%)"):format(
-                n, who, sq:getX(), sq:getY(), chance, roll, share * 100))
-        end)
-        if not ok then log("moose roll failed: " .. tostring(err)) end
+        end
     end
 end
 
@@ -844,9 +853,9 @@ function Spawns.debugCommand(player, command)
 end
 
 if Events then
-    Events.EveryOneMinute.Add(function() pcall(Spawns.tick) end)
+    -- Kentucky Express: the original area-timer spawner (Spawns.tick) is not used; see Spawns.hourly
     Events.EveryTenMinutes.Add(function() pcall(Spawns.thin) end)
-    Events.EveryHours.Add(function() pcall(Spawns.hourlyMoose) end)
+    Events.EveryHours.Add(function() pcall(Spawns.hourly) end)
     if isServer() then
         Events.OnClientCommand.Add(function(module, command, player, args)
             if module ~= "HuntingAnimals" then return end

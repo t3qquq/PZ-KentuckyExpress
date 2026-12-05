@@ -275,7 +275,8 @@ local function young(a)
     return sp == nil or role(a, sp) == "baby"
 end
 
-local function playersAttacked() return sb("Predators", true) end
+-- Kentucky Express: always on (the sandbox option is gone; these animals are hostile here)
+local function playersAttacked() return true end
 
 local function alive(p) return p ~= nil and not p:isDead() and p:getCurrentSquare() ~= nil end
 local function sheltered(p) return p:getVehicle() ~= nil or inside(p) end
@@ -637,10 +638,12 @@ function R.cornered(a, sp, def, s)
     end
     local hurt = false
     pcall(function() hurt = a:getHealth() < 0.75 end)
-    if d < 2.2 or (hurt and d < 9) then
+    -- Kentucky Express: the unprovoked charge range is per species (catalog charge; the original's 2.2)
+    local reach = def.charge or 2.2
+    if d < reach or (hurt and d < math.max(9, reach)) then
         s.mode, s.until_ = "charge", now() + 10000
         attack(a, p, s, 1500)
-        if sp == "javelina" then                      -- the grown ones of the herd charge together
+        if sp == "javelina" or def.herd then          -- the grown ones of the herd charge together
             for _, o in ipairs(animalsNear(a, 10, sameSpecies(sp))) do
                 if not young(o) then
                     local os = S(o)
@@ -1152,7 +1155,7 @@ local function retaliate(a, sp, s)
             s.eng, s.markedAt, s.goAfter = by, gameMs(), nil   -- the player's hit is the mark
             s.mode, s.until_ = "retaliate", now() + 10000
             once("retaliate", "first animal turning on the player who hit it (" .. sp .. ")")
-            if sp == "javelina" then                           -- the herd joins in (R.cornered charges)
+            if sp == "javelina" or (HA.catalog and HA.catalog[sp] and HA.catalog[sp].herd) then   -- the herd joins in (R.cornered charges)
                 for _, o in ipairs(animalsNear(a, 10, sameSpecies(sp))) do
                     if not young(o) then
                         local os = S(o)
