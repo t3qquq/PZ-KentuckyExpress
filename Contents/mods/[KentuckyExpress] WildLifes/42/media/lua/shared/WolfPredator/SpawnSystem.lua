@@ -71,8 +71,9 @@ WolfPredatorSpawn.config = {
     -- bucket is a Wolf Predator sector rather than a vanilla map cell.
     maxWolvesPerSector = 2,
     maxWolvesLoadedGlobal = 10,
-    minSpawnDistance = 8,
-    maxSpawnDistance = 18,
+    -- [KentuckyExpress] 60-80 tiles, same band as bears and infected encounters.
+    minSpawnDistance = 60,
+    maxSpawnDistance = 80,
     minDistanceFromAnyPlayer = 10,
     avoidSafehouses = true,
     safehouseBuffer = 150,

@@ -45,6 +45,8 @@ local function isSafehouse(square)
     return SafeHouse.isSafeHouse(square, nil, true) and true or false
 end
 
+-- [KentuckyExpress] Distance-only hiding, like bears: IsoGridSquare:isCanSee()
+-- takes a local player index and is not authoritative on a dedicated server.
 local function isHiddenFromPlayers(square, players, minimumDistance)
     for i = 0, players:size() - 1 do
         local player = players:get(i)
@@ -54,29 +56,23 @@ local function isHiddenFromPlayers(square, players, minimumDistance)
             if dx * dx + dy * dy < minimumDistance * minimumDistance then
                 return false
             end
-            local visible = false
-            pcall(function()
-                visible = square:isCanSee(player:getPlayerNum())
-            end)
-            if visible then
-                return false
-            end
         end
     end
     return true
 end
 
+-- [KentuckyExpress] 60-80 tiles, same band as bears and wolves.
+local SPAWN_MIN_DISTANCE = 60
+local SPAWN_MAX_DISTANCE = 80
+
 local function findSpawnSquare(cell, player, players)
-    local detectionRange = UndeadWildlife.getOption("DetectRange", 20)
-    local maximumDistance = math.max(10, math.floor(detectionRange * 0.9))
-    local minimumDistance = math.max(7, math.floor(maximumDistance * 0.6))
     for _ = 1, CANDIDATE_ATTEMPTS do
         local angle = ZombRandFloat(0, math.pi * 2)
-        local distance = minimumDistance + ZombRand(maximumDistance - minimumDistance + 1)
+        local distance = SPAWN_MIN_DISTANCE + ZombRand(SPAWN_MAX_DISTANCE - SPAWN_MIN_DISTANCE + 1)
         local x = math.floor(player:getX() + math.cos(angle) * distance)
         local y = math.floor(player:getY() + math.sin(angle) * distance)
         local square = cell:getGridSquare(x, y, player:getZ())
-        if square and square:isOutside() and square:isFree(false) and not isSafehouse(square) and isHiddenFromPlayers(square, players, minimumDistance) then
+        if square and square:isOutside() and square:isFree(false) and not isSafehouse(square) and isHiddenFromPlayers(square, players, SPAWN_MIN_DISTANCE) then
             return square
         end
     end

@@ -17957,9 +17957,11 @@ function BearMod.NaturalSpawn.square(players, anchor)
     local cell = getCell()
     if not cell or not anchor then return nil end
     for _ = 1, 32 do
-        local dx, dy = ZombRand(-70, 71), ZombRand(-70, 71)
+        -- [KentuckyExpress] 60-80 tiles from the anchor, same band as wolves
+        -- and infected encounters.
+        local dx, dy = ZombRand(-80, 81), ZombRand(-80, 81)
         local distanceSq = dx * dx + dy * dy
-        if distanceSq >= 35 * 35 and distanceSq <= 70 * 70 then
+        if distanceSq >= 60 * 60 and distanceSq <= 80 * 80 then
             local x = math.floor(anchor:getX()) + dx
             local y = math.floor(anchor:getY()) + dy
             local square = cell:getGridSquare(x, y, 0)
@@ -17998,7 +18000,7 @@ function BearMod.NaturalSpawn.square(players, anchor)
                         -- are not authoritative on a dedicated server anyway.
                         -- A conservative distance gate is deterministic in SP
                         -- and MP and keeps the spawn beyond the normal screen.
-                        if pdx * pdx + pdy * pdy < 40 * 40 then
+                        if pdx * pdx + pdy * pdy < 60 * 60 then
                             hidden = false
                             break
                         end
