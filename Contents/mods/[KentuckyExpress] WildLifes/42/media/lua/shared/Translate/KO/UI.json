@@ -1,0 +1,10 @@
+{
+    "UI_trait_HNT_Patient": "인내심",
+    "UI_trait_HNT_Patient_desc": "적절한 순간을 기다릴 줄 안다. 추적 연습으로 오르는 사냥 경험치가 1.5배 빨라진다.",
+    "UI_trait_HNT_SteadyHands": "침착한 손",
+    "UI_trait_HNT_SteadyHands_desc": "가까이 있는 대형 사냥감에도 크게 동요하지 않는다. 사냥감 긴장으로 빗나갈 확률이 절반이 된다.",
+    "UI_trait_HNT_KeenNose": "예민한 코",
+    "UI_trait_HNT_KeenNose_desc": "근처의 큰 동물을 보기 전에 냄새로 먼저 알아챈다.",
+    "UI_trait_HNT_Noisy": "시끄러움",
+    "UI_trait_HNT_Noisy_desc": "숲에서 서툴게 움직인다. 추적 연습으로 오르는 사냥 경험치가 절반으로 느려진다."
+}
