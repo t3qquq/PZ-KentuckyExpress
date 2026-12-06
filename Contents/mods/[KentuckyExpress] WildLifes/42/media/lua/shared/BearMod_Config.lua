@@ -1,4 +1,5 @@
 -- Shared constants only.  Keep this namespace independent from other animal mods.
+require "KentuckyExpress_Wildlife" -- [KentuckyExpress] shared log switch and terrain roll
 BearMod = BearMod or {}
 
 BearMod.ID = "t3WildLife"
@@ -58,7 +59,9 @@ local function sandboxBoolean(name, fallback)
 end
 
 function BearMod.isDebug(category)
-    if not sandboxBoolean("DebugLogging", BearMod.DEBUG) then return false end
+    -- [KentuckyExpress] One log switch for every WildLifes animal
+    -- (KEWildlife.Logs) replaces BearMod.DebugLogging.
+    if not (KEWildlife and KEWildlife.logsEnabled()) then return false end
     if not category then return true end
     local categories = BearMod.DEBUG_CATEGORIES
     return not categories or categories[category] ~= false

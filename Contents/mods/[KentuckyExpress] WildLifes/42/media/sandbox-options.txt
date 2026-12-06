@@ -1,5 +1,29 @@
 VERSION = 1,
 
+option BearMod.Divider_Common
+{
+	type = boolean,
+	default = false,
+	page = BearMod,
+	translation = BearMod_Divider_Common,
+}
+
+option KEWildlife.ZoneSpawnRates
+{
+	type = boolean,
+	default = true,
+	page = BearMod,
+	translation = KEWildlife_ZoneSpawnRates,
+}
+
+option KEWildlife.Logs
+{
+	type = boolean,
+	default = false,
+	page = BearMod,
+	translation = KEWildlife_Logs,
+}
+
 option BearMod.Divider_Bear
 {
 	type = boolean,
@@ -16,14 +40,6 @@ option BearMod.SpawnRate
 	default = 8,
 	page = BearMod,
 	translation = BearMod_SpawnRate,
-}
-
-option BearMod.DebugLogging
-{
-	type = boolean,
-	default = false,
-	page = BearMod,
-	translation = BearMod_DebugLogging,
 }
 
 option BearMod.Divider_Wolf
@@ -44,46 +60,12 @@ option WolfPredator.SpawnChance
     translation = WolfPredator_SpawnChance,
 }
 
-option WolfPredator.WanderIntervalSeconds
-{
-    type = integer,
-    min = 3,
-    max = 300,
-    default = 18,
-    page = BearMod,
-    translation = WolfPredator_WanderIntervalSeconds,
-}
-
-option WolfPredator.ZoneFilterEnabled
-{
-    type = boolean,
-    default = true,
-    page = BearMod,
-    translation = WolfPredator_ZoneFilterEnabled,
-}
-
-option WolfPredator.DebugLogs
-{
-    type = boolean,
-    default = false,
-    page = BearMod,
-    translation = WolfPredator_DebugLogs,
-}
-
 option BearMod.Divider_Infected
 {
 	type = boolean,
 	default = false,
 	page = BearMod,
 	translation = BearMod_Divider_Infected,
-}
-
-option UndeadWildlife.EncountersEnabled
-{
-	type = boolean,
-	default = true,
-	page = BearMod,
-	translation = UndeadWildlife_EncountersEnabled,
 }
 
 option UndeadWildlife.PopulationSpawnChance

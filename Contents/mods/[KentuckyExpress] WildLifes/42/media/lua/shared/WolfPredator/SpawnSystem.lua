@@ -1,5 +1,6 @@
 require "WolfPredator/Config"
 require "WolfPredator/Terrain"
+require "KentuckyExpress_Wildlife" -- [KentuckyExpress] shared log switch and terrain switch
 
 WolfPredatorSpawn = WolfPredatorSpawn or {}
 
@@ -438,6 +439,14 @@ local function getZoneWeightForSquare(square)
     return bestWeight
 end
 
+-- [KentuckyExpress] The same terrain weight for any coordinates, so the other
+-- WildLifes animals share this classifier (KEWildlife.zoneWeightAt).
+function WolfPredatorSpawn.zoneWeightAt(x, y, z)
+    local cell = getCell()
+    local square = cell and cell:getGridSquare(math.floor(x), math.floor(y), z or 0) or nil
+    return getZoneWeightForSquare(square)
+end
+
 local function buildSpawnValidationContext(allowHidden)
     local safehouses = nil
     if SafeHouse then pcall(function() safehouses = SafeHouse.getSafehouseList() end) end
@@ -601,7 +610,7 @@ function WolfPredatorSpawn.applySandbox()
         WolfPredatorSpawn.config.minRepopulationFactor = WolfPredatorConfig.number("MinRepopulationSpawnFactor", 10.0) / 100.0
         WolfPredatorSpawn.config.replenishAsPups = WolfPredatorConfig.bool("ReplenishAsPups", true)
         WolfPredatorSpawn.config.replenishPupChance = WolfPredatorConfig.number("ReplenishPupChance", 100.0)
-        WolfPredatorSpawn.config.zoneFilterEnabled = WolfPredatorConfig.bool("ZoneFilterEnabled", true)
+        WolfPredatorSpawn.config.zoneFilterEnabled = KEWildlife.zoneRatesEnabled() -- [KentuckyExpress] shared switch
         WolfPredatorSpawn.config.zoneWeightDeepForest = WolfPredatorConfig.number("DeepForestSpawnWeight", 100.0)
         WolfPredatorSpawn.config.zoneWeightForest = WolfPredatorConfig.number("ForestSpawnWeight", 70.0)
         WolfPredatorSpawn.config.zoneWeightFarm = WolfPredatorConfig.number("FarmSpawnWeight", 40.0)
@@ -609,7 +618,7 @@ function WolfPredatorSpawn.applySandbox()
         WolfPredatorSpawn.config.zoneWeightNoZone = WolfPredatorConfig.number("NoZoneSpawnWeight", 40.0)
         WolfPredatorSpawn.config.zoneWeightTown = WolfPredatorConfig.number("TownZoneSpawnWeight", 1.0)
         WolfPredatorSpawn.config.debugForceSpawnOnStart = WolfPredatorConfig.bool("DebugForceSpawn", false)
-        WolfPredatorSpawn.config.debugLogEveryCheck = WolfPredatorConfig.bool("DebugLogs", false)
+        WolfPredatorSpawn.config.debugLogEveryCheck = KEWildlife.logsEnabled() -- [KentuckyExpress] shared switch
     end
     local presetIndex = WolfPredatorSpawn.applyPreset()
     local sig = table.concat({
@@ -1259,7 +1268,7 @@ local function onTick()
             if automaticRoll >= chance then
                 log(string.format("10min roll slot=%s player=%s roll=%.3f chance=%.3f result=miss", tostring(worldHour), tostring(playerUniqueKey(player)), automaticRoll, chance))
             else
-                print(string.format("[WolfPredator] [KentuckyExpress] 10min roll slot=%s player=%s roll=%.3f chance=%.3f result=spawn",
+                log(string.format("10min roll slot=%s player=%s roll=%.3f chance=%.3f result=spawn",
                     tostring(worldHour), tostring(playerUniqueKey(player)), automaticRoll, chance))
                 spawnPackInternal(player, "automatic", true, false, false)
                 registryFresh = false

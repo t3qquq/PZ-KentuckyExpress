@@ -63,7 +63,14 @@ HuntingAnimals = HuntingAnimals or {}
 HuntingAnimals.added = HuntingAnimals.added or {}      -- species id -> { male = id, female = id, baby = id }
 HuntingAnimals.failed = HuntingAnimals.failed or {}
 
-local function log(msg) print("[HuntingAnimals] " .. tostring(msg)) end
+-- [KentuckyExpress] Routine lines follow the shared wildlife log switch (KEWildlife.Logs);
+-- anything that reports a failure or an error is always printed.
+pcall(require, "KentuckyExpress_Wildlife")
+local function log(msg)
+    msg = tostring(msg)
+    local always = string.find(msg, "fail") or string.find(msg, "FAIL") or string.find(msg, "error") or string.find(msg, "ERROR")
+    if always or (KEWildlife and KEWildlife.logsEnabled()) then print("[HuntingAnimals] " .. msg) end
+end
 HuntingAnimals.log = log
 
 -- An animal whose body model the game did not resolve crashes the game the first time it is updated or

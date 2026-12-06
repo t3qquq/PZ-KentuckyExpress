@@ -28,6 +28,7 @@ UndeadWildlife.LivingToUndead = {
 -- sandbox-options.txt, so getOption returns them before the sandbox.
 UndeadWildlife.FIXED = {
     Enabled = true,
+    EncountersEnabled = true, -- the periodic spawn is the only source of infected animals; chance 0 turns it off
     MaxGlobal = 10, -- loaded encounter animals server-wide, like MaxWolvesGlobal
     ZombiesHuntAnimals = false, -- zombies do not hunt living animals
     ReplaceExistingAnimals = false,

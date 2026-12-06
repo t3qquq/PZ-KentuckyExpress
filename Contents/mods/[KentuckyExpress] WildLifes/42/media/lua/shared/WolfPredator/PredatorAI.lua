@@ -1,5 +1,6 @@
 require "WolfPredator/Config"
 require "WolfPredator/Terrain"
+require "KentuckyExpress_Wildlife" -- [KentuckyExpress] shared log switch
 
 WolfPredatorAI = WolfPredatorAI or {}
 
@@ -72,7 +73,7 @@ WolfPredatorAI.state.simulationClockMs = WolfPredatorAI.state.simulationClockMs 
 function WolfPredatorAI.applySandbox()
     if WolfPredatorConfig and WolfPredatorConfig.bool then
         WolfPredatorAI.config.enabled = WolfPredatorConfig.bool("Enabled", true)
-        WolfPredatorAI.config.debug = WolfPredatorConfig.bool("DebugLogs", false)
+        WolfPredatorAI.config.debug = KEWildlife.logsEnabled() -- [KentuckyExpress] shared switch
         WolfPredatorAI.config.detectionRadius = WolfPredatorConfig.number(
             "DetectionRadius", WolfPredatorConfig.number("AggroRadius", 20.0))
         WolfPredatorAI.config.pursuitRadius = WolfPredatorConfig.number("PursuitRadius", 6.0)

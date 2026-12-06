@@ -45,6 +45,7 @@ WolfPredatorConfig.FIXED = {
     AvoidSafehouses = false,
     SafehouseBuffer = 0,
     WanderRadius = 48.0,
+    WanderIntervalSeconds = 18,
     ZoneDepletionEnabled = false,
     -- Terrain acceptance rolls (%), used while ZoneFilterEnabled is on.
     DeepForestSpawnWeight = 100.0,

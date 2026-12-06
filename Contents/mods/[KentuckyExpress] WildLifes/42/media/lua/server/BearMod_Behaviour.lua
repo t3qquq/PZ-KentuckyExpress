@@ -18123,6 +18123,13 @@ function BearMod.NaturalSpawn.tryForAnchor(options, players, anchor)
         if DEBUG_AI_STATE then print("BMSPAWN natural_skipped reason=no_forest_square") end
         return
     end
+    -- [KentuckyExpress] Terrain acceptance roll for the chosen square, shared
+    -- with wolves, infected animals, moose and wild boar.
+    local zoneOk, zoneWeight, zoneRoll = KEWildlife.zoneAccept(square:getX(), square:getY(), 0)
+    if not zoneOk then
+        print(string.format("BMSPAWN natural_skipped reason=zone weight=%.1f roll=%.1f", zoneWeight, zoneRoll))
+        return
+    end
 
     local def = AnimalDefinitions and AnimalDefinitions.getDef
         and AnimalDefinitions.getDef("bearmale")

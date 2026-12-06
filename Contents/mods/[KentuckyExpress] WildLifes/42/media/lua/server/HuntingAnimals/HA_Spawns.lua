@@ -782,10 +782,13 @@ end
 
 local function hourlyRoll(p, h, chance)
     if p:isDead() or not p:isOutside() then return end
-    local roll = ZombRandFloat(0, 100)
-    if roll >= chance then return end
-    local x, y = p:getX(), p:getY()
     local sp, who = h.species, tostring(p:getUsername())
+    local roll = ZombRandFloat(0, 100)
+    if roll >= chance then
+        log(("%s 10min roll for %s: miss (roll %.2f, roll chance %.2f%%)"):format(sp, who, roll, chance))
+        return
+    end
+    local x, y = p:getX(), p:getY()
     if inTown(x, y) then log(("%s roll hit for %s, skipped: in a town"):format(sp, who)); return end
     local near = speciesNear(sp, x, y, h.near)
     if near > 0 then log(("%s roll hit for %s, skipped: %d within %d"):format(sp, who, near, h.near)); return end
@@ -796,6 +799,12 @@ local function hourlyRoll(p, h, chance)
     end
     local sq = spawnSquare(p, nil, nil, SPAWN_MIN, SPAWN_MAX)
     if not sq then log(("%s roll hit for %s, skipped: no free ground"):format(sp, who)); return end
+    -- the terrain acceptance roll every WildLifes animal shares (KEWildlife.ZoneSpawnRates)
+    local zoneOk, zoneWeight, zoneRoll = KEWildlife.zoneAccept(sq:getX(), sq:getY(), 0)
+    if not zoneOk then
+        log(("%s roll hit for %s, skipped: terrain roll %.1f >= %.1f"):format(sp, who, zoneRoll, zoneWeight))
+        return
+    end
     local n = Spawns.group(sp, sq)
     log(("%s x%d for %s at %d,%d (roll chance %.2f%%, roll %.2f, trees %.1f%%)"):format(
         sp, n, who, sq:getX(), sq:getY(), chance, roll, share * 100))

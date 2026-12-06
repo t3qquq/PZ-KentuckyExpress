@@ -1,4 +1,5 @@
 require "UndeadWildlife_Core"
+require "KentuckyExpress_Wildlife" -- [KentuckyExpress] shared log switch and terrain roll
 
 local CHECK_TICKS = 300
 local CANDIDATE_ATTEMPTS = 32
@@ -113,6 +114,15 @@ local function spawnEncounter(player, players)
     end
     local square = findSpawnSquare(cell, player, players)
     if not square then
+        KEWildlife.log("infected", "spawn skipped: no free square for " .. tostring(getPlayerKey(player)))
+        return false
+    end
+    -- [KentuckyExpress] Terrain acceptance roll for the chosen square, shared
+    -- with bears, wolves, moose and wild boar.
+    local zoneOk, zoneWeight, zoneRoll = KEWildlife.zoneAccept(square:getX(), square:getY(), square:getZ())
+    if not zoneOk then
+        KEWildlife.log("infected", string.format("spawn skipped: terrain roll %.1f >= %.1f for %s",
+            zoneRoll, zoneWeight, tostring(getPlayerKey(player))))
         return false
     end
     local animalType = pickEncounterType()
@@ -156,7 +166,7 @@ local function updateEncounters()
     local loaded = countLoadedEncounters()
     for i = 0, players:size() - 1 do
         if loaded >= cap then
-            print("[UndeadWildlife] 10min roll slot=" .. tostring(worldHour)
+            KEWildlife.log("infected", "10min roll slot=" .. tostring(worldHour)
                 .. " stopped: loaded=" .. tostring(loaded) .. " cap=" .. tostring(cap))
             break
         end
@@ -169,11 +179,18 @@ local function updateEncounters()
                 if ok and result == true then
                     loaded = loaded + 1
                 end
-                print("[UndeadWildlife] 10min roll slot=" .. tostring(worldHour)
+                if not ok then
+                    print("[UndeadWildlife] ERROR during encounter spawn: " .. tostring(result))
+                end
+                KEWildlife.log("infected", "10min roll slot=" .. tostring(worldHour)
                     .. " player=" .. tostring(getPlayerKey(player))
                     .. " roll=" .. tostring(roll) .. " chance=" .. tostring(chance)
                     .. " result=spawn ok=" .. tostring(ok) .. " spawned=" .. tostring(result)
                     .. " loaded=" .. tostring(loaded) .. "/" .. tostring(cap))
+            else
+                KEWildlife.log("infected", "10min roll slot=" .. tostring(worldHour)
+                    .. " player=" .. tostring(getPlayerKey(player))
+                    .. " roll=" .. tostring(roll) .. " chance=" .. tostring(chance) .. " result=miss")
             end
         end
     end
