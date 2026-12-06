@@ -60,24 +60,6 @@ option WolfPredator.SpawnChance
     translation = WolfPredator_SpawnChance,
 }
 
-option BearMod.Divider_Infected
-{
-	type = boolean,
-	default = false,
-	page = BearMod,
-	translation = BearMod_Divider_Infected,
-}
-
-option UndeadWildlife.PopulationSpawnChance
-{
-	type = integer,
-	min = 0,
-	max = 100,
-	default = 19,
-	page = BearMod,
-	translation = UndeadWildlife_PopulationSpawnChance,
-}
-
 option BearMod.Divider_Hunting
 {
 	type = boolean,
@@ -104,4 +86,22 @@ option HuntingAnimals.HogSpawnChance
 	default = 6.0,
 	page = BearMod,
 	translation = HuntingAnimals_HogSpawnChance,
+}
+
+option BearMod.Divider_Infected
+{
+	type = boolean,
+	default = false,
+	page = BearMod,
+	translation = BearMod_Divider_Infected,
+}
+
+option UndeadWildlife.PopulationSpawnChance
+{
+	type = integer,
+	min = 0,
+	max = 100,
+	default = 19,
+	page = BearMod,
+	translation = UndeadWildlife_PopulationSpawnChance,
 }
