@@ -1,5 +1,5 @@
 -- [KentuckyExpress] Switches shared by every WildLifes animal (bears, wolves,
--- infected animals, moose, wild boar). Sandbox page "[KentuckyExpress] wildlife":
+-- moose, wild boar, infected animals). Sandbox page "[KentuckyExpress] wildlife":
 --   KEWildlife.Logs            one on/off switch for all routine wildlife logs
 --   KEWildlife.ZoneSpawnRates  terrain acceptance roll for every natural spawn
 -- Errors and failures are printed by each module regardless of the log switch.
@@ -48,6 +48,33 @@ function KEWildlife.zoneAccept(x, y, z)
     if weight >= 100 then return true, weight, 0 end
     local roll = ZombRandFloat(0, 100)
     return roll < weight, weight, roll
+end
+
+-- Admin feedback ("N bears removed" etc.). The server only knows its own
+-- language, so in MP it sends the translation key and count to the admin's
+-- client, which shows getText(key, count) above the admin's head.
+function KEWildlife.adminNotify(player, key, count)
+    if not player then return end
+    count = tostring(count or 0)
+    if isServer() then
+        KEWildlife.log("AdminNotify", "send key=" .. tostring(key) .. " count=" .. count)
+        local ok, err = pcall(function()
+            sendServerCommand(player, "KEWildlife", "AdminNotify", { key = key, count = count })
+        end)
+        if not ok then print("[KEWL] AdminNotify send failed err=" .. tostring(err)) end
+    else
+        pcall(function() player:Say(getText(key, count)) end)
+    end
+end
+
+if not isServer() then
+    Events.OnServerCommand.Add(function(module, command, args)
+        if module ~= "KEWildlife" or command ~= "AdminNotify" or not args then return end
+        local player = getPlayer()
+        if not player or not args.key then return end
+        KEWildlife.log("AdminNotify", "recv key=" .. tostring(args.key) .. " count=" .. tostring(args.count))
+        player:Say(getText(args.key, tostring(args.count or 0)))
+    end)
 end
 
 return KEWildlife

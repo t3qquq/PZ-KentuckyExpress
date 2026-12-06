@@ -18261,7 +18261,7 @@ local function adminRemoveBears(player, args)
     end
     print(string.format("BMADMIN remove_bears radius=%s center=%.0f,%.0f,%d found=%d removed=%d",
         tostring(radius), cx, cy, cz, #targets, removed))
-    if player then pcall(function() player:Say("Bears removed: " .. tostring(removed)) end) end
+    KEWildlife.adminNotify(player, "IGUI_KEWildlife_BearsRemoved", removed)
 end
 
 local function isAdminCommandPlayer(player)

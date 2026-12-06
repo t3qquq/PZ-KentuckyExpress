@@ -528,5 +528,9 @@
     "IGUI_KE_Hunting_SpawnMale": "Male",
     "IGUI_KE_Hunting_SpawnFemale": "Female",
     "IGUI_KE_Hunting_SpawnBaby": "Young",
-    "IGUI_KE_Hunting_ClearNearby": "Remove nearby (60 squares)"
+    "IGUI_KE_Hunting_ClearNearby": "Remove nearby (60 squares)",
+    "IGUI_KEWildlife_BearsRemoved": "Bears removed: %1",
+    "IGUI_KEWildlife_WolvesRemoved": "Wolves removed: %1",
+    "IGUI_KEWildlife_LoadedWolvesRemoved": "Loaded wolves removed: %1",
+    "IGUI_KEWildlife_InfectedRemoved": "Infected animals removed: %1"
 }

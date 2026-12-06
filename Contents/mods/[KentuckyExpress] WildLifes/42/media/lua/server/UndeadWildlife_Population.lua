@@ -274,7 +274,7 @@ local function adminRemove(player, args)
     end
     print(string.format("[UndeadWildlife] AdminRemove radius=%s center=%.0f,%.0f,%d found=%d removed=%d",
         tostring(radius), cx, cy, cz, #targets, removed))
-    if player then pcall(function() player:Say("Infected animals removed: " .. tostring(removed)) end) end
+    KEWildlife.adminNotify(player, "IGUI_KEWildlife_InfectedRemoved", removed)
 end
 
 local function onAdminCommand(module, command, player, args)

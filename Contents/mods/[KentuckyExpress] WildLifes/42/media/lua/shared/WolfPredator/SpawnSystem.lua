@@ -1417,7 +1417,7 @@ local function onClientCommand(module, command, playerObj, args)
         if not commandAllowed(playerObj, command, 1000) then return end
         args = args or {}
         local removed = adminClearWolvesNear(args.x, args.y, args.z, args.radius, playerUniqueKey(playerObj))
-        pcall(function() playerObj:Say("Lobos eliminados: " .. tostring(removed)) end)
+        KEWildlife.adminNotify(playerObj, "IGUI_KEWildlife_WolvesRemoved", removed)
         return
     end
     if command == "AdminClearAllLoadedWolves" then
@@ -1427,7 +1427,7 @@ local function onClientCommand(module, command, playerObj, args)
         end
         if not commandAllowed(playerObj, command, 2000) then return end
         local removed = adminClearAllLoadedWolves(playerUniqueKey(playerObj))
-        pcall(function() playerObj:Say("Loaded wolves removed: " .. tostring(removed)) end)
+        KEWildlife.adminNotify(playerObj, "IGUI_KEWildlife_LoadedWolvesRemoved", removed)
         return
     end
     if command == "AdminSpawnAt" then
