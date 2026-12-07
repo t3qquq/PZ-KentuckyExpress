@@ -1,5 +1,5 @@
 Sandbox_BearMod = "[KentuckyExpress] Wildlife Settings",
 Sandbox_BearMod_SpawnRate = "Forest spawn rate",
-Sandbox_BearMod_SpawnRate_tooltip = "Base chance (%) for a bear to spawn near each player every in-game hour, rolled separately per player. The default of 8 means 8% per player per hour; 0 disables natural spawning. A nearby forest square, no bear within 100 tiles, and the population limit (players x2) must also be met.",
+Sandbox_BearMod_SpawnRate_tooltip = "Base chance (%%) for a bear to spawn near each player every in-game hour, rolled separately per player. The default of 8 means 8%% per player per hour; 0 disables natural spawning. A nearby forest square, no bear within 100 tiles, and the population limit (players x2) must also be met.",
 Sandbox_BearMod_DebugLogging = "Enable debug logging",
 Sandbox_BearMod_DebugLogging_tooltip = "Prints bear AI, movement, sensing, spawning, and other diagnostic logs. Enable only while troubleshooting.",

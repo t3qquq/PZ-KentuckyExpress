@@ -14,15 +14,9 @@ local MP_ATTACK_START_RANGE = 0.9
 local updateCounter = 0
 local attackStates = setmetatable({}, { __mode = "k" })
 local mpPlayerPositions = setmetatable({}, { __mode = "k" })
-local networkPacket
-local packetType
-
-if isServer() then
-    pcall(function()
-        networkPacket = luajava.bindClass("zombie.network.packets.INetworkPacket")
-        packetType = luajava.bindClass("zombie.network.PacketTypes$PacketType")
-    end)
-end
+-- [KE 12-07] luajava.bindClass 로 INetworkPacket.send(AnimalHitPlayer) 를 쓰던 경로 삭제.
+-- Kahlua 에는 luajava 가 없어 서버 부팅 때 항상 "bindClass of non-table" 예외만 남겼고,
+-- 실제 피격 동기화는 늘 아래 sendServerCommand("AnimalAttack") 로 처리됐다.
 
 local SMALL_ATTACK_TYPES = {
     infectedrat = true,
@@ -326,15 +320,6 @@ local function applyCommittedHit(animal, player, knockdown)
         restoreTransmissionState(player, transmissionState)
         if knockdown then
             player:setKnockedDown(true)
-        end
-        if networkPacket and packetType then
-            local ok, err = pcall(function()
-                networkPacket.send(packetType.AnimalHitPlayer, animal, player, damage, false)
-            end)
-            if ok then
-                return
-            end
-            print("[UndeadWildlife] ERROR during native multiplayer animal hit: " .. tostring(err))
         end
         sendServerCommand(player, "UndeadWildlife", "AnimalAttack", {
             animalID = animal:getOnlineID(),

@@ -1,7 +1,7 @@
 {
     "Sandbox_BearMod": "[KentuckyExpress] Wildlife Settings",
     "Sandbox_BearMod_SpawnRate": "Bear spawn chance (%%)",
-    "Sandbox_BearMod_SpawnRate_tooltip": "Base chance (%) per in-game hour for a bear to spawn near each player. Rolled separately per player every 10 in-game minutes at a sixth of this value. The default of 8 means about 8% per player per hour; 0 disables natural spawning. A nearby forest square, no bear within 100 tiles, and the population limit (players x2) must also be met. With terrain spawn rates on, the terrain of the spawn square lowers this further.",
+    "Sandbox_BearMod_SpawnRate_tooltip": "Base chance (%%) per in-game hour for a bear to spawn near each player. Rolled separately per player every 10 in-game minutes at a sixth of this value. The default of 8 means about 8%% per player per hour; 0 disables natural spawning. A nearby forest square, no bear within 100 tiles, and the population limit (players x2) must also be met. With terrain spawn rates on, the terrain of the spawn square lowers this further.",
     "Sandbox_WolfPredator_SpawnChance": "Wolf spawn chance (%%)",
     "Sandbox_WolfPredator_SpawnChance_tooltip": "Chance per in-game hour that a wolf pack spawns for each player. Rolled every 10 in-game minutes at a sixth of this value. Doubled at night (20:00-06:00). Set to 0 to disable natural spawning. With terrain spawn rates on, the terrain of the spawn square lowers this further.",
     "Sandbox_UndeadWildlife_PopulationSpawnChance": "Infected animal spawn chance (%%)",
@@ -9,7 +9,7 @@
     "Sandbox_BearMod_Divider_Common": "_____________________ Common _____________________",
     "Sandbox_BearMod_Divider_Common_tooltip": "Divider (no setting).",
     "Sandbox_KEWildlife_ZoneSpawnRates": "Terrain spawn rates",
-    "Sandbox_KEWildlife_ZoneSpawnRates_tooltip": "Applies a terrain acceptance roll to the chosen spawn square: deep forest 100%, forest 70%, farmland or no zone 40%, road 15%, town 1%. Used by bears, wolves, infected animals, moose and wild boar. Off means the same chance anywhere outdoors.",
+    "Sandbox_KEWildlife_ZoneSpawnRates_tooltip": "Applies a terrain acceptance roll to the chosen spawn square: deep forest 100%%, forest 70%%, farmland or no zone 40%%, road 15%%, town 1%%. Used by bears, wolves, infected animals, moose and wild boar. Off means the same chance anywhere outdoors.",
     "Sandbox_KEWildlife_Logs": "Wildlife logs",
     "Sandbox_KEWildlife_Logs_tooltip": "Prints spawn rolls and AI diagnostics of bears, wolves, infected animals, moose and wild boar to console.txt (server-console.txt on a dedicated server). Errors are always printed. Turn off when testing is done.",
     "Sandbox_BearMod_Divider_Bear": "___________________ Bears ___________________",

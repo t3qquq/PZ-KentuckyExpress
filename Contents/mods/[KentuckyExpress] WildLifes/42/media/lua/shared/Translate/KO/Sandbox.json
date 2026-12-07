@@ -1,7 +1,7 @@
 {
     "Sandbox_BearMod": "[KentuckyExpress] 야생동물 설정",
     "Sandbox_BearMod_SpawnRate": "곰 스폰 확률 (%%)",
-    "Sandbox_BearMod_SpawnRate_tooltip": "플레이어마다 따로 곰이 자연 등장할 시간당 기본 확률(%)입니다. 인게임 10분마다 이 값의 1/6로 굴립니다. 기본값 8은 플레이어 1명당 한 시간에 약 8%를 뜻하며, 0은 자연 생성을 끕니다. 근처 숲, 주변 곰(100칸), 개체 수 제한(접속자×2) 조건을 만족해야 생성됩니다. 지형별 스폰률 조정이 켜져 있으면 스폰 지점의 지형에 따라 이보다 낮아집니다.",
+    "Sandbox_BearMod_SpawnRate_tooltip": "플레이어마다 따로 곰이 자연 등장할 시간당 기본 확률(%%)입니다. 인게임 10분마다 이 값의 1/6로 굴립니다. 기본값 8은 플레이어 1명당 한 시간에 약 8%%를 뜻하며, 0은 자연 생성을 끕니다. 근처 숲, 주변 곰(100칸), 개체 수 제한(접속자×2) 조건을 만족해야 생성됩니다. 지형별 스폰률 조정이 켜져 있으면 스폰 지점의 지형에 따라 이보다 낮아집니다.",
     "Sandbox_WolfPredator_SpawnChance": "늑대 스폰 확률 (%%)",
     "Sandbox_WolfPredator_SpawnChance_tooltip": "플레이어마다 따로 늑대 무리가 생길 시간당 확률입니다. 인게임 10분마다 이 값의 1/6로 굴립니다. 밤(20시~6시)에는 2배가 됩니다. 0이면 자연 스폰이 없습니다. 지형별 스폰률 조정이 켜져 있으면 스폰 지점의 지형에 따라 이보다 낮아집니다.",
     "Sandbox_UndeadWildlife_PopulationSpawnChance": "감염 동물 스폰 확률 (%%)",
@@ -9,7 +9,7 @@
     "Sandbox_BearMod_Divider_Common": "_____________________ 공통 _____________________",
     "Sandbox_BearMod_Divider_Common_tooltip": "구분선 (설정 없음).",
     "Sandbox_KEWildlife_ZoneSpawnRates": "지형별 스폰률 조정 활성화",
-    "Sandbox_KEWildlife_ZoneSpawnRates_tooltip": "스폰 지점의 지형에 따라 스폰 통과율을 다르게 적용합니다: 깊은 숲 100%, 숲 70%, 농지·지형 없음 40%, 도로 15%, 마을 1%. 곰·늑대·감염 동물·무스·멧돼지 모두에 적용됩니다. 끄면 야외 어디든 같은 확률입니다.",
+    "Sandbox_KEWildlife_ZoneSpawnRates_tooltip": "스폰 지점의 지형에 따라 스폰 통과율을 다르게 적용합니다: 깊은 숲 100%%, 숲 70%%, 농지·지형 없음 40%%, 도로 15%%, 마을 1%%. 곰·늑대·감염 동물·무스·멧돼지 모두에 적용됩니다. 끄면 야외 어디든 같은 확률입니다.",
     "Sandbox_KEWildlife_Logs": "야생동물 로그",
     "Sandbox_KEWildlife_Logs_tooltip": "곰·늑대·감염 동물·무스·멧돼지의 스폰 굴림과 AI 진단 로그를 console.txt(전용 서버는 server-console.txt)에 출력합니다. 오류 로그는 꺼져 있어도 항상 출력됩니다. 테스트가 끝나면 끄세요.",
     "Sandbox_BearMod_Divider_Bear": "_____________________ 곰 _____________________",
