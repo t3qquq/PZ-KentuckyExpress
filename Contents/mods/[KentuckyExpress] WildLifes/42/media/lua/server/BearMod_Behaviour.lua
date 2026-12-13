@@ -3134,11 +3134,14 @@ local function onWeaponHitCharacter(wielder, victim, weapon, damage, synthetic, 
 
     local sourceKind = BearMod.Health.isFirearm(weapon) and "GUN" or "MELEE"
     -- A Fletcher flying arrow has no custom ray: account for its Hit in the
-    -- health ledger exactly like a validated ray hit.
+    -- health ledger. Unlike a ray it arrives through the engine's own Hit, so
+    -- it stays non-synthetic: the engine's separate animal-health damage is
+    -- cancelled below, as it is for a melee hit.
+    local fletcherHit = false
     if synthetic ~= true and sourceKind == "GUN"
             and BearMod.Health.isFletcherFlight(weapon) then
         BearMod.FletcherHitSequence = (BearMod.FletcherHitSequence or 0) + 1
-        synthetic = true
+        fletcherHit = true
         shotKey = "fletcher:" .. tostring(BearMod.FletcherHitSequence)
         if DEBUG_HEALTH then
             print(string.format(
@@ -3148,7 +3151,7 @@ local function onWeaponHitCharacter(wielder, victim, weapon, damage, synthetic, 
     end
     -- SP and MP custom rays are the sole firearm damage authority for bears.
     -- Native animal impacts still run but may not alter the bear health ledger.
-    if sourceKind == "GUN" and synthetic ~= true then
+    if sourceKind == "GUN" and synthetic ~= true and not fletcherHit then
         pcall(function() victim:setAvoidDamage(true) end)
         BearMod.DamageGuards[id] = {
             animal = victim,
@@ -3167,7 +3170,9 @@ local function onWeaponHitCharacter(wielder, victim, weapon, damage, synthetic, 
     local legacyScale = (BearMod.HEALTH
         and BearMod.HEALTH.weaponDamageScale) or 15
     local scale = legacyScale
-    if sourceKind == "GUN" then
+    if fletcherHit then
+        scale = BearMod.HEALTH.arrowWeaponDamageScale
+    elseif sourceKind == "GUN" then
         scale = (BearMod.HEALTH
             and BearMod.HEALTH.firearmWeaponDamageScale) or 25
     else
@@ -3187,7 +3192,7 @@ local function onWeaponHitCharacter(wielder, victim, weapon, damage, synthetic, 
     local cap = maximum * ((BearMod.HEALTH
         and BearMod.HEALTH.attackDamageCapFraction) or 0.20)
     local actionKey = tostring(wielder) .. ":" .. tostring(weapon)
-    if synthetic == true and shotKey then actionKey = actionKey .. ":" .. tostring(shotKey) end
+    if (synthetic == true or fletcherHit) and shotKey then actionKey = actionKey .. ":" .. tostring(shotKey) end
     local action = BearMod.DamageActions[id]
     local actionTick = BearMod.DamageActionTick or 0
     if not action or action.tick ~= actionTick or action.key ~= actionKey then

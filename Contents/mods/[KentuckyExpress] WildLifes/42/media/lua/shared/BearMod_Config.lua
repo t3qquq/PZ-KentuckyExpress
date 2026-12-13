@@ -132,6 +132,12 @@ BearMod.HEALTH = {
     -- Modded weapons inherit the same rule through the engine's ranged flag.
     meleeWeaponDamageScale = 15,
     firearmWeaponDamageScale = 40,
+    -- [KentuckyExpress] Fletcher flying arrows. Their event damage arrives
+    -- already multiplied by the Archery Fix sandbox option
+    -- KEFletcher.AnimalDamage (default 0.035), so a level-10 longbow broadhead
+    -- body hit (about 4.2 before that option) takes about 48: 12 to 13 hits
+    -- on a 600-health adult.
+    arrowWeaponDamageScale = 330,
     -- One authored attack action can report multiple hit callbacks (notably
     -- shotgun pellets). Their combined custom damage may not exceed this
     -- fraction of the individual bear's maximum health.

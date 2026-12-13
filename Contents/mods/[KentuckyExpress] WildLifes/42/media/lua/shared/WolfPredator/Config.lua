@@ -25,7 +25,8 @@ WolfPredatorConfig.FIXED = {
     FleeOnLoudNoise = true,
     LoudNoiseMinRadius = 20,
     LoudNoiseFleeSeconds = 9,
-    GunshotWounds = true,
+    -- [KentuckyExpress] Off: a ranged hit (bows included) only does the engine's own damage.
+    GunshotWounds = false,
     GunshotWoundSurvivalChance = 65,
     GunshotWoundDurationSeconds = 70,
     AnimalStressRadius = 12.0,
