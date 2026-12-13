@@ -2891,6 +2891,22 @@ function BearMod.Health.isFirearm(weapon)
     return ranged == true
 end
 
+-- Fletcher: Archery Overhaul with "Arrows Fly" on. The bow's vanilla range is
+-- cut to 0.5 tiles, so the custom ray cannot reach; the flying arrow's own
+-- validated Hit is the damage authority instead (on a server it is applied by
+-- [KentuckyExpress] Archery Fix / KentuckyExpress_FletcherAnimalHit.lua).
+function BearMod.Health.isFletcherFlight(weapon)
+    local F = Fletcher
+    if not F or not weapon or not F.isBow or not F.projectileMode then
+        return false
+    end
+    local flying = false
+    pcall(function()
+        flying = F.isBow(weapon) == true and F.projectileMode() == true
+    end)
+    return flying
+end
+
 function BearMod.Health.applyDamage(animal, amount, attacker, sourceKind)
     local health, maximum = BearMod.Health.ensure(animal)
     amount = math.max(0, tonumber(amount) or 0)
@@ -3117,6 +3133,19 @@ local function onWeaponHitCharacter(wielder, victim, weapon, damage, synthetic, 
     if BearMod.Bears[id] ~= victim then return end
 
     local sourceKind = BearMod.Health.isFirearm(weapon) and "GUN" or "MELEE"
+    -- A Fletcher flying arrow has no custom ray: account for its Hit in the
+    -- health ledger exactly like a validated ray hit.
+    if synthetic ~= true and sourceKind == "GUN"
+            and BearMod.Health.isFletcherFlight(weapon) then
+        BearMod.FletcherHitSequence = (BearMod.FletcherHitSequence or 0) + 1
+        synthetic = true
+        shotKey = "fletcher:" .. tostring(BearMod.FletcherHitSequence)
+        if DEBUG_HEALTH then
+            print(string.format(
+                "BMBALLISTIC phase=fletcher_arrow_hit id=%s key=%s event=%.4f",
+                tostring(id), shotKey, tonumber(damage) or 0))
+        end
+    end
     -- SP and MP custom rays are the sole firearm damage authority for bears.
     -- Native animal impacts still run but may not alter the bear health ledger.
     if sourceKind == "GUN" and synthetic ~= true then
@@ -7163,6 +7192,14 @@ function BearMod.Ballistics.queueShot(player, weapon, shot)
         return
     end
     if not BearMod.Health.isFirearm(weapon) then return end
+    -- Fletcher flying arrows hit through their own flight, not this ray.
+    if BearMod.Health.isFletcherFlight(weapon) then
+        if BearMod.isDebug("HEALTH") then
+            print("BMBALLISTIC phase=fletcher_ray_skipped key="
+                .. tostring(shot.key))
+        end
+        return
+    end
     if isServer() and shot.mpValidated ~= true then return end
 
     local dx, dy = 0, 0
