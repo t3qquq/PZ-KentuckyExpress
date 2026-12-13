@@ -1,0 +1,8 @@
+VERSION = 1,
+
+/* Fletcher: Archery Overhaul arrow speed multiplier (lua/shared/KentuckyExpress_FletcherArrowSpeed.lua).
+   Shown on Fletcher's own sandbox page. */
+option KEFletcher.ArrowSpeed = {
+	type = double, min = 0.25, max = 3.0, default = 1.0,
+	page = Fletcher, translation = KEFletcher_ArrowSpeed,
+}

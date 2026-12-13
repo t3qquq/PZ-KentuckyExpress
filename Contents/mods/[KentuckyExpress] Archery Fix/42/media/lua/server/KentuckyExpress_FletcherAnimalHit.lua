@@ -1,0 +1,123 @@
+-- [KentuckyExpress] Archery Fix - animal hits (server only)
+--
+-- Fletcher (id Fletcher, 0.13.0) with "Arrows Fly" on: in multiplayer the
+-- shooter's client flies the arrow and calls animal:Hit() locally. On a client
+-- IsoAnimal.hitConsequences never lowers health and IsoGameCharacter.Hit sends
+-- no packet, while Fletcher's server only finds the animal for XP and the stuck
+-- arrow. So a flying arrow never hurts an animal on a server.
+--
+-- This file applies that hit here, on the server, once Fletcher.serverFlight
+-- has validated the report (nocked arrow, shot origin, reach, a live animal
+-- near where the client saw it). The client's damage is used only up to what
+-- this bow, arrow and archer can do. Zombies and players are untouched.
+-- Bears take it through BearMod's own health ledger (BearMod_Behaviour.lua,
+-- BearMod.Health.isFletcherFlight). Tripwire-trap bolts have no shooter on a
+-- server, so they still do not hurt animals.
+-- Fletcher is optional: without it this file does nothing.
+
+if not isServer() then return end
+
+local TAG = "[KE-FletcherFix] "
+
+local active = false
+pcall(function() active = getActivatedMods():contains("Fletcher") end)
+if not active then
+    print(TAG .. "Fletcher is not enabled: animal hit patch inactive")
+    return
+end
+
+require "Fletcher/Server"
+
+local F = Fletcher
+if not (F and type(F.serverFlight) == "function" and type(F.resolveShot) == "function"
+        and type(F.isBow) == "function" and type(F.shotStats) == "function") then
+    print(TAG .. "Fletcher.serverFlight / resolveShot not found: animal hit patch inactive (Fletcher changed?)")
+    return
+end
+if F.ke_serverFlight then return end            -- (already installed)
+
+-- The report being checked by Fletcher.serverFlight right now (nil outside it).
+local pending = nil
+
+-- The most a single arrow can do: the bow's top roll x the vital zone x a
+-- critical x a stealth shot, with a little slack for float rounding.
+local function damageCap(shot, shooter, bow)
+    local maxDamage, crit, vital, stealth = 2.5, 3, 2, 1.2
+    pcall(function()
+        local stats = F.shotStats(F.bowDef(bow) or {}, F.level(shooter), shot.arrow, bow, shot.fl, shooter)
+        maxDamage = tonumber(stats.maxDamage) or maxDamage
+    end)
+    pcall(function() crit = math.max(1, tonumber(bow:getCriticalDamageMultiplier()) or crit) end)
+    pcall(function() vital = tonumber(F.PROJ.vital) or vital end)
+    pcall(function() stealth = math.max(1, tonumber(F.STEALTH.damage) or stealth) end)
+    return maxDamage * vital * crit * stealth * 1.05
+end
+
+local function applyAnimalHit(shot, report)
+    local animal, shooter, bow = shot.target, report.shooter, report.bow
+    local animalType, id = "?", "?"
+    pcall(function() animalType = tostring(animal:getAnimalType()) end)
+    pcall(function() id = tostring(animal:getOnlineID()) end)
+    if not shooter or not bow or not F.isBow(bow) then
+        print(TAG .. "animal hit skipped type=" .. animalType .. " id=" .. id .. " reason=no_shooter_or_bow")
+        return
+    end
+    if animal:isDead() then return end
+    local damage = tonumber(report.damage) or 0
+    if damage ~= damage or damage <= 0 then
+        print(TAG .. "animal hit skipped type=" .. animalType .. " id=" .. id .. " reason=no_damage")
+        return
+    end
+    local cap = damageCap(shot, shooter, bow)
+    local capped = damage > cap
+    if capped then damage = cap end
+    local before, after, dead = -1, -1, false
+    pcall(function() before = animal:getHealth() end)
+    local ok, err = pcall(function() animal:Hit(bow, shooter, damage, false, 1.0, false) end)
+    pcall(function() after = animal:getHealth() end)
+    pcall(function() dead = animal:isDead() end)
+    print(TAG .. "animal hit type=" .. animalType .. " id=" .. id
+        .. " shooter=" .. tostring(shooter:getUsername())
+        .. " bow=" .. tostring(bow:getFullType()) .. " arrow=" .. tostring(shot.arrow)
+        .. string.format(" damage=%.3f cap=%.3f capped=%s hp=%.3f->%.3f dead=%s",
+            damage, cap, tostring(capped), before, after, tostring(dead))
+        .. (ok and "" or (" ERROR " .. tostring(err))))
+end
+
+F.ke_serverFlight = F.serverFlight
+F.ke_resolveShot = F.resolveShot
+
+F.serverFlight = function(player, m, ...)
+    pending = nil
+    if player and type(m) == "table" and type(m.target) == "table" and m.target.kind == "animal" then
+        -- (the bow now: Fletcher spends the nocked arrow before it resolves the shot)
+        pending = { shooter = player, bow = player:getPrimaryHandItem(), damage = m.damage }
+    end
+    local report = pending
+    local result = F.ke_serverFlight(player, m, ...)
+    pending = nil
+    if report and not report.applied then
+        -- Fletcher refused the report or found no live animal there: say why.
+        local why, refused = "?", "?"
+        if type(result) == "table" then why, refused = tostring(result.result), tostring(result.refused) end
+        print(TAG .. "animal report not applied shooter=" .. tostring(player:getUsername())
+            .. " id=" .. tostring(m.target.id) .. " reached_resolve=" .. tostring(report.reached == true)
+            .. " result=" .. why .. " refused=" .. refused)
+    end
+    return result
+end
+
+-- Before Fletcher settles the arrow, so a kill counts for its XP and the corpse.
+F.resolveShot = function(shot, ...)
+    local report = pending
+    pending = nil
+    if report then report.reached = true end
+    if report and type(shot) == "table" and shot.target and instanceof(shot.target, "IsoAnimal") then
+        report.applied = true
+        local ok, err = pcall(applyAnimalHit, shot, report)
+        if not ok then print(TAG .. "animal hit failed: " .. tostring(err)) end
+    end
+    return F.ke_resolveShot(shot, ...)
+end
+
+print(TAG .. "animal hit patch active: validated arrow hits on animals are applied on the server")

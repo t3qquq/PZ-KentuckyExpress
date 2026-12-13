@@ -1,0 +1,4 @@
+{
+    "Sandbox_KEFletcher_ArrowSpeed": "Arrow speed multiplier",
+    "Sandbox_KEFletcher_ArrowSpeed_tooltip": "Multiplies how fast arrows and bolts fly. At 1 a bow shoots at 40 tiles a second and a crossbow at 50. Higher: faster and flatter, easier on moving targets. Lower: the arrow drops sooner and falls short. Only with \"Arrows Fly\" on."
+}
