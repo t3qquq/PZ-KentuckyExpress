@@ -6,3 +6,9 @@ option KEFletcher.ArrowSpeed = {
 	type = double, min = 0.25, max = 3.0, default = 1.0,
 	page = Fletcher, translation = KEFletcher_ArrowSpeed,
 }
+
+/* How much of an arrow's damage an animal takes (lua/server/KentuckyExpress_FletcherAnimalHit.lua). */
+option KEFletcher.AnimalDamage = {
+	type = double, min = 0.005, max = 1.0, default = 0.035,
+	page = Fletcher, translation = KEFletcher_AnimalDamage,
+}

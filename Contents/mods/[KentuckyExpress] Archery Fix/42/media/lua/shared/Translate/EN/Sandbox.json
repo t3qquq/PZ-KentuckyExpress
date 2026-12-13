@@ -1,4 +1,6 @@
 {
     "Sandbox_KEFletcher_ArrowSpeed": "Arrow speed multiplier",
-    "Sandbox_KEFletcher_ArrowSpeed_tooltip": "Multiplies how fast arrows and bolts fly. At 1 a bow shoots at 40 tiles a second and a crossbow at 50. Higher: faster and flatter, easier on moving targets. Lower: the arrow drops sooner and falls short. Only with \"Arrows Fly\" on."
+    "Sandbox_KEFletcher_ArrowSpeed_tooltip": "Multiplies how fast arrows and bolts fly. At 1 a bow shoots at 40 tiles a second and a crossbow at 50. Higher: faster and flatter, easier on moving targets. Lower: the arrow drops sooner and falls short. Only with \"Arrows Fly\" on.",
+    "Sandbox_KEFletcher_AnimalDamage": "Arrow damage to animals",
+    "Sandbox_KEFletcher_AnimalDamage_tooltip": "Multiplies the damage an arrow or bolt does to an animal. Arrow damage is made for zombies, so at 1 any hit kills any animal. At 0.035 a skilled archer with a longbow and broadheads needs about 3 to 4 hits on a wolf or a deer, 5 to 6 on an infected bull and 12 to 13 on a bear. Zombies and players are not affected."
 }

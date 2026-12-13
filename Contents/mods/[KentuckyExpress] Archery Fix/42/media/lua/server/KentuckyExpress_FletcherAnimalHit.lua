@@ -10,6 +10,9 @@
 -- has validated the report (nocked arrow, shot origin, reach, a live animal
 -- near where the client saw it). The client's damage is used only up to what
 -- this bow, arrow and archer can do. Zombies and players are untouched.
+-- Fletcher's damage is on a zombie's scale (2 to 9 a hit), which kills any
+-- animal outright through the engine's animal formula, so it is multiplied by
+-- the sandbox option KEFletcher.AnimalDamage before the Hit.
 -- Bears take it through BearMod's own health ledger (BearMod_Behaviour.lua,
 -- BearMod.Health.isFletcherFlight). Tripwire-trap bolts have no shooter on a
 -- server, so they still do not hurt animals.
@@ -71,6 +74,8 @@ local function applyAnimalHit(shot, report)
     local cap = damageCap(shot, shooter, bow)
     local capped = damage > cap
     if capped then damage = cap end
+    local raw, scale = damage, SandboxVars.KEFletcher.AnimalDamage
+    damage = raw * scale
     local before, after, dead = -1, -1, false
     pcall(function() before = animal:getHealth() end)
     local ok, err = pcall(function() animal:Hit(bow, shooter, damage, false, 1.0, false) end)
@@ -79,8 +84,8 @@ local function applyAnimalHit(shot, report)
     print(TAG .. "animal hit type=" .. animalType .. " id=" .. id
         .. " shooter=" .. tostring(shooter:getUsername())
         .. " bow=" .. tostring(bow:getFullType()) .. " arrow=" .. tostring(shot.arrow)
-        .. string.format(" damage=%.3f cap=%.3f capped=%s hp=%.3f->%.3f dead=%s",
-            damage, cap, tostring(capped), before, after, tostring(dead))
+        .. string.format(" raw=%.3f scale=%.3f damage=%.3f cap=%.3f capped=%s hp=%.3f->%.3f dead=%s",
+            raw, scale, damage, cap, tostring(capped), before, after, tostring(dead))
         .. (ok and "" or (" ERROR " .. tostring(err))))
 end
 
