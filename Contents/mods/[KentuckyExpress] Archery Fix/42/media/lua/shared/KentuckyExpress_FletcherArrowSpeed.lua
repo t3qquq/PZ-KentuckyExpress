@@ -6,7 +6,7 @@
 -- reported launch is one the bow can make (server/Fletcher/Server.lua, F.serverFlight).
 --
 -- This file swaps that table for one that answers base speed x the sandbox option
--- KEFletcher.ArrowSpeed (page Fletcher, 0.25 to 3, default 1), read live on every shot, so the
+-- KEFletcher.ArrowSpeed (page Fletcher, 0.25 to 5, default 4), read live on every shot, so the
 -- client and the server always agree and a change by an admin applies to the next arrow.
 -- Gravity is untouched: a faster arrow flies flatter and a lob reaches farther, a slower one drops
 -- sooner (a real change of speed, not only of flight time). A bomb arrow's "heavy" factor and a
@@ -27,7 +27,7 @@ if not (F and type(F.PROJ) == "table" and type(F.PROJ.speed) == "table") then
 end
 if F.ke_baseSpeed then return end               -- (already installed)
 
-local MIN, MAX = 0.25, 3.0
+local MIN, MAX = 0.25, 5.0
 
 -- Fletcher's own speeds, copied before the table is replaced.
 local base = {}
