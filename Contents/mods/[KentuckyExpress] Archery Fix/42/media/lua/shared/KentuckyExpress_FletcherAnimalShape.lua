@@ -32,6 +32,13 @@
 -- finds a body on screen as an upright strip over its feet, so the same row of circles is used: a
 -- strip over each, as wide as the circle and as tall as the animal, which together cover what is
 -- drawn. With the cursor on any of them the animal is the target, at the height pointed at.
+--
+-- The vital zone: F.projectileDamage calls a hit in the top quarter of the height vital (x 2). That
+-- is the head of a standing person, but a four-legged body carries its whole back up there: with
+-- the right heights a hit high on the rump was still vital. For a long body the zone is therefore
+-- where along it the arrow struck: the front VITAL_PART of its length (head, neck, chest) is vital,
+-- the rest is body, whatever the height. F.stepProjectile's wrapper notes where the hit was and
+-- F.projectileDamage's hands Fletcher a height that gives that zone.
 
 local TAG = "[KE-FletcherFix] "
 
@@ -109,6 +116,9 @@ local BODY = {
     ewe        = { front = 0.85, rear = 0.40, r = 0.30 },   -- 1.25 x 0.35 m
     ram        = { front = 0.90, rear = 0.45, r = 0.35 },
 }
+
+-- The front part of a long body's length that is its vital zone
+local VITAL_PART = 0.4
 
 -- (an infected animal has the body of the one it was made from)
 local function bodyOf(t)
@@ -278,9 +288,32 @@ end
 F.stepProjectile = function(p, dt)
     local out = F.ke_stepProjectile(p, dt)
     if type(out) == "table" and type(out.target) == "table" and out.target.ke_animal then
-        out.target = out.target.ke_animal
+        local a = out.target.ke_animal
+        out.target = a
+        -- how far ahead of the animal's position the arrow struck (tiles along the way it faces)
+        local ok, along = pcall(function()
+            local d = a:getForwardDirection()
+            local fx, fy = d:getX(), d:getY()
+            local len = math.sqrt(fx * fx + fy * fy)
+            return ((out.x - a:getX()) * fx + (out.y - a:getY()) * fy) / len
+        end)
+        p.ke_hit = ok and { animal = a, along = along } or nil
     end
     return out
+end
+
+F.ke_projectileDamage = F.projectileDamage
+F.projectileDamage = function(p, target, h)
+    local hit = p.ke_hit
+    if hit and hit.animal == target then
+        local b = bodyOf(target:getAnimalType() or "")
+        if b then
+            local _, top = F.animalShape(target)
+            local vital = hit.along >= b.front - VITAL_PART * (b.front + b.rear)
+            h = vital and top or top * 0.5
+        end
+    end
+    return F.ke_projectileDamage(p, target, h)
 end
 
 local count = 0
