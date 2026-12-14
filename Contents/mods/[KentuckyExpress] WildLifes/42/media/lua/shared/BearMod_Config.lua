@@ -134,9 +134,12 @@ BearMod.HEALTH = {
     firearmWeaponDamageScale = 40,
     -- [KentuckyExpress] Fletcher flying arrows, on the arrow's own damage
     -- (before the Archery Fix sandbox option KEFletcher.AnimalDamage, which
-    -- does not apply to bears). A level-10 longbow broadhead body hit is about
-    -- 4.2, so it takes about 48: 12 to 13 hits on a 600-health adult.
-    arrowWeaponDamageScale = 11.5,
+    -- does not apply to bears). Measured on the server (2026-12-14): a
+    -- level-10 longbow with matched broadheads does about 5.4 a body hit
+    -- (crits at 46 percent, x 3) and twice that on the head, neck or chest,
+    -- so about 32 and 65 of health: 11 hits on a charging 600-health adult
+    -- (mostly front hits), up to 18 into its flank or rump.
+    arrowWeaponDamageScale = 6,
     -- One authored attack action can report multiple hit callbacks (notably
     -- shotgun pellets). Their combined custom damage may not exceed this
     -- fraction of the individual bear's maximum health.
