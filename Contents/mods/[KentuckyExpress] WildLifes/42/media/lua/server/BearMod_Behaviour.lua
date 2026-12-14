@@ -3180,6 +3180,13 @@ local function onWeaponHitCharacter(wielder, victim, weapon, damage, synthetic, 
             and BearMod.HEALTH.meleeWeaponDamageScale) or 15
     end
     local eventDamage = tonumber(damage) or 0
+    if fletcherHit then
+        -- On a server the Archery Fix passes the engine a scaled-down damage
+        -- and leaves the arrow's own in Fletcher.ke_animalHitRaw.
+        local arrowDamage = nil
+        pcall(function() arrowDamage = tonumber(Fletcher.ke_animalHitRaw) end)
+        if arrowDamage then eventDamage = arrowDamage end
+    end
     -- A zero-damage native MP hit is not a confirmed damaging impact. Do not
     -- turn it into minimum damage, retaliation or a stagger. Reject non-finite
     -- input as well; MP firearm damage is now supplied by validated custom rays.
