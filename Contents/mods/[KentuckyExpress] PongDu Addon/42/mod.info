@@ -1,0 +1,7 @@
+id=t3PongDuAddon
+name=[KentuckyExpress] PongDu Addon
+author=t3qquq
+description=Kentucky Express server-only PongDu donation features, registered through PongDuAddon: wind hole (tears every worn layer on one body part) and Charun Juice (raises the Lifestyle bladder need).
+modversion=0.1.0
+versionMin=42.20.0
+require=\t3chzzkDonationB42

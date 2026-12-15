@@ -1,0 +1,17 @@
+{
+    "Sandbox_KentuckyExpress_PongDu": "[KentuckyExpress] PongDu Addon",
+    "Sandbox_PongDu_Divider_KEVentilation": "_____ Wind Hole _____",
+    "Sandbox_PongDu_Divider_KEVentilation_tooltip": "Divider (no setting).",
+    "Sandbox_Title_PongDu_Divider_KEVentilation": "Wind Hole",
+    "Sandbox_PongDu_Tier_ke_ventilation": "Wind Hole donation amount",
+    "Sandbox_PongDu_Tier_ke_ventilation_tooltip": "0 = off. Picks one body part and tears every worn layer covering it.",
+    "Sandbox_PongDu_Delay_ke_ventilation": "Wind Hole delay (seconds)",
+    "Sandbox_PongDu_Divider_CharunJuice": "_____ Charun Juice _____",
+    "Sandbox_PongDu_Divider_CharunJuice_tooltip": "Divider (no setting).",
+    "Sandbox_Title_PongDu_Divider_CharunJuice": "Charun Juice",
+    "Sandbox_PongDu_Tier_charun_juice": "Charun Juice donation amount",
+    "Sandbox_PongDu_Tier_charun_juice_tooltip": "0 = off. Raises the Lifestyle bladder need. Does nothing if Lifestyle hygiene is off.",
+    "Sandbox_PongDu_Delay_charun_juice": "Charun Juice delay (seconds)",
+    "Sandbox_PongDu_CharunJuice_Amount": "Charun Juice bladder increase",
+    "Sandbox_PongDu_CharunJuice_Amount_tooltip": "How much the bladder need (0-100) rises per donation."
+}

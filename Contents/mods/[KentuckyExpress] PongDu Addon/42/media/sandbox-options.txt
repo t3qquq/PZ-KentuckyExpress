@@ -1,0 +1,42 @@
+VERSION = 1,
+
+/* Kentucky Express server-only PongDu donation features (PongDuAddon).
+   The PongDu namespace is on purpose: PongDu reads PongDu.Tier_<featureId> / PongDu.Delay_<featureId>
+   for every feature registered through PongDuAddon. Tier 0 = off on this server. */
+
+/* Wind hole (lua/client/KentuckyExpress_PongDuVent.lua, lua/server/KentuckyExpress_PongDuVentServer.lua) */
+option PongDu.Divider_KEVentilation = {
+	type = boolean, default = false,
+	page = KentuckyExpress_PongDu, translation = PongDu_Divider_KEVentilation,
+}
+
+option PongDu.Tier_ke_ventilation = {
+	type = integer, min = 0, max = 1000000, default = 0,
+	page = KentuckyExpress_PongDu, translation = PongDu_Tier_ke_ventilation,
+}
+
+option PongDu.Delay_ke_ventilation = {
+	type = integer, min = 0, max = 60, default = 3,
+	page = KentuckyExpress_PongDu, translation = PongDu_Delay_ke_ventilation,
+}
+
+/* Charun Juice (lua/client/KentuckyExpress_PongDuCharunJuice.lua) - needs Lifestyle: Hobbies */
+option PongDu.Divider_CharunJuice = {
+	type = boolean, default = false,
+	page = KentuckyExpress_PongDu, translation = PongDu_Divider_CharunJuice,
+}
+
+option PongDu.Tier_charun_juice = {
+	type = integer, min = 0, max = 1000000, default = 0,
+	page = KentuckyExpress_PongDu, translation = PongDu_Tier_charun_juice,
+}
+
+option PongDu.Delay_charun_juice = {
+	type = integer, min = 0, max = 60, default = 3,
+	page = KentuckyExpress_PongDu, translation = PongDu_Delay_charun_juice,
+}
+
+option PongDu.CharunJuice_Amount = {
+	type = integer, min = 1, max = 100, default = 20,
+	page = KentuckyExpress_PongDu, translation = PongDu_CharunJuice_Amount,
+}
