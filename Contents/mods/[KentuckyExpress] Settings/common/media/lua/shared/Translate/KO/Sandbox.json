@@ -456,7 +456,7 @@
     "Sandbox_Fletcher_XPBonuses": "궁술 경험치 보너스",
     "Sandbox_Fletcher_XPBonuses_tooltip": "켜면 어려운 사격(장거리, 곡사, 머리 명중, 움직이는 대상 등)일수록 궁술 경험치를 더 받습니다. 끄면 모든 명중이 같은 경험치를 줍니다.",
     "Sandbox_KentuckyExpress_PongDu": "[KentuckyExpress] 퐁듀 애드온",
-    "Sandbox_PongDu_Tier_ke_ventilation": "강제 통풍 후원 금액",
+    "Sandbox_PongDu_Tier_ke_ventilation": "바람구멍 내기 후원 금액",
     "Sandbox_PongDu_Tier_ke_ventilation_tooltip": "0이면 꺼집니다. 입은 옷 중 한 부위를 골라 그 부위를 덮은 옷을 모두 찢습니다.",
-    "Sandbox_PongDu_Delay_ke_ventilation": "강제 통풍 발동 대기시간(초)"
+    "Sandbox_PongDu_Delay_ke_ventilation": "바람구멍 내기 발동 대기시간(초)"
 }
