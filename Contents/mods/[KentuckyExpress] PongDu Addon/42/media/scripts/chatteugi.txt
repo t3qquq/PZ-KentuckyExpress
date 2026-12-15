@@ -1,0 +1,63 @@
+module ProjectC
+{
+    imports
+    {
+        Base
+    }
+
+    /* Chatteugi - snack item commissioned by the client (ported from Project C B41, module name kept).
+       Same ReplaceOnCooked pattern as vanilla Base.BreadSlices -> Base.Toast (B42.23 food.txt).
+       B42 changes from the B41 version:
+         - Type = Food -> ItemType = base:food
+         - Tags are namespaced (base:hidecooked, base:alreadycooked)
+         - DisplayName removed (deprecated since 42.13): names come from Translate/<lang>/ItemName.json
+       Behaviour (unchanged):
+         - The engine adds the fresh / stale / rotten prefix from DaysFresh / DaysTotallyRotten.
+         - base:hidecooked hides the "uncooked / cooked" prefix.
+         - After MinutesToCook (1) it is replaced by ChatteugiGrilled. The new item's cook time starts
+           at 0, so it burns 1 + 2 = 3 minutes after the raw one went in.
+         - The replacement is a new item, so freshness (Age) resets to 0 like vanilla Toast.
+           An already rotten Chatteugi is not replaced (Food.update: !isRotten()). */
+
+    item Chatteugi
+    {
+        DisplayCategory     = Food,
+        ItemType            = base:food,
+        Weight              = 0.1,
+        Icon                = PC_Chatteugi,
+        Tooltip             = Tooltip_PC_Chatteugi,
+        HungerChange        = -10,
+        Calories            = 120,
+        Carbohydrates       = 27,
+        Lipids              = 0.8,
+        Proteins            = 2,
+        DaysFresh           = 14,
+        DaysTotallyRotten   = 28,
+        IsCookable          = true,
+        ReplaceOnCooked     = ProjectC.ChatteugiGrilled,
+        MinutesToCook       = 1,
+        MinutesToBurn       = 3,
+        Tags                = base:hidecooked,
+    }
+
+    item ChatteugiGrilled
+    {
+        DisplayCategory     = Food,
+        ItemType            = base:food,
+        Weight              = 0.1,
+        Icon                = PC_ChatteugiGrilled,
+        Tooltip             = Tooltip_PC_ChatteugiGrilled,
+        HungerChange        = -18,
+        Calories            = 120,
+        Carbohydrates       = 27,
+        Lipids              = 0.8,
+        Proteins            = 2,
+        DaysFresh           = 14,
+        DaysTotallyRotten   = 28,
+        IsCookable          = true,
+        MinutesToCook       = 0,
+        MinutesToBurn       = 2,
+        CustomEatSound      = EatingCrispy,
+        Tags                = base:alreadycooked;base:hidecooked,
+    }
+}
