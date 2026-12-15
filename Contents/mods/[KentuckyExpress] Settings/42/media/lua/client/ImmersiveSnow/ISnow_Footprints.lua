@@ -951,7 +951,6 @@ end
 
 function Footprints.forceSnow()
     getCore():setForceSnow(true)
-    forceSnowCheck()
     getClimateManager():triggerWinterIsComingStorm()
 end
 
