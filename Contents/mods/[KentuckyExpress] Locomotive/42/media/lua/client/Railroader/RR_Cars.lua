@@ -418,7 +418,7 @@ end
 -- animal (defect (N), full note in RR_TrainEntity.suppressAI). setIsInvincible, not
 -- setInvincible, for the same kind of reason.
 local function shield(a)
-    pcall(function() a:setGodMod(true, true) end)
+    pcall(function() a:setExtraInfoFlag(CheatType.GOD_MODE, true) end)
     pcall(function() a:setShootable(false) end)
     pcall(function() a:setIsInvincible(true) end)
     pcall(function() a:setNpc(true) end)

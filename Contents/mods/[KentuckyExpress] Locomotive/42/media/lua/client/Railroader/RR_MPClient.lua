@@ -1014,7 +1014,7 @@ local function rebindUnits(e)
                 u._facingLanded, u._faceAnimal = nil, nil
                 u._visDirX, u._visDirY = nil, nil
                 u._appliedDirX, u._appliedDirY = nil, nil
-                pcall(function() a:setGodMod(true, true) end)
+                pcall(function() a:setExtraInfoFlag(CheatType.GOD_MODE, true) end)
                 pcall(function() a:setShootable(false) end)
                 pcall(function() a:setIsInvincible(true) end)
                 if e.isCut and i == 1 then e.animal = a end
@@ -2021,7 +2021,7 @@ local function apply(s)
         -- and the client leaves the world in the same frame.  `setGodMod(true)` alone can
         -- NEVER have shielded it: the one-argument form is capability-gated and forces the
         -- flag to false for an animal.  Full note in RR_TrainEntity.suppressAI.
-        pcall(function() a:setGodMod(true, true) end)
+        pcall(function() a:setExtraInfoFlag(CheatType.GOD_MODE, true) end)
         pcall(function() a:setShootable(false) end)
         pcall(function() a:setIsInvincible(true) end)
         pcall(function() if (a:getHealth() or 1) <= 0 then a:setHealth(100) end end)
@@ -2058,7 +2058,7 @@ local function apply(s)
         -- and the client leaves the world in the same frame.  `setGodMod(true)` alone can
         -- NEVER have shielded it: the one-argument form is capability-gated and forces the
         -- flag to false for an animal.  Full note in RR_TrainEntity.suppressAI.
-        pcall(function() a:setGodMod(true, true) end)
+        pcall(function() a:setExtraInfoFlag(CheatType.GOD_MODE, true) end)
         pcall(function() a:setShootable(false) end)
         pcall(function() a:setIsInvincible(true) end)
         pcall(function() if (a:getHealth() or 1) <= 0 then a:setHealth(100) end end)
@@ -3571,7 +3571,7 @@ end
 -- animal per sweep is the allocation the v1.0.1 pass went round deleting.
 local function readShootable(a) return a:isShootable() end
 local function shieldShoot(a) a:setShootable(false) end
-local function shieldGod(a) a:setGodMod(true, true) end
+local function shieldGod(a) a:setExtraInfoFlag(CheatType.GOD_MODE, true) end
 local function shieldInv(a) a:setIsInvincible(true) end
 
 local function readXYOf(a) return a:getX(), a:getY() end

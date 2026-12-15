@@ -2125,7 +2125,7 @@ local function shieldAnimal(animal, why)
     -- flag to false for an animal.  Full note in RR_TrainEntity.suppressAI.
     -- (Two-argument overload dispatch through Kahlua is proven -- setAlphaAndTarget(i, a) is
     -- the mod's in-game-verified precedent -- and it is guarded all the same.)
-    pcall(function() animal:setGodMod(true, true) end)
+    pcall(function() animal:setExtraInfoFlag(CheatType.GOD_MODE, true) end)
     pcall(function() animal:setShootable(false) end)
     pcall(function() animal:setIsInvincible(true) end)
     return revived, h, bh, still

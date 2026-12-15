@@ -85,7 +85,7 @@ local function suppressAI(animal, behavior)
             print(RR.AnimalLife.line(id, "bind", h, bh, still))
         end
     end
-    pcall(function() animal:setGodMod(true, true) end)  -- no damage/death interfering (player path)
+    pcall(function() animal:setExtraInfoFlag(CheatType.GOD_MODE, true) end)  -- no damage/death interfering (player path)
     -- NOT A COMBAT TARGET.  This is what stops a melee swing near the locomotive THROWING THE
     -- SWINGER OUT OF THE GAME on a connected client.  `CombatManager.calculateHitListWeapon`
     -- takes any IsoGameCharacter in the arc and ours are that; the hit then reaches

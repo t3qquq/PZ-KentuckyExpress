@@ -348,7 +348,7 @@ local function writeFace(a, dx, dy) a:setTargetAndCurrentDirection(dx, dy) end
 local function blockMove(b) b:setBlockMovement(true) end
 
 local function shield(a)
-    pcall(function() a:setGodMod(true, true) end)
+    pcall(function() a:setExtraInfoFlag(CheatType.GOD_MODE, true) end)
     pcall(function() a:setShootable(false) end)
     pcall(function() a:setIsInvincible(true) end)
     pcall(function() a:setNpc(true) end)

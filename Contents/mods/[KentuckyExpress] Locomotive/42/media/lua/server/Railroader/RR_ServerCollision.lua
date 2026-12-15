@@ -254,10 +254,10 @@ local function buildChain(e, u)
             -- and the client leaves the world in the same frame.  `setGodMod(true)` alone can
             -- NEVER have shielded it: the one-argument form is capability-gated and forces the
             -- flag to false for an animal.  Full note in RR_TrainEntity.suppressAI.
-            pcall(function() animal:setGodMod(true, true) end)
+            pcall(function() animal:setExtraInfoFlag(CheatType.GOD_MODE, true) end)
             pcall(function() animal:setShootable(false) end)
             pcall(function() animal:setIsInvincible(true) end)
-            pcall(function() animal:setInvisible(true, true) end)
+            pcall(function() animal:setExtraInfoFlag(CheatType.INVISIBLE, true) end)
             -- Stop the player tripping/failing over the segments (SP did the same:
             -- overlapping several segments at once would otherwise fire setBumpFall).
             pcall(function() animal:setNpc(true) end)

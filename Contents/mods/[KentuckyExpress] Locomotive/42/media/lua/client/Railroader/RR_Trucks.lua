@@ -184,7 +184,7 @@ local function spawnTruck(cell, x, y, z, atype)
     -- and the client leaves the world in the same frame.  `setGodMod(true)` alone can
     -- NEVER have shielded it: the one-argument form is capability-gated and forces the
     -- flag to false for an animal.  Full note in RR_TrainEntity.suppressAI.
-    pcall(function() animal:setGodMod(true, true) end)
+    pcall(function() animal:setExtraInfoFlag(CheatType.GOD_MODE, true) end)
     pcall(function() animal:setShootable(false) end)
     -- IsoAnimal keeps its own huntable health that godMod does NOT protect, and a truck
     -- stands where cars get thrown and zombies get run over. setIsInvincible (the IsoAnimal

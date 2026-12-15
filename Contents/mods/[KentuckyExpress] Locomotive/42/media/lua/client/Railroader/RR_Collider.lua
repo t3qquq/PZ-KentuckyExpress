@@ -177,10 +177,10 @@ local function spawnSegment(cell, x, y, z)
     -- and the client leaves the world in the same frame.  `setGodMod(true)` alone can
     -- NEVER have shielded it: the one-argument form is capability-gated and forces the
     -- flag to false for an animal.  Full note in RR_TrainEntity.suppressAI.
-    pcall(function() animal:setGodMod(true, true) end)       -- no damage reactions
+    pcall(function() animal:setExtraInfoFlag(CheatType.GOD_MODE, true) end)       -- no damage reactions
     pcall(function() animal:setShootable(false) end)         -- and no melee/ranged target
     pcall(function() animal:setIsInvincible(true) end)        -- guard IsoAnimal health (setIsInvincible = ungated; setInvincible is capability-gated -> forced false)
-    pcall(function() animal:setInvisible(true, true) end)    -- belt-and-braces (model is blank anyway)
+    pcall(function() animal:setExtraInfoFlag(CheatType.INVISIBLE, true) end)    -- belt-and-braces (model is blank anyway)
     -- Stop the player TRIPPING/FALLING over the collider. Walking into the capsule
     -- overlaps several segments at once; the first sets the player's bumpedChr, then
     -- the next sees bumpedChr != null and fires setBumpFall -> a stumble/fall

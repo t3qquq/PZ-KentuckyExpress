@@ -71,7 +71,7 @@ local function writePos(a, x, y, z)
 end
 local function writeFace(a, dx, dy) a:setTargetAndCurrentDirection(dx, dy) end
 local function blockMove(b) b:setBlockMovement(true) end
-local function shieldGod(a) a:setGodMod(true, true) end
+local function shieldGod(a) a:setExtraInfoFlag(CheatType.GOD_MODE, true) end
 local function shieldShoot(a) a:setShootable(false) end
 local function shieldInv(a) a:setIsInvincible(true) end
 local function markPart(a) a:getModData()[CC.MD_PART] = true end
