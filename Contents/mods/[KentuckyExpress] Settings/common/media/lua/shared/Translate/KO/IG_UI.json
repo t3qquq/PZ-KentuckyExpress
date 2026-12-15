@@ -237,5 +237,8 @@
     "IGUI_Fletcher_Tech_hip_nock_Desc": "화살통을 차면 더 빨리 메깁니다. 화살을 꺼낼 때 이미 방향이 맞춰져 있습니다.",
     "IGUI_Fletcher_Tech_saving_arrows": "화살 아끼기",
     "IGUI_Fletcher_Tech_saving_arrows_Desc": "화살이 덜 부러집니다. 곧게 뽑아내고, 부드럽게 떨어질 곳으로 쏩니다.",
-    "IGUI_Fletcher_MessageArrowNamed": "쪽지 화살: %1"
+    "IGUI_Fletcher_MessageArrowNamed": "쪽지 화살: %1",
+    "IGUI_donation_ke_ventilation": "강제 통풍",
+    "IGUI_KE_Vent_Say": "%1 쪽 옷이 다 찢어졌어! 바람 들어온다!",
+    "IGUI_KE_Vent_Say_None": "찢어질 옷이 없네..."
 }
