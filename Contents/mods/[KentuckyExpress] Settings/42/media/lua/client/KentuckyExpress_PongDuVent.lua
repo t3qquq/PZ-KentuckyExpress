@@ -53,6 +53,7 @@ PongDuAddon.register(FEATURE_ID, {
     labelKey = "IGUI_donation_ke_ventilation",
     fn       = fire,
     color    = { 0.55, 0.80, 1.00 },
+    icon     = "media/textures/KentuckyExpress/ke_ventilation.png",
 })
 
 Events.OnServerCommand.Add(function(module, command, args)
