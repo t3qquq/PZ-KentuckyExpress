@@ -1,0 +1,19 @@
+module Base
+{
+
+    /* [KE Vent] cloth ripping sound for the "ke_ventilation" donation (wind hole).
+       Played on the streamer's client by KentuckyExpress_PongDuVent.lua when the server
+       reports a real tear. UI-style sound: not a world sound, attracts no zombies.
+       Loudness is baked into the file (no volume here).
+       GameSound scripts load at game boot only -- restart the game after adding this. */
+    sound ke_vent_rip
+    {
+        category = Object,
+        loop = false,
+        clip
+        {
+            file = media/sound/ke_cloth_rip.wav,
+        }
+    }
+
+}

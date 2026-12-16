@@ -20,6 +20,7 @@
 local LOG = "[KE Vent] "
 local NET = "KEVent"
 local FEATURE_ID = "ke_ventilation"
+local RIP_SOUND = "ke_vent_rip"
 local PONGDU_ID = "t3chzzkDonationB42"
 
 local function pongduActive()
@@ -110,6 +111,11 @@ Events.OnServerCommand.Add(function(module, command, args)
     -- torn texture and the clothing UI update right away.
     player:resetModelNextFrame()
     triggerEvent("OnClothingUpdated", player)
+
+    -- Ripping sound, local to the streamer (UI-style, no zombie aggro). Registered in
+    -- media/scripts/ke_sounds.txt; loudness is baked into the wav.
+    local audio = getSoundManager():PlaySound(RIP_SOUND, false, 1.0)
+    if not audio then print(LOG .. "rip sound '" .. RIP_SOUND .. "' did not play") end
 
     -- The line names the donor ("<donor> slyly tore the clothes!"), not the body part.
     -- The part still goes to the log above.
