@@ -131,6 +131,7 @@ local function receiveCommand(module, command, args)
         local player = getPlayerByOnlineID(id)
         if player and player:isLocalPlayer() and not dismountRequests[player] then
             approved[player] = args.itemId
+            print("[NordicGear] mount approved by server id=" .. tostring(args.itemId))
         end
     elseif command == "Pose" then
         remotePoses[id] = {

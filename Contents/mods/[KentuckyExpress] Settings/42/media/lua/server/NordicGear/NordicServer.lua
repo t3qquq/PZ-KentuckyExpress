@@ -20,13 +20,23 @@ local function broadcastPose(player, itemId, mode, heading)
     end
 end
 
+local function reject(player, command, reason)
+    print("[NordicGear] " .. tostring(command) .. " rejected for " .. tostring(player and player:getUsername()) .. ": " .. reason)
+end
+
 local function onCommand(module, command, player, args)
     if module ~= shared.channel or not player or not args then return end
     local itemId = args.itemId
     if type(itemId) ~= "number" or itemId ~= math.floor(itemId) or
-            itemId < -2147483648 or itemId > 2147483647 then return end
+            itemId < -2147483648 or itemId > 2147483647 then
+        reject(player, command, "bad itemId " .. tostring(itemId))
+        return
+    end
     local id = player:getOnlineID()
-    if id == -1 then return end
+    if id == -1 then
+        reject(player, command, "no online id")
+        return
+    end
     local worn = player:getWornItem(shared.location)
     local session = sessions[id]
     local now = getTimestampMs()
@@ -35,15 +45,41 @@ local function onCommand(module, command, player, args)
         if shared.isKit(worn) and worn:getID() == itemId then
             sessions[id] = nil
             player:setWornItem(shared.location, nil, false)
+            print("[NordicGear] dismounted for " .. tostring(player:getUsername()))
+        else
+            reject(player, command, "worn item does not match id " .. tostring(itemId))
         end
     elseif command == "Mount" then
-        if not shared.canRide(player) or not shared.hasFreeHands(player) or player:isBlockMovement() then return end
+        if not shared.canRide(player) then
+            reject(player, command, "cannot ride (dead, in vehicle, on floor or climbing)")
+            return
+        end
+        if not shared.hasFreeHands(player) then
+            reject(player, command, "hands not free")
+            return
+        end
+        if player:isBlockMovement() then
+            reject(player, command, "movement blocked")
+            return
+        end
         local item = player:getInventory():getItemWithID(itemId)
-        if not shared.isKit(item) or item:isBroken() then return end
+        if not item then
+            reject(player, command, "item " .. tostring(itemId) .. " not in server inventory")
+            return
+        end
+        if not shared.isKit(item) then
+            reject(player, command, "item " .. item:getFullType() .. " is not a ski kit")
+            return
+        end
+        if item:isBroken() then
+            reject(player, command, "ski kit is broken")
+            return
+        end
         if not session or session.player ~= player or session.itemId ~= itemId or worn ~= item then
             if session and session.player == player and now < session.mountedAt + 250 then return end
             sessions[id] = { player = player, itemId = itemId, mountedAt = now, nextPose = 0 }
             player:setWornItem(shared.location, item, false)
+            print("[NordicGear] mounted " .. item:getFullType() .. " id=" .. tostring(itemId) .. " for " .. tostring(player:getUsername()))
         end
         sendServerCommand(player, shared.channel, "Mounted", { playerId = id, itemId = itemId })
     elseif command == "Pose" then
