@@ -56,5 +56,21 @@
     "ContextMenu_TYL_RemoveBlend": "자연 혼합 제거",
     "ContextMenu_TYL_RemoveBlendTip": "자연 혼합을 타일 하나씩 제거합니다. 풀과 원래 바닥은 그대로 남습니다.",
     "ContextMenu_TYL_RemoveVegetation": "식물 제거",
-    "ContextMenu_TYL_RemoveVegetationTip": "이 가구를 덮은 식물을 치웁니다."
+    "ContextMenu_TYL_RemoveVegetationTip": "이 가구를 덮은 식물을 치웁니다.",
+    "ContextMenu_Thin": "타이트하게 입기",
+    "ContextMenu_Loosen": "느슨하게 입기",
+    "ContextMenu_Expand": "펼치기",
+    "ContextMenu_Fold": "접기",
+    "ContextMenu_Low": "내려입기",
+    "ContextMenu_Open": "열기",
+    "ContextMenu_Closed": "닫기",
+    "ContextMenu_RightThin": "오른쪽에 타이트하게 착용",
+    "ContextMenu_RightLoosen": "오른쪽에 느슨하게 착용",
+    "ContextMenu_LeftThin": "왼쪽에 타이트하게 착용",
+    "ContextMenu_LeftLoosen": "왼쪽에 느슨하게 착용",
+    "ContextMenu_Rolled": "소매 걷어 입기",
+    "ContextMenu_Unrolled": "소매 내려 입기",
+    "ContextMenu_Back": "등에 메기",
+    "ContextMenu_Head": "머리에 쓰기",
+    "ContextMenu_Belt": "벨트에 걸기"
 }
