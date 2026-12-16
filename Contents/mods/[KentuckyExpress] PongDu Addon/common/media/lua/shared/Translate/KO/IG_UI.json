@@ -1,6 +1,7 @@
 {
     "IGUI_donation_ke_ventilation": "바람구멍 내기",
-    "IGUI_KE_Vent_Say": "이런, %1에 구멍이 뚫렸어",
+    "IGUI_KE_Vent_Say": "%1님이 음흉하게 옷을 찢었어요!",
+    "IGUI_KE_Vent_Say_NoName": "누군가 음흉하게 옷을 찢었어요!",
     "IGUI_KE_Vent_Say_None": "찢어질 옷이 없네...",
     "IGUI_donation_charun_juice": "차룬주스",
     "IGUI_donation_charun_juice_halo": "꾸르르륵..."

@@ -1,6 +1,7 @@
 {
     "IGUI_donation_ke_ventilation": "Wind Hole",
-    "IGUI_KE_Vent_Say": "Oh no, my clothes tore at the %1",
+    "IGUI_KE_Vent_Say": "%1 slyly tore my clothes!",
+    "IGUI_KE_Vent_Say_NoName": "Someone slyly tore my clothes!",
     "IGUI_KE_Vent_Say_None": "Nothing left to tear...",
     "IGUI_donation_charun_juice": "Charun Juice",
     "IGUI_donation_charun_juice_halo": "Gurgle..."
