@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<fileGuidTable>
+  <files>
+    <path>media/clothing/clothingItems/NordicMatrix.xml</path>
+    <guid>fe41a2bd-3e99-58ad-84a6-0bdcee26b9b1</guid>
+  </files>
+  <files>
+    <path>media/clothing/clothingItems/NordicHartola.xml</path>
+    <guid>47c70624-96a2-5109-bf54-1b0d54b8fadd</guid>
+  </files>
+  <files>
+    <path>media/clothing/clothingItems/NordicEquipe.xml</path>
+    <guid>4ae8d855-21bd-51d3-9792-5f39defb9d9a</guid>
+  </files>
+</fileGuidTable>

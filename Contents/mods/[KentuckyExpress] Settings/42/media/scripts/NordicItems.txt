@@ -1,0 +1,83 @@
+module NordicGear
+{
+    item Matrix
+    {
+        ItemType = base:clothing,
+        DisplayCategory = Sports,
+        Icon = NordicMatrix,
+        Weight = 2.4,
+        BodyLocation = pznordic:skis,
+        ClothingItem = NordicMatrix,
+        CanHaveHoles = false,
+        ConditionMax = 100,
+        RemoveOnBroken = false,
+        StaticModel = NordicMatrixGround,
+        WorldStaticModel = NordicMatrixGround,
+    }
+
+    model NordicMatrixGround
+    {
+        mesh = Nordic/Matrix_Ground,
+        texture = Nordic/Matrix,
+        static = true,
+        attachment world
+        {
+            offset = 0.0 0.0 0.0,
+            rotate = 0.0 0.0 0.0,
+        }
+    }
+
+    item Hartola
+    {
+        ItemType = base:clothing,
+        DisplayCategory = Sports,
+        Icon = NordicHartola,
+        Weight = 2.4,
+        BodyLocation = pznordic:skis,
+        ClothingItem = NordicHartola,
+        CanHaveHoles = false,
+        ConditionMax = 100,
+        RemoveOnBroken = false,
+        StaticModel = NordicHartolaGround,
+        WorldStaticModel = NordicHartolaGround,
+    }
+
+    model NordicHartolaGround
+    {
+        mesh = Nordic/Hartola_Ground,
+        texture = Nordic/Hartola,
+        static = true,
+        attachment world
+        {
+            offset = 0.0 0.0 0.0,
+            rotate = 0.0 0.0 0.0,
+        }
+    }
+
+    item Equipe
+    {
+        ItemType = base:clothing,
+        DisplayCategory = Sports,
+        Icon = NordicEquipe,
+        Weight = 2.4,
+        BodyLocation = pznordic:skis,
+        ClothingItem = NordicEquipe,
+        CanHaveHoles = false,
+        ConditionMax = 100,
+        RemoveOnBroken = false,
+        StaticModel = NordicEquipeGround,
+        WorldStaticModel = NordicEquipeGround,
+    }
+
+    model NordicEquipeGround
+    {
+        mesh = Nordic/Equipe_Ground,
+        texture = Nordic/Equipe,
+        static = true,
+        attachment world
+        {
+            offset = 0.0 0.0 0.0,
+            rotate = 0.0 0.0 0.0,
+        }
+    }
+}

@@ -489,5 +489,8 @@
     "Base.MSSR": "MSSR 해병 정찰 저격소총",
     "Base.Elisco_653P": "엘리스코 M653P 카빈",
     "Base.Tasco_Scope": "타스코 3-9x40mm 가변 배율 스코프",
-    "Base.FrenchPassport": "여권 [프랑스]"
+    "Base.FrenchPassport": "여권 [프랑스]",
+    "NordicGear.Matrix": "매트릭스 크로스컨트리 스키 세트",
+    "NordicGear.Hartola": "하르톨라 크로스컨트리 스키 세트",
+    "NordicGear.Equipe": "에키페 크로스컨트리 스키 세트"
 }

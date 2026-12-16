@@ -237,5 +237,8 @@
     "IGUI_Fletcher_Tech_hip_nock_Desc": "화살통을 차면 더 빨리 메깁니다. 화살을 꺼낼 때 이미 방향이 맞춰져 있습니다.",
     "IGUI_Fletcher_Tech_saving_arrows": "화살 아끼기",
     "IGUI_Fletcher_Tech_saving_arrows_Desc": "화살이 덜 부러집니다. 곧게 뽑아내고, 부드럽게 떨어질 곳으로 쏩니다.",
-    "IGUI_Fletcher_MessageArrowNamed": "쪽지 화살: %1"
+    "IGUI_Fletcher_MessageArrowNamed": "쪽지 화살: %1",
+    "IGUI_Nordic_Mount": "스키 신기",
+    "IGUI_Nordic_Dismount": "스키 벗기",
+    "IGUI_Nordic_FreeHands": "양손을 비워야 해."
 }

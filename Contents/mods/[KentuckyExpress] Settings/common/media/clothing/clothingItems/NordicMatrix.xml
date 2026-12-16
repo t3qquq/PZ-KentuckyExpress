@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<clothingItem>
+    <m_MaleModel>skinned/nordic/matrix</m_MaleModel>
+    <m_FemaleModel>skinned/nordic/matrix</m_FemaleModel>
+    <m_GUID>fe41a2bd-3e99-58ad-84a6-0bdcee26b9b1</m_GUID>
+    <m_Static>false</m_Static>
+    <m_AllowRandomTint>false</m_AllowRandomTint>
+    <textureChoices>Nordic/Matrix</textureChoices>
+</clothingItem>

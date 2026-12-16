@@ -1,0 +1,101 @@
+module NordicGear
+{
+    sound NordicSkiSnow
+    {
+        category = Player,
+        clip
+        {
+            file = media/sound/NordicSkiSnow.wav,
+            volume = 0.3,
+            distanceMax = 10,
+        }
+    }
+
+    sound NordicSkiSnow2
+    {
+        category = Player,
+        clip
+        {
+            file = media/sound/NordicSkiSnow2.wav,
+            volume = 0.3,
+            distanceMax = 10,
+        }
+    }
+
+    sound NordicSkiSnow3
+    {
+        category = Player,
+        clip
+        {
+            file = media/sound/NordicSkiSnow3.wav,
+            volume = 0.3,
+            distanceMax = 10,
+        }
+    }
+
+    sound NordicSkiSnow4
+    {
+        category = Player,
+        clip
+        {
+            file = media/sound/NordicSkiSnow4.wav,
+            volume = 0.3,
+            distanceMax = 10,
+        }
+    }
+
+    sound NordicSkiSnow5
+    {
+        category = Player,
+        clip
+        {
+            file = media/sound/NordicSkiSnow5.wav,
+            volume = 0.3,
+            distanceMax = 10,
+        }
+    }
+
+    sound NordicSkiSnow6
+    {
+        category = Player,
+        clip
+        {
+            file = media/sound/NordicSkiSnow6.wav,
+            volume = 0.3,
+            distanceMax = 10,
+        }
+    }
+
+    sound NordicSkiScrape
+    {
+        category = Player,
+        clip
+        {
+            file = media/sound/NordicSkiScrape.wav,
+            volume = 0.24,
+            distanceMax = 10,
+        }
+    }
+
+    sound NordicSkiScrape2
+    {
+        category = Player,
+        clip
+        {
+            file = media/sound/NordicSkiScrape2.wav,
+            volume = 0.24,
+            distanceMax = 10,
+        }
+    }
+
+    sound NordicSkiScrape3
+    {
+        category = Player,
+        clip
+        {
+            file = media/sound/NordicSkiScrape3.wav,
+            volume = 0.24,
+            distanceMax = 10,
+        }
+    }
+}

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+  <m_Name>NordicGlide</m_Name>
+  <m_AnimName>Bob_NordicGlide</m_AnimName>
+  <m_ConditionPriority>25</m_ConditionPriority>
+  <m_Looped>true</m_Looped>
+  <m_BlendTime>0.14</m_BlendTime>
+  <m_Conditions><m_Name>NordicSkiing</m_Name><m_Type>BOOL</m_Type><m_Value>true</m_Value></m_Conditions>
+  <m_Conditions><m_Name>NordicSkiMode</m_Name><m_Type>STRING</m_Type><m_Value>glide</m_Value></m_Conditions>
+</animNode>
