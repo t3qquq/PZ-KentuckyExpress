@@ -40,17 +40,56 @@ if not PongDuAddon then
     return
 end
 
--- Embarrassment: every successful tear puts the Lifestyle "Embarrassed" moodle at its top tier.
--- Lifestyle: Hobbies B42 (workshop 3403870858, mod id LifestyleHobbies, 0.4.1.0.b), checked 2026-12-16:
---   * The moodle is player modData.LSMoodles["Embarrassed"].Value (0~1), shown as tier 4 from 0.7
---     (client/LSMoodleManager.lua). It lives in the player's own modData, so it is set here on the
---     owning client, not on the server.
---   * client/LSEffects/LSPerMinute.lua doMoodlesCalc adds stress / unhappiness every game minute
---     while it is up and wears it down by 0.02 a minute (0.01 below 0.4, 0.005 below 0.2). It runs
---     outside the hygiene switch, so SandboxVars.Text.DividerHygiene does not matter here.
--- Without Lifestyle the tear still happens; only the moodle is skipped.
+-- Embarrassment: every successful tear does exactly what Lifestyle does to a player who is caught
+-- on the toilet by another player.
+-- Lifestyle: Hobbies B42 (workshop 3403870858, mod id LifestyleHobbies), checked 2026-12-17:
+--   * shared/TimedActions/LSUseToilet.lua (also LSUseToiletGround / LSUseShower): when
+--     LSUtil.canSeeOtherPlayers finds someone, Embarrassed.Value = min(1, Value + 0.45) (only if
+--     Value is set), then the "Embarrassed" halo, and the action ends.
+--   * perform() then queues shared/TimedActions/ShooOther.lua via LSHygiene.TF.doDisturbed: the
+--     character shouts a random "Shooer" voice line (client/TimedActions/PlayerVoiceTracks.lua,
+--     picked by modData.PlayerVoice, soundF for female) from its own emitter and calls
+--     addSound(radius 8 inside / 12 outside, volume 5), so nearby zombies hear it.
+--     We play the same line and world sound, without ShooOther's turn-to-face / Bob_ShooOther anim
+--     (there is nobody to face here).
+--   * The moodle is player modData.LSMoodles["Embarrassed"].Value (0~1). It lives in the player's own
+--     modData, so it is set here on the owning client, not on the server. It wears off by itself in
+--     client/LSEffects/LSPerMinute.lua doMoodlesCalc.
+-- Without Lifestyle the tear still happens; the moodle and the voice line are skipped.
 local LIFESTYLE_ID = "LifestyleHobbies"
-local EMBARRASSED_MAX = 1
+local EMBARRASSED_ADD = 0.45       -- LSUseToilet.lua: caught on the toilet
+local SHOO_RADIUS_INSIDE = 8       -- ShooOther.lua
+local SHOO_RADIUS_OUTSIDE = 12
+local SHOO_VOLUME = 5
+
+local function playShooLine(player)
+    local voice = player:getModData().PlayerVoice
+    local ok, tracks = pcall(require, "TimedActions/PlayerVoiceTracks")
+    if not ok or type(tracks) ~= "table" then
+        print(LOG .. "shoo line skipped: PlayerVoiceTracks not loaded (" .. tostring(tracks) .. ")")
+        return
+    end
+    local pool = {}
+    for _, v in pairs(tracks) do
+        if v.Voice == voice and v.Type == "Shooer" then
+            pool[#pool + 1] = v
+        end
+    end
+    if #pool == 0 then
+        -- Lifestyle sets PlayerVoice on character setup; an old character may still have none.
+        print(LOG .. "shoo line skipped: no Shooer track for PlayerVoice=" .. tostring(voice))
+        return
+    end
+    local track = pool[ZombRand(#pool) + 1]
+    local sound = track.sound
+    if player:getDescriptor():isFemale() then sound = track.soundF end
+
+    player:getEmitter():playSound(sound)
+    local radius = SHOO_RADIUS_INSIDE
+    if player:isOutside() then radius = SHOO_RADIUS_OUTSIDE end
+    addSound(player, player:getX(), player:getY(), player:getZ(), radius, SHOO_VOLUME)
+    print(LOG .. "shoo line " .. tostring(sound) .. " voice=" .. tostring(voice) .. " radius=" .. tostring(radius))
+end
 
 local function embarrass(player)
     local mods = getActivatedMods()
@@ -63,12 +102,17 @@ local function embarrass(player)
     if not moodle then
         -- Lifestyle builds LSMoodles on its first minute tick; right after login it can still be nil.
         print(LOG .. "embarrass skipped: LSMoodles.Embarrassed not initialised yet")
-        return
+    elseif type(moodle.Value) ~= "number" then
+        print(LOG .. "embarrass skipped: Embarrassed.Value is " .. tostring(moodle.Value))
+    else
+        local before = moodle.Value
+        moodle.Value = math.min(1, before + EMBARRASSED_ADD)
+        HaloTextHelper.addTextWithArrow(player, getText("IGUI_HaloNote_Embarrassed"), true, 255, 120, 120)
+        print(LOG .. "embarrassed " .. tostring(before) .. " -> " .. tostring(moodle.Value))
     end
-    local before = moodle.Value
-    moodle.Value = EMBARRASSED_MAX
-    HaloTextHelper.addTextWithArrow(player, getText("IGUI_HaloNote_Embarrassed"), true, 255, 120, 120)
-    print(LOG .. "embarrassed " .. tostring(before) .. " -> " .. tostring(EMBARRASSED_MAX))
+
+    local okShoo, err = pcall(playShooLine, player)
+    if not okShoo then print(LOG .. "shoo line error: " .. tostring(err)) end
 end
 
 local function fire(sender)
