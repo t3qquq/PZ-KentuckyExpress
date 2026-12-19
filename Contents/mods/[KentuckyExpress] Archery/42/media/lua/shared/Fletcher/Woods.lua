@@ -40,7 +40,7 @@ F.TREE_WOOD = {
 
 -- a stave or limbs carries its wood in its name ("Red Maple Bow Stave"); a bow, in its tooltip (MakerMark.lua)
 F.WOOD_NAMED = { ["Fletcher.BowStave"] = true, ["Fletcher.BowStaveSeasoned"] = true, ["Fletcher.LongbowStave"] = true,
-                 ["Fletcher.LongbowStaveSeasoned"] = true, ["Fletcher.RecurveLimbs"] = true, ["Fletcher.TapedRecurveLimbs"] = true }
+                 ["Fletcher.LongbowStaveSeasoned"] = true, ["Fletcher.RecurveLimbs"] = true }
 
 -- cutting a stave from a tree: a tree gives one every F.STAVE_CUT.everyHours
 F.STAVE_CUT = {

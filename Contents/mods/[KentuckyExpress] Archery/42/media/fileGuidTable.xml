@@ -101,38 +101,6 @@
 		<guid>c01c9cac-60c9-468f-89c4-350867579adb</guid>
 	</files>
 	<files>
-		<path>media/clothing/clothingItems/FletcherPVCBowRest.xml</path>
-		<guid>00076178-3506-4588-827c-38dfebee0666</guid>
-	</files>
-	<files>
-		<path>media/clothing/clothingItems/FletcherPVCBowDraw.xml</path>
-		<guid>eeecf530-d824-4c56-ae9f-a1c939523a9c</guid>
-	</files>
-	<files>
-		<path>media/clothing/clothingItems/FletcherBoardBowRest.xml</path>
-		<guid>41755a6a-328a-413a-9461-f378ea0ad689</guid>
-	</files>
-	<files>
-		<path>media/clothing/clothingItems/FletcherBoardBowDraw.xml</path>
-		<guid>9a349e29-4365-486a-a205-1250d288e254</guid>
-	</files>
-	<files>
-		<path>media/clothing/clothingItems/FletcherHockeyBowRest.xml</path>
-		<guid>4c028833-9d0d-436a-aa08-b1ef2e8c9eb4</guid>
-	</files>
-	<files>
-		<path>media/clothing/clothingItems/FletcherHockeyBowDraw.xml</path>
-		<guid>1f07babb-823e-4678-94f1-98fd1f2fab77</guid>
-	</files>
-	<files>
-		<path>media/clothing/clothingItems/FletcherTapedRecurveRest.xml</path>
-		<guid>d66a4c3d-325d-41a7-9344-488f1bdda999</guid>
-	</files>
-	<files>
-		<path>media/clothing/clothingItems/FletcherTapedRecurveDraw.xml</path>
-		<guid>e9a10328-a301-4cef-95d6-ce7d0ac03a29</guid>
-	</files>
-	<files>
 		<path>media/clothing/clothingItems/FletcherBowLight_Gun_Off.xml</path>
 		<guid>ba394580-a3e8-4bf8-97e2-5be44e60413f</guid>
 	</files>

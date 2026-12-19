@@ -22,7 +22,7 @@ F.SEASONED = {
     wear = 1.5,         -- x ConditionLowerChance (one in N: higher wears slower)
 }
 F.WOODEN_BOWS = { ["Fletcher.SimpleBow"] = true, ["Fletcher.Longbow"] = true, ["Fletcher.RecurveBow"] = true,
-                  ["Fletcher.HandCrossbow"] = true, ["Fletcher.TapedRecurveBow"] = true }
+                  ["Fletcher.HandCrossbow"] = true }
 F.SEASONED_PARTS = { ["Fletcher.BowStaveSeasoned"] = true, ["Fletcher.LongbowStaveSeasoned"] = true }
 
 --- Is this bow seasoned (the bonus applies)?

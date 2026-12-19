@@ -43,27 +43,6 @@ F.BOW_DEFS = {
         hit = 50, crit = 18, draw = 35, nock = 30, damage = { 1.3, 2.1 }, range = 26, drawEndurance = 0.003,
         rest = "Fletcher.CompoundVisualRest", drawVisual = "Fletcher.CompoundVisualDraw",
     },
-    -- urban (docs/urban_crafting.md): plumbing pipe, ends flattened: a light draw (least damage and range),
-    -- quick on target, tough, but brittle below freezing (F.BRITTLE)
-    ["Fletcher.PVCBow"] = {
-        hit = 35, crit = 8, draw = 40, nock = 35, damage = { 0.75, 1.35 }, range = 16, coldBrittle = true,
-        rest = "Fletcher.PVCBowVisualRest", drawVisual = "Fletcher.PVCBowVisualDraw",
-    },
-    -- urban: sawn from a plank: the Simple Bow's punch, slower to draw, and a cracked board is done
-    ["Fletcher.BoardBow"] = {
-        hit = 35, crit = 10, draw = 55, nock = 35, damage = { 1.0, 1.7 }, range = 18,
-        rest = "Fletcher.BoardBowVisualRest", drawVisual = "Fletcher.BoardBowVisualDraw",
-    },
-    -- urban: two hockey sticks lapped and taped: more punch than the Simple Bow without sinew, heavy, less accurate
-    ["Fletcher.HockeyBow"] = {
-        hit = 33, crit = 12, draw = 45, nock = 35, damage = { 1.15, 2.0 }, range = 20,
-        rest = "Fletcher.HockeyBowVisualRest", drawVisual = "Fletcher.HockeyBowVisualDraw",
-    },
-    -- urban: a recurve backed with tape instead of sinew: recurve class, a little slower, wears faster
-    ["Fletcher.TapedRecurveBow"] = {
-        hit = 38, crit = 14, draw = 44, nock = 30, damage = { 1.15, 2.0 }, range = 21,
-        rest = "Fletcher.TapedRecurveBowVisualRest", drawVisual = "Fletcher.TapedRecurveBowVisualDraw",
-    },
     -- crossbows: held like rifles (real held models, vanilla rifle animations)
     ["Fletcher.HandCrossbow"] = {
         kind = "crossbow", family = "bolt", steps = F.CROSSBOW_STEPS, cock = "Hand",

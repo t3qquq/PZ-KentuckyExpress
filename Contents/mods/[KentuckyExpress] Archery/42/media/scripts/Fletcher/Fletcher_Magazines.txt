@@ -46,7 +46,7 @@ module Fletcher
         Icon = FletcherMag3,
         BoredomChange = -20,
         StressChange = -15,
-        LearnedRecipes = FL_LaminateRecurveLimbs;FL_StringRecurve;FL_LaminateTapedRecurveLimbs;FL_StringTapedRecurve,
+        LearnedRecipes = FL_LaminateRecurveLimbs;FL_StringRecurve,
         StaticModel = Magazine,
         WorldStaticModel = Fletcher.FL_ArcheryMag3_Ground,
         Tags = base:magazine,

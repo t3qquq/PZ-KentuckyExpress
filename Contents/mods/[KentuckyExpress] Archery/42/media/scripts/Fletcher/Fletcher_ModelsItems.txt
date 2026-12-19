@@ -84,13 +84,6 @@ module Fletcher
         scale = 12.0,
     }
 
-    model FL_BoardBowStave_Ground
-    {
-        mesh = WorldItems/FL_BoardBowStave,
-        texture = WorldItems/FL_BoardBowStave,
-        scale = 12.0,
-    }
-
     model FL_BookArchery1_Ground
     {
         mesh = WorldItems/FL_BookArchery1,
@@ -317,13 +310,6 @@ module Fletcher
     {
         mesh = WorldItems/FL_TapeVanes,
         texture = WorldItems/FL_TapeVanes,
-        scale = 12.0,
-    }
-
-    model FL_TapedRecurveLimbs_Ground
-    {
-        mesh = WorldItems/FL_TapedRecurveLimbs,
-        texture = WorldItems/FL_TapedRecurveLimbs,
         scale = 12.0,
     }
 

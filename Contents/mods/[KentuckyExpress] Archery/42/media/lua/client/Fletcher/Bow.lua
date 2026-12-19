@@ -154,13 +154,13 @@ end
 -- (F.syncCrossbowSprite). Every client does this for every player it sees (a WeaponSprite is the item's
 -- own field: other clients' copies keep the script's).
 F.BACK_SPRITES = { ["Fletcher.SimpleBow"] = "Fletcher.FletcherBow_Back", ["Fletcher.Longbow"] = "Fletcher.FletcherLongbow_Back",
-                   ["Fletcher.RecurveBow"] = "Fletcher.FletcherRecurve_Back", ["Fletcher.PVCBow"] = "Fletcher.FletcherPVCBow_Back", ["Fletcher.BoardBow"] = "Fletcher.FletcherBoardBow_Back", ["Fletcher.HockeyBow"] = "Fletcher.FletcherHockeyBow_Back", ["Fletcher.TapedRecurveBow"] = "Fletcher.FletcherTapedRecurve_Back", ["Fletcher.CompoundBow"] = "Fletcher.FletcherCompound_Back",
+                   ["Fletcher.RecurveBow"] = "Fletcher.FletcherRecurve_Back", ["Fletcher.CompoundBow"] = "Fletcher.FletcherCompound_Back",
                    ["Fletcher.HandCrossbow"] = "Fletcher.FletcherHandCrossbow_Back", ["Fletcher.LeverCrossbow"] = "Fletcher.FletcherLeverCrossbow_Back",
                    ["Fletcher.CrankCrossbow"] = "Fletcher.FletcherCrankCrossbow_Back" }
 -- over a worn bag (vanilla's "Rifle On Back with Bag" turns a rifle across the pack): bows have a copy
 -- turned back upright and set out onto the pack (bows.py BACK_BAG_BOW); crossbows look right as they are
 F.BACK_BAG_SPRITES = { ["Fletcher.SimpleBow"] = "Fletcher.FletcherBow_BackBag", ["Fletcher.Longbow"] = "Fletcher.FletcherLongbow_BackBag",
-                       ["Fletcher.RecurveBow"] = "Fletcher.FletcherRecurve_BackBag", ["Fletcher.PVCBow"] = "Fletcher.FletcherPVCBow_BackBag", ["Fletcher.BoardBow"] = "Fletcher.FletcherBoardBow_BackBag", ["Fletcher.HockeyBow"] = "Fletcher.FletcherHockeyBow_BackBag", ["Fletcher.TapedRecurveBow"] = "Fletcher.FletcherTapedRecurve_BackBag", ["Fletcher.CompoundBow"] = "Fletcher.FletcherCompound_BackBag" }
+                       ["Fletcher.RecurveBow"] = "Fletcher.FletcherRecurve_BackBag", ["Fletcher.CompoundBow"] = "Fletcher.FletcherCompound_BackBag" }
 F.HELD_SPRITE = "Fletcher.FletcherEmpty"
 
 --- Bring a character's launchers' WeaponSprites in line: on the back, the back model; a bow in the
