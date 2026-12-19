@@ -1,9 +1,10 @@
-name=Fletcher: ViewPoint Bridge
-id=FletcherViewpoint
-description=Optional, for ViewPoint players (first/third-person view). With it, Fletcher aims where ViewPoint's camera looks, up and down too. Install: enable this mod (it needs ZombieBuddy, Viewpoint and Fletcher). On the next launch ZombieBuddy asks to load its Java file: set it to Yes, tick Save decisions to disk, OK ('unsigned' is expected). After a Fletcher update that changes it, approve it again. It reads ViewPoint's camera and reticle, and with a Fletcher bow or crossbow in ViewPoint's view lets the controller's right trigger shove (when not aiming) and lets Archery, not Aiming, steady ViewPoint's reticle. It changes nothing in ViewPoint.
-require=\ZombieBuddy,\Viewpoint,\Fletcher
+name=[KentuckyExpress] Archery - Viewpoint compatibility
+id=t3ArcheryViewpoint
+author=t3qquq
+description=Optional, for Viewpoint players (first/third-person view). With it, bows and crossbows aim where Viewpoint's camera looks, up and down too. Needs ZombieBuddy, Viewpoint and [KentuckyExpress] Archery. On the next launch ZombieBuddy asks to load its Java file: set it to Yes, tick Save decisions to disk, OK ('unsigned' is expected).
+require=\ZombieBuddy,\Viewpoint,\t3Archery
 versionMin=42.21
 javaJarFile=media/java/client/FletcherViewpoint.jar
 javaPkgName=fletchervp
 icon=icon.png
-modversion=0.13.0
+modversion=0.1.0
