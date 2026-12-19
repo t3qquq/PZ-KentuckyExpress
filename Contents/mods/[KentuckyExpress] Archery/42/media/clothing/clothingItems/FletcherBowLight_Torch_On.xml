@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<clothingItem>
+	<m_MaleModel>media\models_X\Skinned\FletcherBowLight_Torch.x</m_MaleModel>
+	<m_FemaleModel>media\models_X\Skinned\FletcherBowLight_Torch.x</m_FemaleModel>
+	<m_GUID>b746a676-bac1-490c-bfff-38b7ad222dd6</m_GUID>
+	<m_Static>false</m_Static>
+	<m_AllowRandomHue>false</m_AllowRandomHue>
+	<m_AllowRandomTint>false</m_AllowRandomTint>
+	<m_AttachBone></m_AttachBone>
+	<textureChoices>FletcherBowLight_Torch_On</textureChoices>
+</clothingItem>

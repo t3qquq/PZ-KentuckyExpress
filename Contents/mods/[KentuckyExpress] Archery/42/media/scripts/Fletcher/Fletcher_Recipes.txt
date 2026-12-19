@@ -1,0 +1,1258 @@
+/*
+    Fletcher recipes: bows (Simple, Longbow, Recurve; the Compound bow is found, not made) and
+    arrows (the head decides the type: fire-hardened tip, stone, nail, broadhead; Carbon arrows
+    are found, in boxes). Crossbows: a carved stock with a wooden (Hand) or steel (Lever) prod; the
+    Crank Crossbow is found. Bolts like arrows: fire-hardened, iron (nail) or broadhead tips;
+    Aluminum bolts are found, in boxes.
+    Carving gates and trains the carving steps (like vanilla's spears), FlintKnapping the stone heads,
+    Archery the bowyer and fletcher steps.
+    Recipes with NeedToBeLearn + AutoLearnAny = Skill:N are taught early by a recipe magazine
+    (Fletcher_Magazines.txt) down to their lower SkillRequired floor, or learned on reaching level N
+    (the game checks on level-up and on world load, so characters already past N keep them).
+*/
+module Fletcher
+{
+    imports { Base }
+
+    craftRecipe FL_CarveBowStave
+    {
+        time = 400,
+        Tags = InHandCraft,
+        timedAction = SharpenStakeWood,
+        SkillRequired = Carving:2,
+        xpAward = Carving:10,
+        category = Archery,
+        inputs
+        {
+            item 1 tags[base:longstick] flags[Prop2],
+            item 1 tags[base:sharpknife] mode:keep flags[Prop1;IsNotDull;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Fletcher.BowStave,
+        }
+    }
+
+    craftRecipe FL_CarveArrowShafts
+    {
+        time = 200,
+        Tags = InHandCraft,
+        timedAction = SharpenStakeWood,
+        SkillRequired = Carving:1,
+        xpAward = Carving:4,
+        category = Archery,
+        inputs
+        {
+            item 1 [Base.TreeBranch2] flags[Prop2],
+            item 1 tags[base:sharpknife] mode:keep flags[Prop1;IsNotDull;MayDegradeLight],
+        }
+        outputs
+        {
+            item 4 Fletcher.ArrowShaft,
+        }
+    }
+
+    craftRecipe FL_TwistBowstringTwine
+    {
+        time = 150,
+        Tags = InHandCraft,
+        xpAward = Archery:2,
+        category = Archery,
+        inputs
+        {
+            item 5 tags[base:twine],
+        }
+        outputs
+        {
+            item 1 Fletcher.Bowstring,
+        }
+    }
+
+    craftRecipe FL_TwistBowstringSinew
+    {
+        time = 200,
+        Tags = InHandCraft,
+        xpAward = Archery:3,
+        category = Archery,
+        inputs
+        {
+            item 2 [Base.AnimalSinew],
+        }
+        outputs
+        {
+            item 1 Fletcher.Bowstring,
+        }
+    }
+
+    craftRecipe FL_CutBowstringLeather
+    {
+        time = 150,
+        Tags = InHandCraft,
+        xpAward = Archery:2,
+        category = Archery,
+        inputs
+        {
+            item 2 [Base.LeatherStrips],
+            item 1 tags[base:sharpknife] mode:keep flags[IsNotDull;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Fletcher.Bowstring,
+        }
+    }
+
+    /* No Archery needed: the starter bow is how a new archer gets started (Archery XP comes from shooting) */
+    craftRecipe FL_StringBow
+    {
+        time = 200,
+        Tags = InHandCraft,
+        xpAward = Archery:10,
+        category = Archery,
+        OnCreate = Fletcher.OnCreate.markWood,
+        inputs
+        {
+            item 1 [Fletcher.BowStave;Fletcher.BowStaveSeasoned] flags[Prop2],
+            item 1 [Fletcher.Bowstring],
+        }
+        outputs
+        {
+            item 1 Fletcher.SimpleBow,
+        }
+    }
+
+    craftRecipe FL_MakeFletching
+    {
+        time = 80,
+        Tags = InHandCraft,
+        xpAward = Archery:1,
+        category = Archery,
+        inputs
+        {
+            item 3 tags[base:feather],
+        }
+        outputs
+        {
+            item 2 Fletcher.Fletching,
+        }
+    }
+
+    craftRecipe FL_KnapArrowheads
+    {
+        time = 230,
+        Tags = AnySurfaceCraft,
+        timedAction = HammerStoneStanding,
+        SkillRequired = FlintKnapping:1,
+        xpAward = FlintKnapping:6,
+        category = Archery,
+        inputs
+        {
+            item 1 [Base.FlintNodule] flags[Prop2],
+            item 1 tags[base:hammerstone;base:mallet;base:knappingtool] mode:keep flags[Prop1;MayDegradeLight],
+        }
+        outputs
+        {
+            item 3 Fletcher.ArrowheadStone,
+        }
+    }
+
+    craftRecipe FL_FileNailArrowheads
+    {
+        time = 150,
+        Tags = AnySurfaceCraft,
+        xpAward = Archery:2,
+        category = Archery,
+        inputs
+        {
+            item 3 [Base.Nails],
+            item 1 tags[base:file;base:smallfiles] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:hammer] mode:keep flags[MayDegradeLight],
+        }
+        outputs
+        {
+            item 3 Fletcher.ArrowheadNail,
+        }
+    }
+
+    craftRecipe FL_FletchArrow
+    {
+        time = 80,
+        Tags = InHandCraft,
+        xpAward = Archery:1,
+        category = Archery,
+        OnCreate = Fletcher.OnCreate.fletchArrow,
+        inputs
+        {
+            item 1 [Fletcher.ArrowShaft],
+            item 1 tags[fletcher:fletching],
+            item 1 tags[base:sharpknife] mode:keep flags[IsNotDull;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Fletcher.WoodenArrow,
+        }
+    }
+
+    craftRecipe FL_MakeArcheryTarget
+    {
+        time = 300,
+        Tags = AnySurfaceCraft,
+        category = Archery,
+        inputs
+        {
+            item 8 [Base.HayTuft;Base.GrassTuft],
+            item 1 [Base.BurlapPiece;Base.Sheet;Base.EmptySandbag],
+            item 2 tags[base:twine],
+        }
+        outputs
+        {
+            item 1 Fletcher.ArcheryTarget,
+        }
+    }
+
+    craftRecipe FL_MakeClubBoard
+    {
+        time = 300,
+        Tags = AnySurfaceCraft,
+        category = Archery,
+        SkillRequired = Woodwork:1,
+        xpAward = Woodwork:5,
+        inputs
+        {
+            item 3 [Base.Plank],
+            item 4 [Base.Nails],
+            item 1 tags[base:hammer] mode:keep flags[MayDegradeLight],
+            item 1 [Base.Charcoal;Base.Crayons;Base.MarkerBlack;Base.Pen;Base.BluePen;Base.RedPen;Base.Pencil] mode:keep,
+        }
+        outputs
+        {
+            item 1 Fletcher.ClubBoard,
+        }
+    }
+
+    craftRecipe FL_MakeFireArrow
+    {
+        time = 100,
+        Tags = InHandCraft,
+        xpAward = Archery:2,
+        category = Archery,
+        OnCreate = Fletcher.OnCreate.fletchArrow,
+        inputs
+        {
+            item 1 [Fletcher.WoodenArrow;Fletcher.StoneArrow;Fletcher.BoneArrow;Fletcher.NailArrow],
+            item 1 [Base.RippedSheets;Base.RippedSheetsDirty;Base.DenimStrips;Base.DenimStripsDirty] mode:destroy,
+            item 1 [*],
+            -fluid 0.1 [Petrol;RubbingAlcohol;Vodka;Whiskey;Tequila],
+        }
+        outputs
+        {
+            item 1 Fletcher.FireArrow,
+        }
+    }
+
+    craftRecipe FL_FletchNoiseArrow
+    {
+        time = 120,
+        Tags = InHandCraft,
+        xpAward = Archery:2,
+        category = Archery,
+        OnCreate = Fletcher.OnCreate.fletchArrow,
+        inputs
+        {
+            item 1 [Fletcher.ArrowShaft],
+            item 1 tags[fletcher:fletching],
+            item 1 [Base.TinCanEmpty;Base.PopEmpty;Base.Pop2Empty;Base.Pop3Empty;Base.BeerCanEmpty],
+            item 3 [Base.Nails],
+            item 1 tags[base:twine],
+        }
+        outputs
+        {
+            item 1 Fletcher.NoiseArrow,
+        }
+    }
+
+    /* #59: flare arrows. A box of sparklers packed in a paper tube makes two; or magnesium shavings */
+    craftRecipe FL_MakeFlareArrowSparklers
+    {
+        time = 120,
+        Tags = InHandCraft,
+        xpAward = Archery:2,
+        category = Archery,
+        OnCreate = Fletcher.OnCreate.fletchArrow,
+        inputs
+        {
+            item 2 [Fletcher.WoodenArrow;Fletcher.StoneArrow;Fletcher.NailArrow;Fletcher.BoneArrow],
+            item 1 [Base.Sparklers],
+            item 1 [Base.DuctTape],
+        }
+        outputs
+        {
+            item 2 Fletcher.FlareArrow,
+        }
+    }
+
+    craftRecipe FL_MakeFlareArrowMagnesium
+    {
+        time = 120,
+        Tags = InHandCraft,
+        xpAward = Archery:2,
+        category = Archery,
+        OnCreate = Fletcher.OnCreate.fletchArrow,
+        inputs
+        {
+            item 1 [Fletcher.WoodenArrow;Fletcher.StoneArrow;Fletcher.NailArrow;Fletcher.BoneArrow],
+            item 2 [Base.MagnesiumShavings],
+            item 1 [Base.SheetPaper2],
+            item 1 [Base.DuctTape],
+        }
+        outputs
+        {
+            item 1 Fletcher.FlareArrow,
+        }
+    }
+
+    /* 0.7: the bowfishing arrow: a barb filed from nails, fishing line tied on behind it */
+    craftRecipe FL_MakeFishingArrow
+    {
+        time = 150,
+        Tags = InHandCraft,
+        SkillRequired = Fishing:1,
+        xpAward = Archery:2;Fishing:2,
+        category = Archery,
+        OnCreate = Fletcher.OnCreate.fletchArrow,
+        inputs
+        {
+            item 1 [Fletcher.ArrowShaft],
+            item 1 tags[fletcher:fletching],
+            item 2 [Base.Nails],
+            item 2 tags[base:fishingline],
+        }
+        outputs
+        {
+            item 1 Fletcher.FishingArrow,
+        }
+    }
+
+    craftRecipe FL_FletchArrowStone
+    {
+        time = 100,
+        Tags = InHandCraft,
+        xpAward = Archery:2,
+        category = Archery,
+        OnCreate = Fletcher.OnCreate.fletchArrow,
+        inputs
+        {
+            item 1 [Fletcher.ArrowShaft],
+            item 1 tags[fletcher:fletching],
+            item 1 [Fletcher.ArrowheadStone],
+            item 1 tags[base:twine],
+        }
+        outputs
+        {
+            item 1 Fletcher.StoneArrow,
+        }
+    }
+
+    /* hunting materials: bone points from butchering (vanilla SmallAnimalBone, or a SharpBoneFragment
+       from its Sharpen Bone recipe), carved like vanilla's bone crafts */
+    craftRecipe FL_CarveBoneArrowheads
+    {
+        time = 200,
+        Tags = AnySurfaceCraft,
+        timedAction = SharpenStakeBone,
+        SkillRequired = Carving:2,
+        xpAward = Carving:6,
+        category = Archery,
+        inputs
+        {
+            item 1 [Base.SmallAnimalBone;Base.SharpBoneFragment] flags[Prop2],
+            item 1 tags[base:sharpknife] mode:keep flags[Prop1;IsNotDull;MayDegradeLight],
+            item 1 tags[base:whetstone;base:file] mode:keep flags[MayDegradeLight],
+        }
+        outputs
+        {
+            item 2 Fletcher.ArrowheadBone,
+        }
+    }
+
+    /* a deer's (or cow's, pig's...) bones: sawn into blanks first, so more heads per bone */
+    craftRecipe FL_SawBoneArrowheads
+    {
+        time = 300,
+        Tags = AnySurfaceCraft,
+        timedAction = SawSmallItemMetal,
+        SkillRequired = Carving:2,
+        xpAward = Carving:10,
+        category = Archery,
+        inputs
+        {
+            item 1 [Base.AnimalBone;Base.LargeAnimalBone] flags[Prop2],
+            item 1 tags[base:saw;base:smallsaw;base:crudesaw] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:sharpknife] mode:keep flags[IsNotDull;MayDegradeLight],
+            item 1 tags[base:whetstone;base:file] mode:keep flags[MayDegradeLight],
+        }
+        outputs
+        {
+            item 4 Fletcher.ArrowheadBone,
+        }
+    }
+
+    craftRecipe FL_FletchArrowBone
+    {
+        time = 100,
+        Tags = InHandCraft,
+        xpAward = Archery:2,
+        category = Archery,
+        OnCreate = Fletcher.OnCreate.fletchArrow,
+        inputs
+        {
+            item 1 [Fletcher.ArrowShaft],
+            item 1 tags[fletcher:fletching],
+            item 1 [Fletcher.ArrowheadBone],
+            item 1 [Base.Twine;Base.AnimalSinew],
+        }
+        outputs
+        {
+            item 1 Fletcher.BoneArrow,
+        }
+    }
+
+    /* hide glue: a small or medium raw hide, cut up into a pot of water; cook it (stove / campfire),
+       then pour it off as vanilla Glue */
+    craftRecipe FL_PrepareHideGlue
+    {
+        time = 150,
+        Tags = AnySurfaceCraft,
+        category = Archery,
+        inputs
+        {
+            item 1 tags[base:leatherfullsmall;base:leatherfullmedium],
+            item 1 tags[base:sharpknife] mode:keep flags[IsNotDull;MayDegradeLight],
+            item 1 [Base.Pot],
+            -fluid 1.0 [Water;TaintedWater],
+        }
+        outputs
+        {
+            item 1 Fletcher.HideGluePot,
+        }
+    }
+
+    craftRecipe FL_PourHideGlue
+    {
+        time = 60,
+        Tags = AnySurfaceCraft,
+        category = Archery,
+        inputs
+        {
+            item 1 [Fletcher.HideGluePotCooked],
+        }
+        outputs
+        {
+            item 1 Base.Glue,
+            item 1 Base.Pot,
+        }
+    }
+
+    craftRecipe FL_FletchArrowNail
+    {
+        time = 100,
+        Tags = InHandCraft,
+        xpAward = Archery:2,
+        category = Archery,
+        OnCreate = Fletcher.OnCreate.fletchArrow,
+        inputs
+        {
+            item 1 [Fletcher.ArrowShaft],
+            item 1 tags[fletcher:fletching],
+            item 1 [Fletcher.ArrowheadNail],
+        }
+        outputs
+        {
+            item 1 Fletcher.NailArrow,
+        }
+    }
+
+    craftRecipe FL_CutBroadheads
+    {
+        time = 250,
+        Tags = AnySurfaceCraft,
+        NeedToBeLearn = true,
+        AutoLearnAny = Archery:2,
+        xpAward = Archery:3,
+        category = Archery,
+        inputs
+        {
+            item 1 [Base.ScrapMetal;Base.SmallSheetMetal],
+            item 1 tags[base:metalsaw;base:sheetmetalsnips;base:smallsaw;base:lightmetalsnips] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:file;base:smallfiles] mode:keep flags[MayDegradeLight],
+        }
+        outputs
+        {
+            item 2 Fletcher.ArrowheadBroadhead,
+        }
+    }
+
+    craftRecipe FL_FletchArrowBroadhead
+    {
+        time = 110,
+        Tags = InHandCraft,
+        NeedToBeLearn = true,
+        AutoLearnAny = Archery:2,
+        xpAward = Archery:3,
+        category = Archery,
+        OnCreate = Fletcher.OnCreate.fletchArrow,
+        inputs
+        {
+            item 1 [Fletcher.ArrowShaft],
+            item 1 tags[fletcher:fletching],
+            item 1 [Fletcher.ArrowheadBroadhead],
+            item 1 tags[base:twine],
+        }
+        outputs
+        {
+            item 1 Fletcher.BroadheadArrow,
+        }
+    }
+
+    craftRecipe FL_OpenCarbonArrows
+    {
+        time = 30,
+        Tags = InHandCraft,
+        category = Archery,
+        inputs
+        {
+            item 1 [Fletcher.CarbonArrowBox],
+        }
+        outputs
+        {
+            item 6 Fletcher.CarbonArrow,
+        }
+    }
+
+    /* Longbow: a long stave split from a log and shaped (Carving 4), strung at Archery 3 */
+    craftRecipe FL_CarveLongbowStave
+    {
+        time = 800,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        timedAction = SharpenStakeWood,
+        SkillRequired = Carving:2,
+        NeedToBeLearn = true,
+        AutoLearnAny = Carving:4,
+        xpAward = Carving:15,
+        category = Archery,
+        inputs
+        {
+            item 1 tags[base:log] flags[Prop2],
+            item 1 tags[base:choptree] mode:keep flags[IsNotDull;MayDegradeLight],
+            item 1 tags[base:sharpknife] mode:keep flags[Prop1;IsNotDull;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Fletcher.LongbowStave,
+        }
+    }
+
+    craftRecipe FL_StringLongbow
+    {
+        time = 250,
+        Tags = InHandCraft,
+        SkillRequired = Archery:1,
+        NeedToBeLearn = true,
+        AutoLearnAny = Archery:3,
+        xpAward = Archery:15,
+        category = Archery,
+        OnCreate = Fletcher.OnCreate.markWood,
+        inputs
+        {
+            item 1 [Fletcher.LongbowStave;Fletcher.LongbowStaveSeasoned] flags[Prop2],
+            item 1 [Fletcher.Bowstring],
+        }
+        outputs
+        {
+            item 1 Fletcher.Longbow,
+        }
+    }
+
+    /* Recurve: a stave backed with sinew and glue, tips bent back (Carving 6), strung at Archery 5 */
+    craftRecipe FL_LaminateRecurveLimbs
+    {
+        time = 900,
+        Tags = AnySurfaceCraft,
+        timedAction = SharpenStakeWood,
+        SkillRequired = Carving:4,
+        NeedToBeLearn = true,
+        AutoLearnAny = Carving:6,
+        xpAward = Carving:20,
+        category = Archery,
+        OnCreate = Fletcher.OnCreate.markWood,
+        inputs
+        {
+            item 1 [Fletcher.BowStave;Fletcher.BowStaveSeasoned] flags[Prop2],
+            item 2 [Base.AnimalSinew],
+            item 1 tags[base:glue],
+            item 1 tags[base:sharpknife] mode:keep flags[Prop1;IsNotDull;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Fletcher.RecurveLimbs,
+        }
+    }
+
+    craftRecipe FL_StringRecurve
+    {
+        time = 250,
+        Tags = InHandCraft,
+        SkillRequired = Archery:3,
+        NeedToBeLearn = true,
+        AutoLearnAny = Archery:5,
+        xpAward = Archery:20,
+        category = Archery,
+        OnCreate = Fletcher.OnCreate.markWood,
+        inputs
+        {
+            item 1 [Fletcher.RecurveLimbs] flags[Prop2],
+            item 1 [Fletcher.Bowstring],
+        }
+        outputs
+        {
+            item 1 Fletcher.RecurveBow,
+        }
+    }
+
+    /* Crossbows */
+    craftRecipe FL_CarveCrossbowStock
+    {
+        time = 600,
+        Tags = AnySurfaceCraft,
+        timedAction = SharpenStakeWood,
+        SkillRequired = Carving:1,
+        NeedToBeLearn = true,
+        AutoLearnAny = Carving:3,
+        xpAward = Carving:12,
+        category = Archery,
+        inputs
+        {
+            item 1 [Base.Plank] flags[Prop2],
+            item 1 tags[base:saw;base:smallsaw] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:sharpknife] mode:keep flags[Prop1;IsNotDull;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Fletcher.CrossbowStock,
+        }
+    }
+
+    craftRecipe FL_AssembleHandCrossbow
+    {
+        time = 300,
+        Tags = AnySurfaceCraft,
+        NeedToBeLearn = true,
+        AutoLearnAny = Archery:2,
+        xpAward = Archery:15,
+        category = Archery,
+        OnCreate = Fletcher.OnCreate.markWood,
+        inputs
+        {
+            item 1 [Fletcher.CrossbowStock],
+            item 1 [Fletcher.BowStave;Fletcher.BowStaveSeasoned],
+            item 1 [Fletcher.Bowstring],
+            item 2 [Base.Nails],
+            item 1 tags[base:hammer] mode:keep flags[MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Fletcher.HandCrossbow,
+        }
+    }
+
+    craftRecipe FL_ShapeSteelProd
+    {
+        time = 500,
+        Tags = AnySurfaceCraft,
+        SkillRequired = MetalWelding:1,
+        NeedToBeLearn = true,
+        AutoLearnAny = MetalWelding:2,
+        xpAward = MetalWelding:10,
+        category = Archery,
+        inputs
+        {
+            item 1 [Base.SheetMetal],
+            item 1 tags[base:hammer] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:file;base:smallfiles] mode:keep flags[MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Fletcher.SteelProd,
+        }
+    }
+
+    craftRecipe FL_MakeCockingLever
+    {
+        time = 300,
+        Tags = AnySurfaceCraft,
+        NeedToBeLearn = true,
+        AutoLearnAny = MetalWelding:1,
+        xpAward = MetalWelding:5,
+        category = Archery,
+        inputs
+        {
+            item 2 [Base.ScrapMetal],
+            item 2 [Base.Nails],
+            item 1 tags[base:hammer] mode:keep flags[MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Fletcher.CockingLever,
+        }
+    }
+
+    craftRecipe FL_AssembleLeverCrossbow
+    {
+        OnCreate = Fletcher.OnCreate.markWood,
+        time = 400,
+        Tags = AnySurfaceCraft,
+        SkillRequired = Archery:2,
+        NeedToBeLearn = true,
+        AutoLearnAny = Archery:4,
+        xpAward = Archery:20,
+        category = Archery,
+        inputs
+        {
+            item 1 [Fletcher.CrossbowStock],
+            item 1 [Fletcher.SteelProd],
+            item 1 [Fletcher.Bowstring],
+            item 4 [Base.Nails],
+            item 1 tags[base:hammer] mode:keep flags[MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Fletcher.LeverCrossbow,
+        }
+    }
+
+    /* Bolts */
+    craftRecipe FL_FletchBolt
+    {
+        time = 80,
+        Tags = InHandCraft,
+        xpAward = Archery:1,
+        category = Archery,
+        OnCreate = Fletcher.OnCreate.fletchArrow,
+        inputs
+        {
+            item 1 [Fletcher.ArrowShaft],
+            item 1 tags[fletcher:fletching],
+            item 1 tags[base:sharpknife] mode:keep flags[IsNotDull;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Fletcher.WoodenBolt,
+        }
+    }
+
+    craftRecipe FL_FletchBoltIron
+    {
+        time = 100,
+        Tags = InHandCraft,
+        xpAward = Archery:2,
+        category = Archery,
+        OnCreate = Fletcher.OnCreate.fletchArrow,
+        inputs
+        {
+            item 1 [Fletcher.ArrowShaft],
+            item 1 tags[fletcher:fletching],
+            item 1 [Fletcher.ArrowheadNail],
+        }
+        outputs
+        {
+            item 1 Fletcher.IronBolt,
+        }
+    }
+
+    craftRecipe FL_FletchBoltBroadhead
+    {
+        time = 110,
+        Tags = InHandCraft,
+        NeedToBeLearn = true,
+        AutoLearnAny = Archery:2,
+        xpAward = Archery:3,
+        category = Archery,
+        OnCreate = Fletcher.OnCreate.fletchArrow,
+        inputs
+        {
+            item 1 [Fletcher.ArrowShaft],
+            item 1 tags[fletcher:fletching],
+            item 1 [Fletcher.ArrowheadBroadhead],
+            item 1 tags[base:twine],
+        }
+        outputs
+        {
+            item 1 Fletcher.BroadheadBolt,
+        }
+    }
+
+    craftRecipe FL_OpenAluminumBolts
+    {
+        time = 30,
+        Tags = InHandCraft,
+        category = Archery,
+        inputs
+        {
+            item 1 [Fletcher.AluminumBoltBox],
+        }
+        outputs
+        {
+            item 6 Fletcher.AluminumBolt,
+        }
+    }
+
+    /* the Hip Quiver: leather strips sewn into a tube with a belt loop (like vanilla's bandoliers,
+       without the buckle and the training) */
+    craftRecipe FL_SewHipQuiver
+    {
+        timedAction = SewingCloth,
+        time = 300,
+        Tags = AnySurfaceCraft,
+        category = Archery,
+        SkillRequired = Tailoring:1,
+        xpAward = Tailoring:20,
+        inputs
+        {
+            item 1 tags[base:sewingneedle] mode:keep flags[MayDegradeLight],
+            item 4 [Base.LeatherStrips] mode:destroy,
+            item 2 tags[base:heavythread],
+        }
+        outputs
+        {
+            item 1 Fletcher.HipQuiver,
+        }
+    }
+
+    /* the Back Quiver (0.7): a longer, stiffer tube of leather strips over a leather base, with a
+       carry strap (a belt) */
+    craftRecipe FL_SewBackQuiver
+    {
+        timedAction = SewingCloth,
+        time = 500,
+        Tags = AnySurfaceCraft,
+        category = Archery,
+        SkillRequired = Tailoring:2,
+        xpAward = Tailoring:30,
+        inputs
+        {
+            item 1 tags[base:sewingneedle] mode:keep flags[MayDegradeLight],
+            item 8 [Base.LeatherStrips] mode:destroy,
+            item 3 tags[base:heavythread],
+            item 1 tags[base:buckle] mode:destroy,
+        }
+        outputs
+        {
+            item 1 Fletcher.BackQuiver,
+        }
+    }
+
+    /* seasoned wood (Seasoning.lua): green staves laid on the Stave Rack (Fletcher_Bench.txt, a
+       DryingCraftLogic entity like vanilla's grain racks, overlay style Staves); time is in game
+       seconds (86400 = a day) */
+    craftRecipe FL_SeasonBowStave
+    {
+        OnCreate = Fletcher.OnCreate.copyWood,
+        time = 259200,
+        Tags = FletcherStaveRack,
+        category = Archery,
+        overlayStyle = Staves,
+        inputs
+        {
+            item variable[1:20] [Fletcher.BowStave] flags[ItemCount] mode:destroy,
+        }
+        outputs
+        {
+            item variable[1:20] Fletcher.BowStaveSeasoned,
+        }
+    }
+
+    craftRecipe FL_SeasonLongbowStave
+    {
+        OnCreate = Fletcher.OnCreate.copyWood,
+        time = 432000,
+        Tags = FletcherStaveRack,
+        category = Archery,
+        overlayStyle = Staves,
+        inputs
+        {
+            item variable[1:20] [Fletcher.LongbowStave] flags[ItemCount] mode:destroy,
+        }
+        outputs
+        {
+            item variable[1:20] Fletcher.LongbowStaveSeasoned,
+        }
+    }
+
+    /* ---- urban materials (docs/urban_crafting.md, phase 1) ---- */
+
+    craftRecipe FL_CutPlasticVanesCard
+    {
+        time = 60,
+        Tags = InHandCraft,
+        xpAward = Archery:1,
+        category = Archery,
+        inputs
+        {
+            item 1 [Base.CreditCard;Base.CreditCard_Stolen;Base.IDcard;Base.IDcard_Blank;Base.IDcard_Female;Base.IDcard_Male;Base.IDcard_Stolen] flags[Prop2],
+            item 1 tags[base:scissors;base:sharpknife] mode:keep flags[Prop1;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Fletcher.PlasticVanes,
+        }
+    }
+
+    craftRecipe FL_CutPlasticVanesDeck
+    {
+        time = 180,
+        Tags = InHandCraft,
+        xpAward = Archery:2,
+        category = Archery,
+        inputs
+        {
+            item 1 [Base.CardDeck] flags[Prop2],
+            item 1 tags[base:scissors;base:sharpknife] mode:keep flags[Prop1;MayDegradeLight],
+        }
+        outputs
+        {
+            item 8 Fletcher.PlasticVanes,
+        }
+    }
+
+    craftRecipe FL_CutPlasticVanesDisc
+    {
+        time = 80,
+        Tags = InHandCraft,
+        xpAward = Archery:1,
+        category = Archery,
+        inputs
+        {
+            item 1 [Base.Disc_Retail] flags[Prop2],
+            item 1 tags[base:scissors;base:sharpknife] mode:keep flags[Prop1;MayDegradeLight],
+        }
+        outputs
+        {
+            item 2 Fletcher.PlasticVanes,
+        }
+    }
+
+    craftRecipe FL_CutPlasticVanesTray
+    {
+        time = 120,
+        Tags = InHandCraft,
+        xpAward = Archery:1,
+        category = Archery,
+        inputs
+        {
+            item 1 [Base.PlasticTray] flags[Prop2],
+            item 1 tags[base:scissors;base:sharpknife] mode:keep flags[Prop1;MayDegradeLight],
+        }
+        outputs
+        {
+            item 4 Fletcher.PlasticVanes,
+        }
+    }
+
+    craftRecipe FL_FoldTapeVanes
+    {
+        time = 40,
+        Tags = InHandCraft,
+        category = Archery,
+        inputs
+        {
+            item 1 [Base.DuctTape],
+        }
+        outputs
+        {
+            item 2 Fletcher.TapeVanes,
+        }
+    }
+
+    craftRecipe FL_FoldTapeVanesScotch
+    {
+        time = 40,
+        Tags = InHandCraft,
+        category = Archery,
+        inputs
+        {
+            item 1 [Base.Scotchtape],
+        }
+        outputs
+        {
+            item 1 Fletcher.TapeVanes,
+        }
+    }
+
+    craftRecipe FL_RipOpenPillow
+    {
+        time = 80,
+        Tags = InHandCraft,
+        category = Archery,
+        inputs
+        {
+            item 1 tags[base:pillow] flags[Prop2],
+            item 1 tags[base:scissors;base:sharpknife] mode:keep flags[Prop1;MayDegradeLight],
+        }
+        outputs
+        {
+            item 6 Base.ChickenFeather,
+            item 1 Base.RippedSheets,
+        }
+    }
+
+    craftRecipe FL_RipPlankShafts
+    {
+        time = 300,
+        Tags = InHandCraft,
+        SkillRequired = Carving:1,
+        xpAward = Carving:3,
+        category = Archery,
+        inputs
+        {
+            item 1 [Base.Plank] flags[Prop2],
+            item 1 tags[base:saw;base:smallsaw;base:crudesaw] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:sharpknife] mode:keep flags[Prop1;IsNotDull;MayDegradeLight],
+        }
+        outputs
+        {
+            item 8 Fletcher.ArrowShaft,
+        }
+    }
+
+    craftRecipe FL_RipLargePlankShafts
+    {
+        time = 500,
+        Tags = InHandCraft,
+        SkillRequired = Carving:1,
+        xpAward = Carving:5,
+        category = Archery,
+        inputs
+        {
+            item 1 [Base.LargePlank] flags[Prop2],
+            item 1 tags[base:saw;base:smallsaw;base:crudesaw] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:sharpknife] mode:keep flags[Prop1;IsNotDull;MayDegradeLight],
+        }
+        outputs
+        {
+            item 14 Fletcher.ArrowShaft,
+        }
+    }
+
+    craftRecipe FL_CutHandleShafts
+    {
+        time = 160,
+        Tags = InHandCraft,
+        SkillRequired = Carving:1,
+        xpAward = Carving:2,
+        category = Archery,
+        inputs
+        {
+            item 1 [Base.Broom;Base.Mop;Base.LongHandle;Base.Rake;Base.LeafRake] flags[Prop2],
+            item 1 tags[base:saw;base:smallsaw;base:crudesaw] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:sharpknife] mode:keep flags[Prop1;IsNotDull;MayDegradeLight],
+        }
+        outputs
+        {
+            item 3 Fletcher.ArrowShaft,
+        }
+    }
+
+    craftRecipe FL_CutStockShafts
+    {
+        time = 100,
+        Tags = InHandCraft,
+        SkillRequired = Carving:1,
+        xpAward = Carving:1,
+        category = Archery,
+        inputs
+        {
+            item 1 [Base.WoodenStick2;Base.Poolcue] flags[Prop2],
+            item 1 tags[base:sharpknife] mode:keep flags[Prop1;IsNotDull;MayDegradeLight],
+        }
+        outputs
+        {
+            item 2 Fletcher.ArrowShaft,
+        }
+    }
+
+    craftRecipe FL_BraidBowstringFloss
+    {
+        time = 120,
+        Tags = InHandCraft,
+        xpAward = Archery:1,
+        category = Archery,
+        inputs
+        {
+            item 3 [Base.DentalFloss],
+        }
+        outputs
+        {
+            item 1 Fletcher.Bowstring,
+        }
+    }
+
+    craftRecipe FL_UnravelRopeBowstrings
+    {
+        time = 150,
+        Tags = InHandCraft,
+        xpAward = Archery:1,
+        category = Archery,
+        inputs
+        {
+            item 1 [Base.Rope],
+        }
+        outputs
+        {
+            item 2 Fletcher.Bowstring,
+        }
+    }
+
+    craftRecipe FL_TwistBowstringFishingLine
+    {
+        time = 100,
+        Tags = InHandCraft,
+        xpAward = Archery:1,
+        category = Archery,
+        inputs
+        {
+            item 2 tags[base:fishingline],
+        }
+        outputs
+        {
+            item 1 Fletcher.Bowstring,
+        }
+    }
+
+    /* ---- urban bows (docs/urban_crafting.md, phase 2) ---- */
+
+    craftRecipe FL_MakePVCBow
+    {
+        OnCreate = Fletcher.OnCreate.markWood,
+        time = 300,
+        Tags = InHandCraft,
+        xpAward = Archery:3,
+        category = Archery,
+        inputs
+        {
+            item 1 [Base.Pipe] flags[Prop2],
+            item 1 [Fletcher.Bowstring],
+            item 1 [Base.DuctTape],
+            item 1 tags[base:saw;base:smallsaw;base:crudesaw;base:sharpknife] mode:keep flags[Prop1;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Fletcher.PVCBow,
+        }
+    }
+
+    craftRecipe FL_SawBoardBowStave
+    {
+        time = 400,
+        Tags = InHandCraft,
+        SkillRequired = Woodwork:2,
+        xpAward = Woodwork:5,
+        category = Archery,
+        inputs
+        {
+            item 1 [Base.Plank] flags[Prop2],
+            item 1 tags[base:saw;base:smallsaw;base:crudesaw] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:sharpknife] mode:keep flags[Prop1;IsNotDull;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Fletcher.BoardBowStave,
+        }
+    }
+
+    craftRecipe FL_StringBoardBow
+    {
+        OnCreate = Fletcher.OnCreate.markWood,
+        time = 120,
+        Tags = InHandCraft,
+        xpAward = Archery:2,
+        category = Archery,
+        inputs
+        {
+            item 1 [Fletcher.BoardBowStave] flags[Prop2],
+            item 1 [Fletcher.Bowstring],
+        }
+        outputs
+        {
+            item 1 Fletcher.BoardBow,
+        }
+    }
+
+    /* ---- urban bows, phase 3 ---- */
+
+    craftRecipe FL_MakeHockeyBow
+    {
+        OnCreate = Fletcher.OnCreate.markWood,
+        time = 400,
+        Tags = InHandCraft,
+        SkillRequired = Archery:2,
+        xpAward = Archery:5,
+        category = Archery,
+        inputs
+        {
+            item 2 [Base.IceHockeyStick;Base.FieldHockeyStick] flags[Prop2],
+            item 1 [Fletcher.Bowstring],
+            item 2 [Base.DuctTape],
+            item 1 tags[base:saw;base:smallsaw;base:crudesaw] mode:keep flags[MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Fletcher.HockeyBow,
+        }
+    }
+
+    /* Taped recurve: a stave shaped into a recurve and backed with tape instead of sinew (Carving 3; learned
+       from the recurve magazine, or by itself a level before the sinew recurve) */
+    craftRecipe FL_LaminateTapedRecurveLimbs
+    {
+        time = 700,
+        Tags = AnySurfaceCraft,
+        timedAction = SharpenStakeWood,
+        SkillRequired = Carving:3,
+        NeedToBeLearn = true,
+        AutoLearnAny = Carving:5,
+        xpAward = Carving:15,
+        category = Archery,
+        OnCreate = Fletcher.OnCreate.markWood,
+        inputs
+        {
+            item 1 [Fletcher.BowStave;Fletcher.BowStaveSeasoned;Fletcher.BoardBowStave] flags[Prop2],
+            item 3 [Base.DuctTape;Base.FiberglassTape],
+            item 1 tags[base:glue],
+            item 1 tags[base:sharpknife] mode:keep flags[Prop1;IsNotDull;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Fletcher.TapedRecurveLimbs,
+        }
+    }
+
+    craftRecipe FL_StringTapedRecurve
+    {
+        time = 250,
+        Tags = InHandCraft,
+        SkillRequired = Archery:3,
+        NeedToBeLearn = true,
+        AutoLearnAny = Archery:4,
+        xpAward = Archery:15,
+        category = Archery,
+        OnCreate = Fletcher.OnCreate.markWood,
+        inputs
+        {
+            item 1 [Fletcher.TapedRecurveLimbs] flags[Prop2],
+            item 1 [Fletcher.Bowstring],
+        }
+        outputs
+        {
+            item 1 Fletcher.TapedRecurveBow,
+        }
+    }
+}
