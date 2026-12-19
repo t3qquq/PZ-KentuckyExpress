@@ -1,4 +1,4 @@
--- [KentuckyExpress] Archery Fix - hit shapes of this server's animals (client and server)
+-- [KentuckyExpress] Archery - hit shapes of this server's animals (client and server)
 --
 -- Fletcher (id Fletcher, 0.13.0) hits an animal as an upright cylinder at its position: the radius
 -- is its definition's collisionSize, the height comes from F.ANIMAL_TOP, and the top quarter of
@@ -41,10 +41,6 @@
 -- F.projectileDamage's hands Fletcher a height that gives that zone.
 
 local TAG = "[KE-FletcherFix] "
-
-local active = false
-pcall(function() active = getActivatedMods():contains("Fletcher") end)
-if not active then return end
 
 require "Fletcher/Projectile"
 

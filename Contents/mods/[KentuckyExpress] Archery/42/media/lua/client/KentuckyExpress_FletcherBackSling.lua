@@ -1,5 +1,5 @@
 --[[
-    [KentuckyExpress] Archery Fix - a bow slung on / taken off the back (client)
+    [KentuckyExpress] Archery - a bow slung on / taken off the back (client)
 
     Ported from "[B42] Fletcher Archery Fixes" 1.0.4 (Workshop 3838379817, BackEquipFix.lua) so the
     server does not need that mod. The code is the original's; only the log tag changed and it stays
@@ -28,10 +28,6 @@
 ]]
 
 if isServer() then return end
-
-local fletcherOn = false
-pcall(function() fletcherOn = getActivatedMods():contains("Fletcher") end)
-if not fletcherOn then return end
 
 require "TimedActions/ISEquipWeaponAction"
 require "TimedActions/ISAttachItemHotbar"

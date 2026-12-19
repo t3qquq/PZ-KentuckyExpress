@@ -1,4 +1,4 @@
--- [KentuckyExpress] Archery Fix - arrow speed sandbox option (client and server)
+-- [KentuckyExpress] Archery - arrow speed sandbox option (client and server)
 --
 -- Fletcher (id Fletcher, 0.13.0) flies every arrow at F.PROJ.speed: 40 tiles a second from a bow,
 -- 50 from a crossbow, with no option. It is read in two places only, both as F.PROJ.speed[kind]:
@@ -13,10 +13,6 @@
 -- part-draw lob still scale from this speed. Fletcher is optional: without it this file does nothing.
 
 local TAG = "[KE-FletcherFix] "
-
-local active = false
-pcall(function() active = getActivatedMods():contains("Fletcher") end)
-if not active then return end
 
 require "Fletcher/Projectile"
 

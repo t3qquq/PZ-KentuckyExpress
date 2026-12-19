@@ -21,5 +21,9 @@
     "Sandbox_Fletcher_BombArrowDamage": "Bomb Arrows: Blast Power",
     "Sandbox_Fletcher_BombArrowDamage_tooltip": "Multiplies every bomb arrow's blast damage (Blasting, Shrapnel, Concussion and Sticky): 1 is normal (a pipe bomb is about 1.5), 0 harmless.",
     "Sandbox_Fletcher_XPBonuses": "Archery XP Bonuses",
-    "Sandbox_Fletcher_XPBonuses_tooltip": "Harder shots earn more Archery XP (long shots, lobs, headshots, moving targets, a quick release...), and bomb and fire arrows earn a share of a kill for each zombie they kill, up to a limit. Easy shots pay less as Archery rises, and so do repeated hits on the same zombie. Off: every hit pays the same, as before 0.12."
+    "Sandbox_Fletcher_XPBonuses_tooltip": "Harder shots earn more Archery XP (long shots, lobs, headshots, moving targets, a quick release...), and bomb and fire arrows earn a share of a kill for each zombie they kill, up to a limit. Easy shots pay less as Archery rises, and so do repeated hits on the same zombie. Off: every hit pays the same, as before 0.12.",
+    "Sandbox_KEFletcher_ArrowSpeed": "Arrow speed multiplier",
+    "Sandbox_KEFletcher_ArrowSpeed_tooltip": "Multiplies how fast arrows and bolts fly. At 1 a bow shoots at 40 tiles a second and a crossbow at 50. Higher: faster and flatter, easier on moving targets. Lower: the arrow drops sooner and falls short. Only with \"Arrows Fly\" on.",
+    "Sandbox_KEFletcher_AnimalDamage": "Arrow damage to animals",
+    "Sandbox_KEFletcher_AnimalDamage_tooltip": "Multiplies the damage an arrow or bolt does to an animal. Arrow damage is made for zombies, so at 1 one or two hits kill most animals. At 0.13 a skilled archer with a longbow and broadheads needs about 3 to 4 hits on a wolf or a deer, 6 to 7 on a feral boar and about 10 on a bull moose. A hit on the head, neck or chest does double damage, and a hit from the side or behind one and a half times. Bears keep their own health and are not affected. Zombies and players are not affected."
 }

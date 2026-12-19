@@ -1,7 +1,0 @@
-id=t3ArcheryFix
-name=[KentuckyExpress] Archery Fix
-author=t3qquq
-description=Kentucky Express multiplayer fixes for Fletcher: Archery Overhaul (Workshop 3813857786): flying arrows hurt animals on a server, arrows nock with a fast-reload belt and no ammo strap, one bow at a time when slinging it on the back, and a sandbox option for arrow speed.
-modversion=0.1.0
-versionMin=42.20.0
-require=\Fletcher

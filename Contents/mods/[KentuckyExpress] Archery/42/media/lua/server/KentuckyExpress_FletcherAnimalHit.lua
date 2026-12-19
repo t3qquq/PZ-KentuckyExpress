@@ -1,4 +1,4 @@
--- [KentuckyExpress] Archery Fix - animal hits (server only)
+-- [KentuckyExpress] Archery - animal hits (server only)
 --
 -- Fletcher (id Fletcher, 0.13.0) with "Arrows Fly" on: in multiplayer the
 -- shooter's client flies the arrow and calls animal:Hit() locally. On a client
@@ -32,13 +32,6 @@
 if not isServer() then return end
 
 local TAG = "[KE-FletcherFix] "
-
-local active = false
-pcall(function() active = getActivatedMods():contains("Fletcher") end)
-if not active then
-    print(TAG .. "Fletcher is not enabled: animal hit patch inactive")
-    return
-end
 
 require "Fletcher/Server"
 
