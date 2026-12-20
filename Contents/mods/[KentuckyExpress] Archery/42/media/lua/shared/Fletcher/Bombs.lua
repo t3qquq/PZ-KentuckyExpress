@@ -203,13 +203,8 @@ local function with(list, last)
     return out
 end
 F.BOMB_DIAGRAMS = {
-    chance = 6 / 21,
+    chance = 1 / 16,
     { name = "BlastingArrow", recipes = BLASTING },
-    { name = "ShrapnelArrow", recipes = with(BLASTING, "FL_MakeShrapnelArrow") },
-    { name = "StickyArrow", recipes = with(BLASTING, "FL_MakeStickyArrow") },
-    { name = "ConcussionArrow", recipes = { "FL_MakePayloadShaft", "FL_MakeImpactFuze", "FL_MakeConcussionArrow" } },
-    { name = "IncendiaryArrow", recipes = { "FL_MakePayloadShaft", "FL_MakeIncendiaryArrow" } },
-    { name = "SmokeArrow", recipes = { "FL_MakeSmokeArrow" } },
 }
 
 --- Make this diagram teach bomb diagram `d` (one of F.BOMB_DIAGRAMS)

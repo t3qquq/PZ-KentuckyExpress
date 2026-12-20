@@ -61,10 +61,6 @@
 		<guid>724b7f4a-3c42-4dcc-9619-b4ccc5772ec8</guid>
 	</files>
 	<files>
-		<path>media/clothing/clothingItems/FletcherNocked_NoiseArrow.xml</path>
-		<guid>9f63a246-8fab-48ad-afb7-5732f318b044</guid>
-	</files>
-	<files>
 		<path>media/clothing/clothingItems/FletcherNocked_FireArrow.xml</path>
 		<guid>3220d9bd-6294-45da-8e9b-a2698e6935a0</guid>
 	</files>
@@ -165,63 +161,7 @@
 		<guid>f091cd9e-ef2a-4a90-b0a1-3ec8c72da839</guid>
 	</files>
 	<files>
-		<path>media/clothing/clothingItems/FletcherNocked_FlareArrow.xml</path>
-		<guid>72b7af23-6e42-42fe-b743-4fd33210b87c</guid>
-	</files>
-	<files>
 		<path>media/clothing/clothingItems/FletcherNocked_BlastingArrow.xml</path>
 		<guid>88b42738-a7f4-47c3-9b4e-d128b13ea2e5</guid>
-	</files>
-	<files>
-		<path>media/clothing/clothingItems/FletcherNocked_IncendiaryArrow.xml</path>
-		<guid>aa979880-9728-469d-844a-1cbde6be53d6</guid>
-	</files>
-	<files>
-		<path>media/clothing/clothingItems/FletcherNocked_SmokeArrow.xml</path>
-		<guid>79bac615-e88a-46ff-ac7b-46ebff15538a</guid>
-	</files>
-	<files>
-		<path>media/clothing/clothingItems/FletcherNocked_IncendiaryArrowLit1.xml</path>
-		<guid>3966db97-4e42-43c5-bb25-f57723ec00f9</guid>
-	</files>
-	<files>
-		<path>media/clothing/clothingItems/FletcherNocked_IncendiaryArrowLit2.xml</path>
-		<guid>79020868-7e1e-4e85-ae22-6b6349bedf2d</guid>
-	</files>
-	<files>
-		<path>media/clothing/clothingItems/FletcherNocked_IncendiaryArrowLit3.xml</path>
-		<guid>4c307d78-a96d-4ccd-a05e-22f199be4ab0</guid>
-	</files>
-	<files>
-		<path>media/clothing/clothingItems/FletcherNocked_SmokeArrowLit1.xml</path>
-		<guid>d7e09b19-6a82-454a-87e9-461551193180</guid>
-	</files>
-	<files>
-		<path>media/clothing/clothingItems/FletcherNocked_SmokeArrowLit2.xml</path>
-		<guid>bf3b2923-fed6-41db-bdd7-8a23dc034773</guid>
-	</files>
-	<files>
-		<path>media/clothing/clothingItems/FletcherNocked_SmokeArrowLit3.xml</path>
-		<guid>790dfa98-958a-4176-8969-49ddd1049f53</guid>
-	</files>
-	<files>
-		<path>media/clothing/clothingItems/FletcherNocked_ShrapnelArrow.xml</path>
-		<guid>d17a3147-3bc9-45bd-89bf-37f68c87314c</guid>
-	</files>
-	<files>
-		<path>media/clothing/clothingItems/FletcherNocked_ConcussionArrow.xml</path>
-		<guid>07fdafea-6246-45e6-8124-b5b08b642f6d</guid>
-	</files>
-	<files>
-		<path>media/clothing/clothingItems/FletcherNocked_StickyArrow.xml</path>
-		<guid>418178e8-92f3-4dad-8a6d-3ba913845a1f</guid>
-	</files>
-	<files>
-		<path>media/clothing/clothingItems/FletcherNocked_MessageArrow.xml</path>
-		<guid>94f5f51f-1966-45b5-9c8d-4e9b40c74e9a</guid>
-	</files>
-	<files>
-		<path>media/clothing/clothingItems/FletcherNocked_RopeArrow.xml</path>
-		<guid>d9caf745-f9a8-413e-a683-756001b62f6b</guid>
 	</files>
 </fileGuidTable>

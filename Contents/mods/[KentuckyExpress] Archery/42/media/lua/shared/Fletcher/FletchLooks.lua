@@ -59,14 +59,6 @@ F.FLETCH_LOOK = {
         ["plastic/blue"] = { icon = "FletcherArrowFishing_plastic_blue", model = "Fletcher.FletcherArrow_FishingArrow_Ground_plastic_blue" },
         ["tape"] = { icon = "FletcherArrowFishing_tape", model = "Fletcher.FletcherArrow_FishingArrow_Ground_tape" },
     },
-    ["Fletcher.FlareArrow"] = {
-        ["plastic/orange"] = { icon = "FletcherArrowFlare_plastic_orange", model = "Fletcher.FletcherArrow_FlareArrow_Ground_plastic_orange" },
-        ["plastic/green"] = { icon = "FletcherArrowFlare_plastic_green", model = "Fletcher.FletcherArrow_FlareArrow_Ground_plastic_green" },
-        ["plastic/yellow"] = { icon = "FletcherArrowFlare_plastic_yellow", model = "Fletcher.FletcherArrow_FlareArrow_Ground_plastic_yellow" },
-        ["plastic/pink"] = { icon = "FletcherArrowFlare_plastic_pink", model = "Fletcher.FletcherArrow_FlareArrow_Ground_plastic_pink" },
-        ["plastic/blue"] = { icon = "FletcherArrowFlare_plastic_blue", model = "Fletcher.FletcherArrow_FlareArrow_Ground_plastic_blue" },
-        ["tape"] = { icon = "FletcherArrowFlare_tape", model = "Fletcher.FletcherArrow_FlareArrow_Ground_tape" },
-    },
     ["Fletcher.FlightArrow"] = {
         ["plastic/orange"] = { icon = "FletcherArrow_plastic_orange", model = "Fletcher.FletcherArrow_StoneArrow_Ground_plastic_orange" },
         ["plastic/green"] = { icon = "FletcherArrow_plastic_green", model = "Fletcher.FletcherArrow_StoneArrow_Ground_plastic_green" },
@@ -154,14 +146,6 @@ F.FLETCH_LOOK = {
         ["plastic/pink"] = { icon = "FletcherArrowNail_plastic_pink", model = "Fletcher.FletcherArrow_NailArrow_Ground_plastic_pink" },
         ["plastic/blue"] = { icon = "FletcherArrowNail_plastic_blue", model = "Fletcher.FletcherArrow_NailArrow_Ground_plastic_blue" },
         ["tape"] = { icon = "FletcherArrowNail_tape", model = "Fletcher.FletcherArrow_NailArrow_Ground_tape" },
-    },
-    ["Fletcher.NoiseArrow"] = {
-        ["plastic/orange"] = { icon = "FletcherArrowNoise_plastic_orange", model = "Fletcher.FletcherArrow_NoiseArrow_Ground_plastic_orange" },
-        ["plastic/green"] = { icon = "FletcherArrowNoise_plastic_green", model = "Fletcher.FletcherArrow_NoiseArrow_Ground_plastic_green" },
-        ["plastic/yellow"] = { icon = "FletcherArrowNoise_plastic_yellow", model = "Fletcher.FletcherArrow_NoiseArrow_Ground_plastic_yellow" },
-        ["plastic/pink"] = { icon = "FletcherArrowNoise_plastic_pink", model = "Fletcher.FletcherArrow_NoiseArrow_Ground_plastic_pink" },
-        ["plastic/blue"] = { icon = "FletcherArrowNoise_plastic_blue", model = "Fletcher.FletcherArrow_NoiseArrow_Ground_plastic_blue" },
-        ["tape"] = { icon = "FletcherArrowNoise_tape", model = "Fletcher.FletcherArrow_NoiseArrow_Ground_tape" },
     },
     ["Fletcher.StoneArrow"] = {
         ["plastic/orange"] = { icon = "FletcherArrowStone_plastic_orange", model = "Fletcher.FletcherArrow_StoneArrow_Ground_plastic_orange" },

@@ -72,43 +72,15 @@ F.ARROW_DEFS = {
     ["Fletcher.BoneArrow"] = { ammo = "fletcher:arrow_bone", rank = 2.5, damage = 1.0, hit = 0, crit = 4, breakage = 0.9 },
     ["Fletcher.NailArrow"] = { ammo = "fletcher:arrow_nail", rank = 3, damage = 1.0, hit = 0, crit = 8, breakage = 0.8 },
     -- special arrows (def.special): never nocked as "the best carried", only when chosen
-    -- a lure: hardly hurts, rattles where it lands (F.arrowNoise)
-    ["Fletcher.NoiseArrow"] = { ammo = "fletcher:arrow_noise", rank = 0, damage = 0.3, hit = 0, crit = -20, breakage = 0.9, special = true,
-                                noise = { radius = 18, volume = 18, pulses = 5, every = 1.2 } },   -- (vanilla noise maker: 17)
     -- lit on release when a lighter / matches are carried (F.lightFire): sets alight what it hits, or the ground
     ["Fletcher.FireArrow"] = { ammo = "fletcher:arrow_fire", rank = 0, damage = 0.8, hit = 0, crit = 0, breakage = 1.0, special = true,
                                fire = { energy = 60 }, streak = "Fletcher.FlightStreakFire" },
-    -- a flare (#59, Flare.lua): struck on release, lights where it lands (or the zombie it's in) red for a minute
-    -- and hisses, drawing zombies near it; never a fire. Spent when it lands.
-    ["Fletcher.FlareArrow"] = { ammo = "fletcher:arrow_flare", rank = 0, damage = 0.6, hit = 0, crit = -10, breakage = 1.0, special = true,
-                                flare = true, glow = true, streak = "Fletcher.FlightStreakFlare", trail = { 1.0, 0.3, 0.2 } },
     -- bomb arrows (0.10, Bombs.lua): a payload that goes off where the arrow ends up (a vanilla IsoTrap: the
     -- game's own blast, fire and smoke), spent when it does. Heavy (def.heavy: speed and range x it). The
     -- blasting arrow's impact fuze arms after F.BOMB.arm tiles of flight; the others are lit like a fire arrow
     -- (def.fire: the same lighting paths) and are duds unlit. def.litVisuals: their own burning look.
     ["Fletcher.BlastingArrow"] = { ammo = "fletcher:arrow_blasting", rank = 0, damage = 0.5, hit = 0, crit = -20, breakage = 1.0, special = true,
                                    heavy = 0.7, bomb = "blast", trail = { 0.55, 0.55, 0.55 } },
-    ["Fletcher.ShrapnelArrow"] = { ammo = "fletcher:arrow_shrapnel", rank = 0, damage = 0.5, hit = 0, crit = -20, breakage = 1.0, special = true,
-                                   heavy = 0.65, bomb = "shrapnel", trail = { 0.55, 0.55, 0.55 } },
-    ["Fletcher.ConcussionArrow"] = { ammo = "fletcher:arrow_concussion", rank = 0, damage = 0.5, hit = 0, crit = -20, breakage = 1.0, special = true,
-                                     heavy = 0.75, bomb = "concussion", trail = { 0.7, 0.7, 0.72 } },
-    -- glued in what it hits (or lying where it lands), it goes off F.BOMB.sticky.fuse seconds later
-    ["Fletcher.StickyArrow"] = { ammo = "fletcher:arrow_sticky", rank = 0, damage = 0.5, hit = 0, crit = -20, breakage = 1.0, special = true,
-                                 heavy = 0.65, bomb = "sticky", trail = { 0.55, 0.55, 0.55 } },
-    ["Fletcher.IncendiaryArrow"] = { ammo = "fletcher:arrow_incendiary", rank = 0, damage = 0.5, hit = 0, crit = -20, breakage = 1.0, special = true,
-                                     heavy = 0.75, bomb = "fire", fire = { energy = 40 }, streak = "Fletcher.FlightStreakFire",
-                                     litVisuals = { "Fletcher.ArrowVisual_IncendiaryArrowLit1", "Fletcher.ArrowVisual_IncendiaryArrowLit2",
-                                                    "Fletcher.ArrowVisual_IncendiaryArrowLit3" } },
-    ["Fletcher.SmokeArrow"] = { ammo = "fletcher:arrow_smoke", rank = 0, damage = 0.6, hit = 0, crit = -10, breakage = 1.0, special = true,
-                                heavy = 0.85, bomb = "smoke", fire = { energy = 40 }, streak = "Fletcher.FlightStreakFire",
-                                litVisuals = { "Fletcher.ArrowVisual_SmokeArrowLit1", "Fletcher.ArrowVisual_SmokeArrowLit2",
-                                               "Fletcher.ArrowVisual_SmokeArrowLit3" } },
-    -- utility arrows (MessageRope.lua): a note tied on, left where it lands (a rubber blunt: barely hurts); a grapple
-    -- and rope that hangs a sheet rope from an upper floor's window (heavy: it flies short)
-    ["Fletcher.MessageArrow"] = { ammo = "fletcher:arrow_message", rank = 0, damage = 0.2, hit = 0, crit = -30, breakage = 0.3, special = true,
-                                  message = true },
-    ["Fletcher.RopeArrow"] = { ammo = "fletcher:arrow_rope", rank = 0, damage = 0.5, hit = -5, crit = -20, breakage = 0.5, special = true,
-                               heavy = 0.7, rope = true },
     -- bowfishing (0.7, Bowfishing.lua): on a line; a weak barbed point against anything on land
     ["Fletcher.FishingArrow"] = { ammo = "fletcher:arrow_fishing", rank = 0, damage = 0.6, hit = 0, crit = -10, breakage = 0.5, special = true,
                                   fishing = true },
@@ -370,7 +342,7 @@ end
 -- noisemaker can't); a critical in the legs always cripples (and is not a kill: F.PROJ.legCrit).
 -- F.CRIPPLE_OVERRIDE in tests.
 F.CRIPPLE = { base = 20, perLevel = 2 }
-F.CRIPPLE_FACTOR = { ["Fletcher.BroadheadArrow"] = 1.5, ["Fletcher.BroadheadBolt"] = 1.5, ["Fletcher.NoiseArrow"] = 0 }
+F.CRIPPLE_FACTOR = { ["Fletcher.BroadheadArrow"] = 1.5, ["Fletcher.BroadheadBolt"] = 1.5 }
 
 --- Percent chance a leg hit cripples
 function F.crippleChance(shooter, arrowType, crit)

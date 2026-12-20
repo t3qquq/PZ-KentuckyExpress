@@ -249,67 +249,6 @@ module Fletcher
         }
     }
 
-    craftRecipe FL_FletchNoiseArrow
-    {
-        time = 120,
-        Tags = InHandCraft,
-        xpAward = Archery:2,
-        category = Archery,
-        OnCreate = Fletcher.OnCreate.fletchArrow,
-        inputs
-        {
-            item 1 [Fletcher.ArrowShaft],
-            item 1 tags[fletcher:fletching],
-            item 1 [Base.TinCanEmpty;Base.PopEmpty;Base.Pop2Empty;Base.Pop3Empty;Base.BeerCanEmpty],
-            item 3 [Base.Nails],
-            item 1 tags[base:twine],
-        }
-        outputs
-        {
-            item 1 Fletcher.NoiseArrow,
-        }
-    }
-
-    /* #59: flare arrows. A box of sparklers packed in a paper tube makes two; or magnesium shavings */
-    craftRecipe FL_MakeFlareArrowSparklers
-    {
-        time = 120,
-        Tags = InHandCraft,
-        xpAward = Archery:2,
-        category = Archery,
-        OnCreate = Fletcher.OnCreate.fletchArrow,
-        inputs
-        {
-            item 2 [Fletcher.WoodenArrow;Fletcher.StoneArrow;Fletcher.NailArrow;Fletcher.BoneArrow],
-            item 1 [Base.Sparklers],
-            item 1 [Base.DuctTape],
-        }
-        outputs
-        {
-            item 2 Fletcher.FlareArrow,
-        }
-    }
-
-    craftRecipe FL_MakeFlareArrowMagnesium
-    {
-        time = 120,
-        Tags = InHandCraft,
-        xpAward = Archery:2,
-        category = Archery,
-        OnCreate = Fletcher.OnCreate.fletchArrow,
-        inputs
-        {
-            item 1 [Fletcher.WoodenArrow;Fletcher.StoneArrow;Fletcher.NailArrow;Fletcher.BoneArrow],
-            item 2 [Base.MagnesiumShavings],
-            item 1 [Base.SheetPaper2],
-            item 1 [Base.DuctTape],
-        }
-        outputs
-        {
-            item 1 Fletcher.FlareArrow,
-        }
-    }
-
     /* 0.7: the bowfishing arrow: a barb filed from nails, fishing line tied on behind it */
     craftRecipe FL_MakeFishingArrow
     {

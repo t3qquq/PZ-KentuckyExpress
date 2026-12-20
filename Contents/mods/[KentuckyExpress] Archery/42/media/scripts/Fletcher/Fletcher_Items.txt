@@ -216,49 +216,6 @@ module Fletcher
         scale = 1.0,
     }
 
-    model FletcherFlightStreakFlare
-    {
-        mesh = WorldItems/FletcherFlightStreak,
-        texture = FletcherFlightStreakFlare,
-        scale = 1.0,
-    }
-
-    /* a flare arrow burning where it landed (#59, FlareLight.lua cycles the frames: bow_models.py head_flare_lit) */
-    model FletcherFlareBurning1
-    {
-        mesh = WorldItems/FletcherFlareBurning1_Ground,
-        texture = FletcherNocked_FlareArrowLit1,
-        scale = 1.0,
-    }
-
-    model FletcherFlareBurning2
-    {
-        mesh = WorldItems/FletcherFlareBurning2_Ground,
-        texture = FletcherNocked_FlareArrowLit2,
-        scale = 1.0,
-    }
-
-    model FletcherFlareBurning3
-    {
-        mesh = WorldItems/FletcherFlareBurning3_Ground,
-        texture = FletcherNocked_FlareArrowLit3,
-        scale = 1.0,
-    }
-
-    model FletcherArrow_NoiseArrow_Ground
-    {
-        mesh = WorldItems/FletcherArrow_NoiseArrow_Ground,
-        texture = FletcherNocked_NoiseArrow,
-        scale = 1.0,
-    }
-
-    model FletcherArrow_FlareArrow_Ground
-    {
-        mesh = WorldItems/FletcherArrow_FlareArrow_Ground,
-        texture = FletcherNocked_FlareArrow,
-        scale = 1.0,
-    }
-
     model FletcherArrow_FishingArrow_Ground
     {
         mesh = WorldItems/FletcherArrow_FishingArrow_Ground,
@@ -626,29 +583,6 @@ module Fletcher
         WorldStaticModel = Fletcher.FletcherArrow_FireArrow_Ground,
         StaticModel = Fletcher.FletcherArrow_FireArrow_Ground,
         Tooltip = Tooltip_Fletcher_FireArrow,
-    }
-
-    item NoiseArrow
-    {
-        DisplayCategory = Ammo,
-        ItemType = base:normal,
-        Weight = 0.09,
-        Icon = FletcherArrowNoise,
-        WorldStaticModel = Fletcher.FletcherArrow_NoiseArrow_Ground,
-        StaticModel = Fletcher.FletcherArrow_NoiseArrow_Ground,
-        Tooltip = Tooltip_Fletcher_NoiseArrow,
-    }
-
-    /* #59: a road-flare tube on the head, struck on release: lights where it lands red for a minute (Flare.lua) */
-    item FlareArrow
-    {
-        DisplayCategory = Ammo,
-        ItemType = base:normal,
-        Weight = 0.08,
-        Icon = FletcherArrowFlare,
-        WorldStaticModel = Fletcher.FletcherArrow_FlareArrow_Ground,
-        StaticModel = Fletcher.FletcherArrow_FlareArrow_Ground,
-        Tooltip = Tooltip_Fletcher_FlareArrow,
     }
 
     /* 0.7: bowfishing (shared/Fletcher/Bowfishing.lua). On its line: shot into water it's reeled back,
@@ -1035,29 +969,6 @@ module Fletcher
         WorldStaticModel = Fletcher.FletcherFlightStreakFire,
     }
 
-    item FlightStreakFlare
-    {
-        hidden = true,
-        Tags = fletcher:internal,
-        DisplayCategory = Ammo,
-        ItemType = base:normal,
-        Weight = 0.0,
-        Icon = FletcherArrowFlare,
-        WorldStaticModel = Fletcher.FletcherFlightStreakFlare,
-    }
-
-    item FlareBurning
-    {
-        hidden = true,
-        Tags = fletcher:internal,
-        DisplayCategory = Ammo,
-        ItemType = base:normal,
-        Weight = 0.0,
-        Icon = FletcherArrowFlare,
-        WorldStaticModel = Fletcher.FletcherFlareBurning1,
-        StaticModel = Fletcher.FletcherFlareBurning1,
-    }
-
     item TracerKeyStone
     {
         hidden = true,
@@ -1089,28 +1000,6 @@ module Fletcher
         Weight = 0.0,
         Icon = FletcherArrowFire,
         AmmoType = fletcher:arrow_fire,
-    }
-
-    item TracerKeyNoise
-    {
-        hidden = true,
-        Tags = fletcher:internal,
-        DisplayCategory = Ammo,
-        ItemType = base:normal,
-        Weight = 0.0,
-        Icon = FletcherArrowNoise,
-        AmmoType = fletcher:arrow_noise,
-    }
-
-    item TracerKeyFlare
-    {
-        hidden = true,
-        Tags = fletcher:internal,
-        DisplayCategory = Ammo,
-        ItemType = base:normal,
-        Weight = 0.0,
-        Icon = FletcherArrowFlare,
-        AmmoType = fletcher:arrow_flare,
     }
 
     item TracerKeyFishing
@@ -1387,30 +1276,6 @@ module Fletcher
         Icon = FletcherArrowFire,
         BodyLocation = fletcher:arrow,
         ClothingItem = FletcherNocked_FireArrowLit3,
-    }
-
-    item ArrowVisual_NoiseArrow
-    {
-        hidden = true,
-        Tags = fletcher:internal,
-        DisplayCategory = Clothing,
-        ItemType = base:clothing,
-        Weight = 0.0,
-        Icon = FletcherArrow,
-        BodyLocation = fletcher:arrow,
-        ClothingItem = FletcherNocked_NoiseArrow,
-    }
-
-    item ArrowVisual_FlareArrow
-    {
-        hidden = true,
-        Tags = fletcher:internal,
-        DisplayCategory = Clothing,
-        ItemType = base:clothing,
-        Weight = 0.0,
-        Icon = FletcherArrow,
-        BodyLocation = fletcher:arrow,
-        ClothingItem = FletcherNocked_FlareArrow,
     }
 
     item ArrowVisual_FishingArrow

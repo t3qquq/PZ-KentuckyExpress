@@ -216,48 +216,6 @@ module Fletcher
         scale = 1.0,
     }
 
-    model FletcherArrow_FlareArrow_Ground_plastic_orange
-    {
-        mesh = WorldItems/FletcherArrow_FlareArrow_Ground,
-        texture = FletcherNocked_FlareArrow_plastic_orange,
-        scale = 1.0,
-    }
-
-    model FletcherArrow_FlareArrow_Ground_plastic_green
-    {
-        mesh = WorldItems/FletcherArrow_FlareArrow_Ground,
-        texture = FletcherNocked_FlareArrow_plastic_green,
-        scale = 1.0,
-    }
-
-    model FletcherArrow_FlareArrow_Ground_plastic_yellow
-    {
-        mesh = WorldItems/FletcherArrow_FlareArrow_Ground,
-        texture = FletcherNocked_FlareArrow_plastic_yellow,
-        scale = 1.0,
-    }
-
-    model FletcherArrow_FlareArrow_Ground_plastic_pink
-    {
-        mesh = WorldItems/FletcherArrow_FlareArrow_Ground,
-        texture = FletcherNocked_FlareArrow_plastic_pink,
-        scale = 1.0,
-    }
-
-    model FletcherArrow_FlareArrow_Ground_plastic_blue
-    {
-        mesh = WorldItems/FletcherArrow_FlareArrow_Ground,
-        texture = FletcherNocked_FlareArrow_plastic_blue,
-        scale = 1.0,
-    }
-
-    model FletcherArrow_FlareArrow_Ground_tape
-    {
-        mesh = WorldItems/FletcherArrow_FlareArrow_Ground,
-        texture = FletcherNocked_FlareArrow_tape,
-        scale = 1.0,
-    }
-
     model FletcherArrow_NailArrow_Ground_plastic_orange
     {
         mesh = WorldItems/FletcherArrow_NailArrow_Ground,
@@ -297,48 +255,6 @@ module Fletcher
     {
         mesh = WorldItems/FletcherArrow_NailArrow_Ground,
         texture = FletcherNocked_NailArrow_tape,
-        scale = 1.0,
-    }
-
-    model FletcherArrow_NoiseArrow_Ground_plastic_orange
-    {
-        mesh = WorldItems/FletcherArrow_NoiseArrow_Ground,
-        texture = FletcherNocked_NoiseArrow_plastic_orange,
-        scale = 1.0,
-    }
-
-    model FletcherArrow_NoiseArrow_Ground_plastic_green
-    {
-        mesh = WorldItems/FletcherArrow_NoiseArrow_Ground,
-        texture = FletcherNocked_NoiseArrow_plastic_green,
-        scale = 1.0,
-    }
-
-    model FletcherArrow_NoiseArrow_Ground_plastic_yellow
-    {
-        mesh = WorldItems/FletcherArrow_NoiseArrow_Ground,
-        texture = FletcherNocked_NoiseArrow_plastic_yellow,
-        scale = 1.0,
-    }
-
-    model FletcherArrow_NoiseArrow_Ground_plastic_pink
-    {
-        mesh = WorldItems/FletcherArrow_NoiseArrow_Ground,
-        texture = FletcherNocked_NoiseArrow_plastic_pink,
-        scale = 1.0,
-    }
-
-    model FletcherArrow_NoiseArrow_Ground_plastic_blue
-    {
-        mesh = WorldItems/FletcherArrow_NoiseArrow_Ground,
-        texture = FletcherNocked_NoiseArrow_plastic_blue,
-        scale = 1.0,
-    }
-
-    model FletcherArrow_NoiseArrow_Ground_tape
-    {
-        mesh = WorldItems/FletcherArrow_NoiseArrow_Ground,
-        texture = FletcherNocked_NoiseArrow_tape,
         scale = 1.0,
     }
 
