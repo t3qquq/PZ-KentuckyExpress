@@ -45,12 +45,7 @@ option Fletcher.BombArrows {
     page = Fletcher, translation = Fletcher_BombArrows,
     type = boolean, default = true,
 }
-/* off: the Incendiary Arrow is a dud (bomb arrows start no fires) */
-option Fletcher.BombArrowFire {
-    page = Fletcher, translation = Fletcher_BombArrowFire,
-    type = boolean, default = true,
-}
-/* x every bomb payload's ExplosionPower (Blasting 60, Shrapnel's nails 30, Concussion 20, Sticky 60; capped at the game's 100) */
+/* x the Blasting Arrow's ExplosionPower (60; capped at the game's 100) */
 option Fletcher.BombArrowDamage {
     page = Fletcher, translation = Fletcher_BombArrowDamage,
     type = double, min = 0.0, max = 1.6, default = 1.0,
