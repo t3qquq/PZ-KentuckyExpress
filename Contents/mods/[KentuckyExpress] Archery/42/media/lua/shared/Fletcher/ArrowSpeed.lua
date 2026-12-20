@@ -1,6 +1,9 @@
 -- [KentuckyExpress] Archery - arrow speed sandbox option (client and server)
 --
--- Fletcher (id Fletcher, 0.13.0) flies every arrow at F.PROJ.speed: 40 tiles a second from a bow,
+-- Kept as a wrapper around the forked Fletcher code (it was the separate Archery Fix mod before the fork):
+-- it replaces functions of Fletcher's after they load, and Fletcher's own files are not edited for it.
+--
+-- Fletcher 0.13.0 flies every arrow at F.PROJ.speed: 40 tiles a second from a bow,
 -- 50 from a crossbow, with no option. It is read in two places only, both as F.PROJ.speed[kind]:
 -- the launch (shared/Fletcher/Projectile.lua, F.newProjectile) and the server's check that a
 -- reported launch is one the bow can make (server/Fletcher/Server.lua, F.serverFlight).
@@ -10,9 +13,9 @@
 -- client and the server always agree and a change by an admin applies to the next arrow.
 -- Gravity is untouched: a faster arrow flies flatter and a lob reaches farther, a slower one drops
 -- sooner (a real change of speed, not only of flight time). A bomb arrow's "heavy" factor and a
--- part-draw lob still scale from this speed. Fletcher is optional: without it this file does nothing.
+-- part-draw lob still scale from this speed.
 
-local TAG = "[KE-FletcherFix] "
+local TAG = "[KE-Archery] "
 
 require "Fletcher/Projectile"
 

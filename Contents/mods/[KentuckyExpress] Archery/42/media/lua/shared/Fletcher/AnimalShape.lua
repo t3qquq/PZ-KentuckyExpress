@@ -1,6 +1,9 @@
 -- [KentuckyExpress] Archery - hit shapes of this server's animals (client and server)
 --
--- Fletcher (id Fletcher, 0.13.0) hits an animal as an upright cylinder at its position: the radius
+-- Kept as a wrapper around the forked Fletcher code (it was the separate Archery Fix mod before the fork):
+-- it replaces functions of Fletcher's after they load, and Fletcher's own files are not edited for it.
+--
+-- Fletcher 0.13.0 hits an animal as an upright cylinder at its position: the radius
 -- is its definition's collisionSize, the height comes from F.ANIMAL_TOP, and the top quarter of
 -- that height is the vital zone (damage x 2). F.ANIMAL_TOP only lists the game's own animals, so
 -- every animal this server adds got the default 0.8 m: on a moose or a bear the whole torso stood
@@ -25,7 +28,7 @@
 -- o for getX, getY and isDead, so each circle goes in as a small stand-in for the animal;
 -- F.stepProjectile's result is handed on with the animal itself as its target. Both are wrapped,
 -- nothing of Fletcher's is replaced. The shooter's client makes the hit and reports it; the server
--- only looks the animal up (KentuckyExpress_FletcherAnimalHit.lua), so nothing changes there.
+-- only looks the animal up (server/Fletcher/AnimalHit.lua), so nothing changes there.
 --
 -- The cursor: the game has no test for "the mouse is on this animal's picture" (an animal is a 3D
 -- model, its outline a shader effect; the context menu goes by the square clicked). F.cursorTarget
@@ -40,7 +43,7 @@
 -- the rest is body, whatever the height. F.stepProjectile's wrapper notes where the hit was and
 -- F.projectileDamage's hands Fletcher a height that gives that zone.
 
-local TAG = "[KE-FletcherFix] "
+local TAG = "[KE-Archery] "
 
 require "Fletcher/Projectile"
 

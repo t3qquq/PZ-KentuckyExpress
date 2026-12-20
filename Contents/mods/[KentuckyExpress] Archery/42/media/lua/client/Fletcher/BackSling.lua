@@ -2,8 +2,9 @@
     [KentuckyExpress] Archery - a bow slung on / taken off the back (client)
 
     Ported from "[B42] Fletcher Archery Fixes" 1.0.4 (Workshop 3838379817, BackEquipFix.lua) so the
-    server does not need that mod. The code is the original's; only the log tag changed and it stays
-    silent when Fletcher is not enabled. The guard field (ISEquipWeaponAction.fafix_backEquip) is kept,
+    server does not need that mod. The code is the original's; only the log tag changed. Kept as a
+    wrapper around the forked Fletcher code (it was in the separate Archery Fix mod before the fork).
+    The guard field (ISEquipWeaponAction.fafix_backEquip) is kept,
     so if that mod is enabled too, whichever loads first installs and the other one stands down.
 
     The bug (Fletcher 0.13.0, any view, single player too):
@@ -33,7 +34,7 @@ require "TimedActions/ISEquipWeaponAction"
 require "TimedActions/ISAttachItemHotbar"
 require "TimedActions/ISUnequipAction"
 
-local TAG = "[KE-FletcherFix] "
+local TAG = "[KE-Archery] "
 local moving = {}            -- character -> { item, at, stowed, drawn }: a bow on its way to / from the back
                              -- (stowed: on the back, the game not done taking it out of the hands yet;
                              --  drawn: off the back, the game not done putting it in the hands yet)

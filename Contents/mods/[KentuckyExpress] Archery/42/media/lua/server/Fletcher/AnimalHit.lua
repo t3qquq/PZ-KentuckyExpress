@@ -1,6 +1,9 @@
 -- [KentuckyExpress] Archery - animal hits (server only)
 --
--- Fletcher (id Fletcher, 0.13.0) with "Arrows Fly" on: in multiplayer the
+-- Kept as a wrapper around the forked Fletcher code (it was the separate Archery Fix mod before the fork):
+-- it replaces functions of Fletcher's after they load, and Fletcher's own files are not edited for it.
+--
+-- Fletcher 0.13.0 with "Arrows Fly" on: in multiplayer the
 -- shooter's client flies the arrow and calls animal:Hit() locally. On a client
 -- IsoAnimal.hitConsequences never lowers health and IsoGameCharacter.Hit sends
 -- no packet, while Fletcher's server only finds the animal for XP and the stuck
@@ -27,11 +30,10 @@
 -- Bears take it through BearMod's own health ledger (BearMod_Behaviour.lua,
 -- BearMod.Health.isFletcherFlight). Tripwire-trap bolts have no shooter on a
 -- server, so they still do not hurt animals.
--- Fletcher is optional: without it this file does nothing.
 
 if not isServer() then return end
 
-local TAG = "[KE-FletcherFix] "
+local TAG = "[KE-Archery] "
 
 require "Fletcher/Server"
 
