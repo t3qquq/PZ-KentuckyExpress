@@ -431,5 +431,8 @@
     "Sandbox_CrossbowUsesArchery": "석궁에 궁술 적용",
     "Sandbox_CrossbowUsesArchery_tooltip": "켜면 석궁이 조준 대신 궁술을 올리고, 명중률과 치명타 확률도 궁술 레벨을 따릅니다. 장전은 그대로 재장전 스킬을 올립니다. 기본값은 꺼짐.",
     "Sandbox_SlingshotUsesAiming": "새총에 조준 적용",
-    "Sandbox_SlingshotUsesAiming_tooltip": "켜면 새총이 궁술 대신 조준을 올리고(총기의 절반), 명중률과 치명타 확률도 조준 레벨을 따릅니다. 장전 속도와 팔 피로는 그대로 궁술을 따릅니다. 기본값은 꺼짐."
+    "Sandbox_SlingshotUsesAiming_tooltip": "켜면 새총이 궁술 대신 조준을 올리고(총기의 절반), 명중률과 치명타 확률도 조준 레벨을 따릅니다. 장전 속도와 팔 피로는 그대로 궁술을 따릅니다. 기본값은 꺼짐.",
+    "Sandbox_KEBattery": "[KentuckyExpress] 배터리 설정",
+    "Sandbox_KEBattery_CapacityMultiplier": "배터리 용량 배율",
+    "Sandbox_KEBattery_CapacityMultiplier_tooltip": "손전등·라디오·무전기 등 배터리로 켜는 물건이 오래 가는 정도. 2면 두 배 오래 갑니다. 차 배터리는 그대로입니다. 서버를 다시 켜야 적용됩니다."
 }

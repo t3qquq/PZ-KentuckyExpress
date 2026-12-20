@@ -421,3 +421,8 @@ option ImmersiveSnow.Snow3DVehicles = {
 	type = boolean, default = true,
 	page = ImmersiveSnow, translation = ImmersiveSnow_Snow3DVehicles,
 }
+
+option KEBattery.CapacityMultiplier = {
+	type = double, min = 0.1, max = 20, default = 2,
+	page = KEBattery, translation = KEBattery_CapacityMultiplier,
+}

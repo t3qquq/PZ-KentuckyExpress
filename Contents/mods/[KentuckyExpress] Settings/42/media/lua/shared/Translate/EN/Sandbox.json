@@ -168,5 +168,8 @@
     "Sandbox_ImmersiveSnow_Snow3DGround": "3D snow on the ground",
     "Sandbox_ImmersiveSnow_Snow3DGround_tooltip": "Only in the 3D view of Viewpoint with the Immersive Snow - Viewpoint add-on: the snow on the ground has a depth (prints, ruts and furrows pressed into it). Off: the ground snow is flat, as Viewpoint lays it.",
     "Sandbox_ImmersiveSnow_Snow3DVehicles": "3D snow on vehicles",
-    "Sandbox_ImmersiveSnow_Snow3DVehicles_tooltip": "Only in the 3D view of Viewpoint with the Immersive Snow - Viewpoint add-on: the snow on vehicles lies on top as a layer with a thickness (roof, bonnet, boot). Off: the snow on vehicles is flat, as in the isometric view."
+    "Sandbox_ImmersiveSnow_Snow3DVehicles_tooltip": "Only in the 3D view of Viewpoint with the Immersive Snow - Viewpoint add-on: the snow on vehicles lies on top as a layer with a thickness (roof, bonnet, boot). Off: the snow on vehicles is flat, as in the isometric view.",
+    "Sandbox_KEBattery": "[KentuckyExpress] Battery",
+    "Sandbox_KEBattery_CapacityMultiplier": "Battery Capacity Multiplier",
+    "Sandbox_KEBattery_CapacityMultiplier_tooltip": "How long battery-powered items (flashlights, radios, walkie-talkies) last. 2 means twice as long. Car batteries are not affected. Takes effect after a restart."
 }
