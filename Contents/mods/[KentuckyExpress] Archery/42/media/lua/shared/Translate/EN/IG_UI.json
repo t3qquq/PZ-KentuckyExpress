@@ -13,11 +13,6 @@
     "IGUI_Fletcher_Radial_LoadBolt": "Load Bolt",
     "IGUI_Fletcher_Radial_RemoveBolt": "Remove Bolt",
     "IGUI_Fletcher_Radial_Carried": "%1 x %2 carried",
-    "IGUI_Fletcher_SetTrap": "Set Tripwire Trap",
-    "IGUI_Fletcher_TrapHow": "Set the loaded crossbow down facing where you face, with a wire run out about 5 tiles ahead. The first zombie to walk into the wire takes the bolt. Uses one twine, wire or fishing line.",
-    "IGUI_Fletcher_TrapNeedsBolt": "Cock it and load a bolt first.",
-    "IGUI_Fletcher_TrapNeedsWire": "Needs twine, wire or fishing line.",
-    "IGUI_Fletcher_TrapNotHere": "Not from a vehicle.",
     "IGUI_Fletcher_SeasonedName": "Seasoned %1",
     "IGUI_CraftingWindow_FletchingBench": "Fletcher's Bench",
     "IGUI_CraftingWindow_FletcherStaveRack": "Stave Rack",
@@ -116,6 +111,5 @@
     "IGUI_Fletcher_Tech_hip_nock": "Nocking from the Hip",
     "IGUI_Fletcher_Tech_hip_nock_Desc": "You nock faster with a quiver worn: the arrow comes up already turned the right way.",
     "IGUI_Fletcher_Tech_saving_arrows": "Saving Arrows",
-    "IGUI_Fletcher_Tech_saving_arrows_Desc": "Fewer of your arrows break: you pull them straight out and shoot where they'll land soft.",
-    "IGUI_Fletcher_MessageArrowNamed": "Message Arrow: %1"
+    "IGUI_Fletcher_Tech_saving_arrows_Desc": "Fewer of your arrows break: you pull them straight out and shoot where they'll land soft."
 }

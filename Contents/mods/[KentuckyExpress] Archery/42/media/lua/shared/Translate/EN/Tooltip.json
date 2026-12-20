@@ -1,7 +1,5 @@
 {
     "Tooltip_Fletcher_HipQuiver": "Worn on the right hip. Holds only arrows and bolts; nocking or cocking from it is faster.",
-    "Tooltip_Fletcher_NoiseArrow": "A rattling can on a blunt arrow. Wherever it lands it makes a racket for a few seconds that draws zombies within about 18 tiles: shoot it away from you to pull a crowd off your path. Barely hurts.",
-    "Tooltip_Fletcher_FlareArrow": "A road flare taped over the point, struck as you loose it. It lights where it lands, or the zombie it hits, bright red for about a minute, and never starts a fire. It hisses while it burns, and zombies nearby come to see. Spent once it lands.",
     "Tooltip_Fletcher_FireArrow": "A fuel-soaked rag behind the point. Carry a lighter or matches and it is lit as you loose it: it sets alight whatever it hits, or starts a fire where it lands, and burns away. Fires spread: mind the grass and your own walls.",
     "Tooltip_Fletcher_DamagedArrow": "Bent shaft, torn fletching: it won't fly true. Re-fletch it with one Fletching to shoot it again.",
     "Tooltip_Fletcher_DamagedBolt": "Its vanes are torn: re-fletch it with one Fletching to shoot it again.",
@@ -20,17 +18,9 @@
     "Tooltip_Fletcher_TapeVanes": "Folded tape fletching: quick and needs no tools, but arrows fletched with it stray more and wear out fast. Not good enough for a matched set.",
     "Tooltip_Fletcher_StrappedLight": "A flashlight taped to an arrow shaft. Attach it to any bow or crossbow: it sits on the bow like a stabilizer and lights where you aim. Turn it on and off with the light key or from the reload menu. Takes batteries; unstrap it to get the flashlight back.",
     "Tooltip_Fletcher_BowLight": "A light made for a compound bow, on a short stabilizer. Brighter and lighter than a flashlight taped on, and barely slows your aim. Fits the Compound Bow. Takes batteries.",
-    "Tooltip_Fletcher_BoardBowStave": "A bow-length strip sawn from a plank. Lumber is already dry: string it as it is.",
-    "Tooltip_Fletcher_PayloadShaft": "A stiff arrow shaft with a socket and oversized vanes, made to carry a payload: the base of the Blasting and Incendiary Arrows.",
+    "Tooltip_Fletcher_PayloadShaft": "A stiff arrow shaft with a socket and oversized vanes, made to carry a payload: the base of the Blasting Arrow.",
     "Tooltip_Fletcher_BlastingCharge": "A sawn length of pipe packed with gunpowder and capped. One goes on a Blasting Arrow.",
     "Tooltip_Fletcher_ImpactFuze": "A nail striker over a shotgun-shell primer: it sets the charge off when the arrow strikes.",
     "Tooltip_Fletcher_BlastingArrow": "A pipe charge on a heavy shaft, with an impact fuze. It explodes where it strikes, killing almost anything within about 3 tiles, you included, and every zombie for a long way hears it. Heavy: it flies slower and not as far. The fuze only arms after about 5 tiles, so closer than that it's a dud. Walls and closed doors stop the blast. Used up when it goes off.",
-    "Tooltip_Fletcher_IncendiaryArrow": "A can of petrol with a rag wick on a heavy shaft. Light it first, like a fire arrow: where it lands it bursts into a ring of fire about 3 tiles across. Fire spreads: keep it away from your own walls. Unlit, it's a dud. Heavy: it flies slower and not as far.",
-    "Tooltip_Fletcher_SmokeArrow": "A smoke mix wrapped behind the point. Light it first, like a fire arrow: where it lands it pours out thick smoke about 3 tiles across for a while, and zombies caught in it lose track of what they were after. It never starts a fire. Unlit, it's a dud.",
-    "Tooltip_Fletcher_ShrapnelArrow": "A Blasting Arrow with nails taped round the charge. It explodes where it strikes like a Blasting Arrow, and throws nails out to about 5 tiles, wounding or killing what stands further off. Very loud. The fuze arms after about 5 tiles. Used up when it goes off.",
-    "Tooltip_Fletcher_ConcussionArrow": "An aerosol can wrapped in aluminium on a heavy shaft, set off by an impact fuze. A small blast, a deafening bang that draws zombies from far away, and zombies within about 4 tiles are knocked off their feet. For breaking up a crowd, not for killing. The fuze arms after about 5 tiles.",
-    "Tooltip_Fletcher_StickyArrow": "A Blasting Arrow on a crafted timer, with glue on its nose. It sticks in whatever it hits and goes off about 5 seconds later, wherever that zombie has walked to; it beeps while it counts down. A miss goes off where it lands. Used up when it goes off.",
-    "Tooltip_Fletcher_ClubBoard": "Stand it within 20 tiles of an Archery Target. Ten arrows at the target make a round out of 100, and the best ten rounds go up on the board by name. Right-click it to read it.",
-    "Tooltip_Fletcher_MessageArrow": "A note rolled round the shaft behind a rubber blunt. Write the note first. Wherever the arrow lands, the note is left there for whoever finds it: a rooftop, a fenced yard, a window you can't reach.",
-    "Tooltip_Fletcher_RopeArrow": "A grapple and a coil of rope. Shoot it through an open or broken upstairs window, or high on the wall right beside one, and it hangs a rope down to the ground that you can climb: no stairs needed. Heavy: it doesn't fly far."
+    "Tooltip_Fletcher_ClubBoard": "Stand it within 20 tiles of an Archery Target. Ten arrows at the target make a round out of 100, and the best ten rounds go up on the board by name. Right-click it to read it."
 }
