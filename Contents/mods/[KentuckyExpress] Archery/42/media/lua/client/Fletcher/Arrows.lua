@@ -194,9 +194,7 @@ end
 function F.onServerCommand(module, command, args)
     if module ~= "Fletcher" or type(args) ~= "table" then return end
     if command == "ignite" then F.lastIgnite = { id = args.id, done = F.igniteLocal(args.id, args.kind, args.x, args.y, args.z) } end
-    if command == "flare" and F.onFlareCommand then F.lastFlareCommand = args; F.onFlareCommand(args) end   -- (FlareLight.lua)
     if command == "blast" and F.blastFX then F.lastBlastCommand = args; F.blastFX(args.kind, args.x, args.y, args.z) end   -- (BlastFX.lua)
-    if command == "sticky" and F.onStickyCommand then F.lastStickyCommand = args; F.onStickyCommand(args) end        -- (BlastFX.lua)
 end
 
 Events.OnServerCommand.Add(function(...) F.onServerCommand(...) end)     -- by name: reloads apply

@@ -7,8 +7,8 @@
                         while a local player holds a bow / crossbow; then also the shot watch
                         (F.onArrowTick), aim steadiness, bowfishing rises and reels, re-nocking
       always, cheap     zombies' back-slung bows and stuck-arrow restore, a few zombies a tick
-      when active       flights in the air, flares burning (client lights), bomb arrow blasts, noisemakers and flares sounding, a shot waiting to resolve, lit fire
-                        arrows (every F.BURN_CHECK_MS), tripwire traps (every F.TRAP.every ticks),
+      when active       flights in the air, bomb arrow blasts, a shot waiting to resolve, lit fire
+                        arrows (every F.BURN_CHECK_MS),
                         kill XP owed for earlier hits (F.killCreditTick, every F.KILL_CHECK_MS)
       multiplayer       other players' bows (F.onBowTick, every 0.5 s), stuck arrows shown on this
                         client's zombies (F.netStuckScan, every 0.5 s); the server's own tick is in
@@ -78,17 +78,13 @@ function F.onFletcherTick()
             run("netStuckScan")
         end
         if Viewpoint ~= nil then run("viewpointPoolTick") end
-        if F.flareLightsActive and F.flareLightsActive() then run("flareLightTick", now) end     -- (FlareLight.lua)
         if F.blastsActive and F.blastsActive() then run("blastTick", now) end                   -- (BlastFX.lua)
     end
 
-    if F.noises and #F.noises > 0 then run("onNoiseTick") end
-    if F.stickies and #F.stickies > 0 then run("stickyTick", now) end                -- (Bombs.lua: sticky arrows' fuzes)
     if F.pendingKnockdowns and #F.pendingKnockdowns > 0 then run("knockdownTick", now) end
     if not isClient() then
         if F.nextBurnCheck == nil or now >= F.nextBurnCheck then run("fireLightTick") end
         run("restoreStuckStep", now)
-        if F.TRAP and F.tickCount % F.TRAP.every == 0 then run("trapTick") end
         -- (also while XpRules.lua has repeat-hit records or areas to forget)
         if now >= (F.nextKillCheck or 0) and ((F.killCredits and #F.killCredits > 0) or (F.xpAreas and #F.xpAreas > 0)
                 or (F.xpHitLast and now - F.xpHitLast <= F.XP_RULES.repeatHit.windowMs + 1000)) then run("killCreditTick", now) end
@@ -106,7 +102,6 @@ function F.onFletcherUIDraw()
         if p and p:isAiming() then run("drawAimMark") end         -- (the mark and reticle show only aiming)
     end
     if F.trails and #F.trails > 0 then run("drawTrails") end
-    if F.flareLights and #F.flareLights > 0 then run("drawFlareGlows") end           -- (FlareLight.lua)
     if F.blasts and #F.blasts > 0 then run("drawBlasts") end                         -- (BlastFX.lua)
     if F.debugPadAim then run("drawPadAimPoint") end                                -- (a check: Projectile.lua)
 end

@@ -277,8 +277,8 @@ function F.setPreferredArrow(character, arrowType, family, kind)
 end
 
 --- What an empty launcher should take next: the preferred type of its family if carried, else
---- the best plain one of its family carried, else any special one carried (fire, flare or fishing first, then
---- a bomb, the lure last), else the preferred type (or whatever it names now) so the reload prompt asks for it.
+--- the best plain one of its family carried, else any special one carried (fire or fishing first, then
+--- a bomb), else the preferred type (or whatever it names now) so the reload prompt asks for it.
 --- (Up to 0.12.0 special arrows were only nocked when chosen: carrying nothing else, R did nothing.)
 function F.arrowFor(character, bow)
     local family = F.familyOf(bow)
@@ -288,11 +288,11 @@ function F.arrowFor(character, bow)
     for _, t in ipairs(ranked) do
         if not F.ARROW_DEFS[t].special and F.arrowCount(character, t) > 0 then return t end
     end
-    -- (then the special ones: a fire, flare or fishing arrow before a bomb, the lure only when it's all there is)
-    for pass = 1, 3 do
+    -- (then the special ones: a fire or fishing arrow before a bomb)
+    for pass = 1, 2 do
         for _, t in ipairs(ranked) do
             local def = F.ARROW_DEFS[t]
-            local group = def.noise and 3 or def.bomb and 2 or 1
+            local group = def.bomb and 2 or 1
             if def.special and group == pass and F.arrowCount(character, t) > 0 then return t end
         end
     end
@@ -392,26 +392,6 @@ function F.missingCocker(character, bow)
     return def.cocker
 end
 
--- Cold-brittle bows (def.coldBrittle: the PVC Bow): below freezing (the air at the holder: indoors
--- counts as warmer) the bow wears twice as fast (half the one-in-N condition loss chance)
-F.BRITTLE = { belowC = 0.0, wear = 0.5, checkMs = 5000 }
-F.coldCache = F.coldCache or {}
-
---- Is this cold-brittle bow cold in this character's hands now? (cached per character for F.BRITTLE.checkMs)
-function F.bowCold(character, def)
-    if not (def and def.coldBrittle and character) then return false end
-    local now = getTimestampMs()
-    local c = F.coldCache[character]
-    if c and now - c.t < F.BRITTLE.checkMs and F.BRITTLE_OVERRIDE == nil then return c.cold end
-    local cold = F.BRITTLE_OVERRIDE
-    if cold == nil then
-        local ok, t = pcall(function() return getClimateManager():getAirTemperatureForCharacter(character, false) end)
-        cold = ok and t ~= nil and t < F.BRITTLE.belowC or false
-    end
-    F.coldCache[character] = { t = now, cold = cold }
-    return cold
-end
-
 --- Set the bow's stats from its def, its holder's Archery level and the arrow it has (or will)
 --- nock. Cached on the item; returns true when something changed.
 function F.applyBowSkill(character, bow, arrowType)
@@ -424,8 +404,7 @@ function F.applyBowSkill(character, bow, arrowType)
     -- range (vanilla picks its target while aiming: nothing later in the shot can stop it)
     local proj = F.projectileMode and F.projectileMode() or false
     local seasoned = F.bowSeasoned and F.bowSeasoned(bow) or false
-    local cold = F.bowCold(character, def)
-    local key = level .. "|" .. tostring(arrowType) .. "|" .. tostring(character:getOnlineID()) .. "|" .. tostring(proj) .. "|" .. tostring(seasoned) .. "|" .. tostring(cold)
+    local key = level .. "|" .. tostring(arrowType) .. "|" .. tostring(character:getOnlineID()) .. "|" .. tostring(proj) .. "|" .. tostring(seasoned)
         .. "|" .. tostring(md.fl_quality) .. "|" .. tostring(md.fl_wood) .. "|" .. tostring(F.techKey and F.techKey(character) or 0)
         .. "|" .. (F.partsKey and F.partsKey(bow) or "")   -- (a light attached or taken off: BowLight.lua)
     if md.fl_skillKey == key then return false end
@@ -438,9 +417,7 @@ function F.applyBowSkill(character, bow, arrowType)
     local wd = F.woodDef and F.woodDef(bow)
     if wd and wd.wear ~= 1 then lower = math.max(1, math.floor(lower * wd.wear + 0.5)) end  -- (its wood)
     if F.refreshMakerTooltip and not isServer() then F.refreshMakerTooltip(bow) end
-    if cold then lower = math.max(1, math.floor(lower * F.BRITTLE.wear + 0.5)) end    -- (brittle in the cold)
     bow:setConditionLowerChance(lower)
-    md.fl_cold = cold or nil
     if seasoned and md.fl_crafted ~= true and F.nameSeasoned then F.nameSeasoned(bow) end   -- (a found bow: well made)
     bow:setHitChance(s.hitChance)
     bow:setCriticalChance(s.critChance)

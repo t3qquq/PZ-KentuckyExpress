@@ -238,7 +238,6 @@ if not ISReloadWeaponAction.fl_wrapped then
         F.afterLoadAmmo(self.gun)
         if b and F.bowFull(self.gun) then
             self.gun:getModData().fl_nockedFletch = fl
-            if F.nockMessage then F.nockMessage(self.gun, b) end         -- (a message arrow's note: MessageRope.lua)
             if isServer() and syncItemModData then pcall(syncItemModData, self.character, self.gun) end
         end
         return r

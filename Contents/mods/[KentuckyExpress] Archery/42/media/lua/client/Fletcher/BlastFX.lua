@@ -4,7 +4,7 @@
     its own, from F.blastFX (single player) or the server's "blast" command:
       fireball   a display-only world item (Fletcher.BlastFX, never saved: in F.TRAIL_TYPES) whose model steps
                  through F.BLAST_FX[kind].frames (bow_models.py blast_frame: a fireball growing, then dark smoke),
-                 swapped like the burning flare (setWorldStaticModel + re-add); shows in ViewPoint's view too
+                 swapped by setWorldStaticModel + re-add; shows in ViewPoint's view too
       flash      a lamppost (IsoLightSource) for F.BLAST_FX[kind].flash ms (one per blast; blasts close together
                  share one, kept on longer: F.BLAST_LIGHT_SHARE): both views (ViewPoint updates lamps
                  ~10 times a second, so in its view also an instant flash through the bridge when it's there:
@@ -13,7 +13,6 @@
                  starts no fire and burns nothing), only in its view
       iso        a flash sprite (media/ui/Fletcher/BlastGlow.png) and a burst of smoke puffs (FlareSmoke.png) as the
                  fireball fades (screen sprites: the iso view only)
-    The game's fire and smoke (incendiary / smoke arrows) show in both views by themselves.
 ]]
 require "Fletcher/Core"
 local F = Fletcher
@@ -27,27 +26,7 @@ F.BLAST_FX = {
               glow = { size = 4.0, ms = 360, rgb = { 1.0, 1.0, 1.0 } },
               puffs = { n = 14, life = 3600, delay = { 250, 700 }, out = 2.2, rise = 1.8, size0 = 1.0, size1 = 2.6, alpha = 0.7,
                         rgb = { 0.58, 0.55, 0.52 } } },
-    fire = { frames = { "Fletcher.FletcherBlast2", "Fletcher.FletcherBlast3" },
-             frameMs = 135, flash = 420, radius = 12, color = { 1.0, 0.55, 0.2 }, vpFlash = 300, shake = true,
-             glow = { size = 3.2, ms = 400, rgb = { 1.0, 0.7, 0.4 } },
-             puffs = { n = 8, life = 2800, delay = { 150, 500 }, out = 1.6, rise = 1.4, size0 = 0.8, size1 = 2.0, alpha = 0.45,
-                       rgb = { 0.4, 0.37, 0.34 } } },
-    smoke = { frames = {}, flash = 200, radius = 6, color = { 1.0, 0.9, 0.75 }, vpFlash = 120, shake = false,
-              glow = { size = 1.4, ms = 200, rgb = { 1.0, 0.95, 0.85 } },
-              puffs = { n = 16, life = 4200, delay = { 0, 400 }, out = 2.6, rise = 0.9, size0 = 1.0, size1 = 3.0, alpha = 0.6,
-                        rgb = { 0.86, 0.86, 0.84 } } },
 }
-
--- the others look like these
-F.BLAST_FX.sticky = F.BLAST_FX.blast
-F.BLAST_FX.shrapnel = setmetatable({ puffs = { n = 20, life = 3600, delay = { 150, 600 }, out = 3.4, rise = 1.4, size0 = 0.8,
-                                               size1 = 2.4, alpha = 0.7, rgb = { 0.55, 0.52, 0.5 } } }, { __index = F.BLAST_FX.blast })
-F.BLAST_FX.concussion = { frames = { "Fletcher.FletcherBlast1", "Fletcher.FletcherBlast2" }, frameMs = 70, flash = 260, radius = 12,
-                          color = { 1.0, 0.95, 0.85 }, vpFlash = 200, shake = true,
-                          glow = { size = 5.0, ms = 260, rgb = { 1.0, 1.0, 1.0 } },
-                          -- a ring of dust thrown out fast and low: the shock wave
-                          puffs = { n = 22, life = 1600, delay = { 0, 60 }, out = 4.0, rise = 0.25, size0 = 0.7, size1 = 1.8,
-                                    alpha = 0.6, rgb = { 0.75, 0.73, 0.7 } } }
 
 F.BLAST_LIGHT_SHARE = 4                             -- tiles: a blast this close to one whose flash still burns (as wide) lengthens
                                                     -- that flash instead of adding its own (each lamppost add / remove
@@ -151,7 +130,6 @@ end
 --- Step every blast: the fireball's frames, the flash (one light, off after b.lightMs), done when its puffs are
 function F.blastTick(now)
     now = now or getTimestampMs()
-    if #F.stickyLooks > 0 then F.stickyLookTick(now) end
     for i = #F.blasts, 1, -1 do
         local b = F.blasts[i]
         local fx, t = b.fx, now - b.at
@@ -173,81 +151,7 @@ function F.blastTick(now)
     end
 end
 
-function F.blastsActive() return #F.blasts > 0 or #(F.stickyLooks or {}) > 0 end
-
--- ---------------------------------------------------------------------------------------------
--- A sticky arrow counting down (Bombs.lua F.stickies goes off on its side): on this client, the arrow glued in the
--- zombie (attached at a free stuck point, like a burning flare) or lying where it landed, beeping, until its fuse
--- runs out or the zombie dies (then it lies where the body fell: the blast is where the body is).
-F.stickyLooks = F.stickyLooks or {}
-
-local function dropSticky(k)
-    if k.att then
-        pcall(function() if k.att.zombie:getAttachedItem(k.att.loc) == k.att.item then k.att.zombie:setAttachedItem(k.att.loc, nil) end end)
-        k.att = nil
-    end
-    if k.wo and k.sq then pcall(function() k.sq:removeWorldObject(k.wo) end) end
-    k.wo = nil
-end
-
-local function laySticky(k)
-    local sq = getCell():getGridSquare(math.floor(k.x), math.floor(k.y), k.z)
-    if not sq then return end
-    local it = instanceItem("Fletcher.StickyArrowLive")
-    sq:AddWorldInventoryItem(it, k.x - sq:getX(), k.y - sq:getY(), 0, false)
-    it:setWorldZRotation(ZombRand(360))
-    k.sq, k.wo = sq, it:getWorldItem()
-end
-
-function F.stickyFX(x, y, z, fuse, target)
-    local k = { x = x, y = y, z = math.floor(z or 0), ends = getTimestampMs() + fuse * 1000, follow = target }
-    if target and instanceof(target, "IsoZombie") and F.stuckCandidates then
-        if not F.stuckRegistered and F.registerStuckPoints then pcall(F.registerStuckPoints) end
-        local p = F.stuckCandidates(target, "chest", "front")[1]
-        if p then
-            local loc, it = F.stuckLocation(p), instanceItem("Fletcher.StickyArrowLive")
-            target:setAttachedItem(loc, it)
-            k.att = { zombie = target, loc = loc, item = it }
-        end
-    end
-    if not k.att then pcall(laySticky, k) end
-    pcall(function()
-        k.emitter = getWorld():getFreeEmitter(x, y, k.z)
-        if k.emitter then k.sound = k.emitter:playSound("TrapTimerLoop") end
-    end)
-    table.insert(F.stickyLooks, k)
-    F.lastStickyLook = k
-    return k
-end
-
-function F.stickyLookTick(now)
-    for i = #F.stickyLooks, 1, -1 do
-        local k = F.stickyLooks[i]
-        local t = k.follow
-        if t and t:getCurrentSquare() then k.x, k.y, k.z = t:getX(), t:getY(), math.floor(t:getZ()) end
-        if k.att and t and t:isDead() then dropSticky(k); pcall(laySticky, k) end     -- (off the body before it's a corpse)
-        if k.emitter then k.emitter:setPos(k.x, k.y, k.z) end
-        if now >= k.ends then
-            dropSticky(k)
-            if k.emitter and k.sound then k.emitter:stopSound(k.sound) end
-            table.remove(F.stickyLooks, i)
-        end
-    end
-end
-Events.OnZombieDead.Add(function(z)
-    for _, k in ipairs(F.stickyLooks or {}) do
-        if k.att and k.att.zombie == z then dropSticky(k); k.follow = nil; k.x, k.y = z:getX(), z:getY(); pcall(laySticky, k) end
-    end
-end)
-
---- The "sticky" command (the server's sticky arrow struck): its look here, on the zombie if this client has it
-function F.onStickyCommand(args)
-    local follow
-    if args.kind == "zombie" then
-        follow = F.zombieById(args.id, args.x, args.y, args.z)          -- (round where it struck: NetFlight.lua)
-    end
-    return F.stickyFX(args.x, args.y, args.z, args.fuse, follow)
-end
+function F.blastsActive() return #F.blasts > 0 end
 
 --- The iso view: the flash (a big glow, fading fast) and the smoke burst. Not in ViewPoint's view.
 function F.drawBlasts()

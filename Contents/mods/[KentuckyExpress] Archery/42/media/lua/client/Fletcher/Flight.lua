@@ -134,7 +134,7 @@ end
 -- walls and cars they scattered; F.sweepFlightPieces still clears any left in old saves.)
 F.trails = F.trails or {}
 F.TRAIL_TYPES = { ["Fletcher.FlightTrail"] = true, ["Fletcher.FlightTrailFire"] = true,
-                  ["Fletcher.FlightStreak"] = true, ["Fletcher.FlightStreakFire"] = true, ["Fletcher.FlightStreakFlare"] = true, ["Fletcher.FlareBurning"] = true, ["Fletcher.BlastFX"] = true,
+                  ["Fletcher.FlightStreak"] = true, ["Fletcher.FlightStreakFire"] = true, ["Fletcher.BlastFX"] = true,
                   ["Fletcher.FlightArrow"] = true }       -- (ViewPoint's flight pool, Viewpoint.lua)
 
 --- Is a trail point inside a building the local player isn't in? The trail is drawn on the screen layer, over

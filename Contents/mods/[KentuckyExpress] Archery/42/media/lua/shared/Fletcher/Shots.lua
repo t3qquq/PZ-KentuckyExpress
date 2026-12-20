@@ -27,7 +27,6 @@ require "Fletcher/KillCredit"
 require "Fletcher/Gear"
 require "Fletcher/Bombs"
 require "Fletcher/Scoring"
-require "Fletcher/MessageRope"
 local F = Fletcher
 
 -- breakage: F.breakChance (Archery level x arrow type), or F.BREAK_CHANCE_OVERRIDE in tests
@@ -74,47 +73,6 @@ local function addTo(container, arrow, fl)
     return item
 end
 
---- A noisemaker landed at (x, y, z): pulses of noise there (zombies go to the noise, not the shooter),
---- with vanilla's noise maker sound. def.noise = { radius, volume, pulses, every (s) }.
-F.NOISE_SOUND = "NoiseMakerActivate"
-F.noises = F.noises or {}
-function F.arrowNoise(arrowType, x, y, z)
-    local def = F.ARROW_DEFS[arrowType or ""]
-    local n = def and def.noise
-    if not (n and x and y) then return false end
-    z = math.floor(z or 0)
-    local now = getTimestampMs()
-    table.insert(F.noises, { x = x, y = y, z = z, n = n, left = n.pulses, next = now })
-    if not isServer() then
-        pcall(function()
-            local e = getWorld():getFreeEmitter(x, y, z)
-            if e then e:playSound(F.NOISE_SOUND) end
-        end)
-    end
-    F.lastNoise = { x = x, y = y, z = z, radius = n.radius }
-    F.onNoiseTick()
-    return true
-end
-
-function F.onNoiseTick()
-    if #F.noises == 0 then return end
-    local now = getTimestampMs()
-    for i = #F.noises, 1, -1 do
-        local s = F.noises[i]
-        if now >= s.next then
-            -- (a flare in a zombie: from where the zombie is now, while it lives)
-            local f = s.follow
-            if f and not (f.isDead and f:isDead()) and f:getCurrentSquare() then
-                s.x, s.y, s.z = f:getX(), f:getY(), math.floor(f:getZ())
-            end
-            addSound(nil, math.floor(s.x), math.floor(s.y), s.z, s.n.radius, s.n.volume)
-            s.left = s.left - 1
-            s.next = now + s.n.every * 1000
-            if s.left <= 0 then table.remove(F.noises, i) end
-        end
-    end
-end
--- (run by shared/Fletcher/Tick.lua's one OnTick)
 
 --- Where a shot's arrow ends up, for its noise: where it rests or what it hit (true projectiles set
 --- shot.noiseAt; the vanilla-hit path: the target, else where a miss lands)
@@ -224,7 +182,6 @@ function F.shotInfo(shot)
     return {
         hit = t ~= nil and not shot.practice, killed = t ~= nil and dead == true, target = kind, animal = animal,
         practice = shot.practice == true, trap = shot.trap == true, fishing = false, score = shot.practice and shot.score or nil,
-        message = shot.message == true, rope = shot.rope == true,
         arrow = shot.arrow or F.DEFAULT_ARROW, fletch = shot.fl, lit = shot.lit == true,
         launcher = bow and bow:getFullType() or nil, launcherKind = bow and F.launcherKind(bow) or nil,
         x = shot.x, y = shot.y, z = shot.z, dist = dist, range = xi.range,
@@ -238,7 +195,6 @@ function F.resolveShot(shot)
     local info = shot.info
     if info then
         info.result = res
-        info.message, info.rope = shot.message == true, shot.rope == true    -- (settled with the arrow: MessageRope.lua)
         F.lastShotInfo = info
         F.emit("OnFletcherShot", shot.shooter, info)
         if info.killed and not shot.noKillXp then
@@ -257,11 +213,6 @@ function F.resolveShotInner(shot)
         return "on its line"                        -- (bowfishing: Bowfishing.lua)
     end
     local def = F.ARROW_DEFS[shot.arrow or ""]
-    if def and def.noise then pcall(function() F.arrowNoise(shot.arrow, noisePoint(shot)) end) end
-    if def and def.flare then                        -- (Flare.lua: burns where it ends up; the arrow is spent)
-        pcall(function() F.arrowFlare(shot, noisePoint(shot)) end)
-        shot.burned = true
-    end
     if def and def.bomb then                         -- (Bombs.lua: goes off where it ends up, spent; a dud drops)
         local ok, went = pcall(F.arrowBomb, shot, noisePoint(shot))
         if ok and went then shot.burned = true end
@@ -307,11 +258,6 @@ function F.resolveShotArrow(shot)
     end
     local arrow = shot.arrow or F.DEFAULT_ARROW     -- (shots always carry their arrow / bolt type)
     local fl = shot.fl                              -- (and their fletching, nil = feathers: Fletching.lua)
-    -- a message arrow's note, a rope arrow's rope, where it ended (MessageRope.lua); a rope that hung spends the arrow
-    if F.arrowPayload then
-        local ok, r = pcall(F.arrowPayload, shot, arrow)
-        if ok and r then return r end
-    end
     if shot.broken then return type(shot.broken) == "string" and ("broke on " .. shot.broken:lower()) or "broke" end
     if shot.burned then return "burned" end            -- a lit fire arrow burns away
     if shot.lost then return "lost on " .. tostring(shot.lost) end
