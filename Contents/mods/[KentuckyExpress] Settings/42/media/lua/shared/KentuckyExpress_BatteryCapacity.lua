@@ -78,7 +78,9 @@ local function applyCapacity()
             originalUseDelta[fullName] = base
         end
         if base and base > 0 then
-            scriptItem:setUseDelta(base / multiplier)
+            -- maxUses = floor(1 / UseDelta): keep it >= 1 so a low multiplier on a mod
+            -- item with a big UseDelta never ends up with zero uses.
+            scriptItem:setUseDelta(math.min(base / multiplier, 1))
             count = count + 1
             print(LOG .. fullName .. " UseDelta " .. tostring(base) .. " -> " .. tostring(scriptItem:getUseDelta()))
         else
