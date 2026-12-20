@@ -143,7 +143,7 @@
     "IGUI_Fletcher_TrapNeedsBolt": "먼저 시위를 걸고 볼트를 장전하세요.",
     "IGUI_Fletcher_TrapNeedsWire": "끈, 철사, 낚싯줄 중 하나가 필요합니다.",
     "IGUI_Fletcher_TrapNotHere": "차량 안에서는 할 수 없습니다.",
-    "IGUI_Fletcher_SeasonedName": "건조한 %1",
+    "IGUI_Fletcher_SeasonedName": "개량된 %1",
     "IGUI_CraftingWindow_FletchingBench": "화살 제작 작업대",
     "IGUI_CraftingWindow_FletcherStaveRack": "활대 건조대",
     "IGUI_Fletcher_Radial_Count": "x%1",
