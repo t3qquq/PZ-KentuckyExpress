@@ -58,7 +58,7 @@ function F.makerTooltip(bow)
     -- its wood (Woods.lua), before the maker: "Red maple. Made by ..."
     local wood = F.woodOf and F.woodOf(bow)
     if wood then
-        local w = getText("IGUI_Fletcher_WoodLine", F.woodName(wood))
+        local w = F.woodLine and F.woodLine(wood) or getText("IGUI_Fletcher_WoodLine", F.woodName(wood))
         return made and (w .. " " .. made) or w
     end
     return made

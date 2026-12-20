@@ -65,6 +65,53 @@ function F.woodName(id)
     return getText("IGUI_Fletcher_Wood_" .. tostring(id))
 end
 
+--- A wood's effect in one line ("Damage +5%, range +1 tiles, durability +30%"), or nil: shown on the tree's menu,
+--- on staves and limbs, and on a bow's tooltip, so a player can tell the woods apart before cutting
+function F.woodSpec(id)
+    local dmg, rng, wear = F.woodSpecParts(id)
+    if not dmg then return nil end
+    return getText("IGUI_Fletcher_WoodSpec", dmg, rng, wear)
+end
+
+--- A wood's three figures as text ("+5%", "+1", "+30%"), or nil
+function F.woodSpecParts(id)
+    local d = W[id or ""]
+    if not d then return nil end
+    local function pct(v)
+        local p = math.floor((v - 1) * 100 + 0.5)
+        return (p > 0 and "+" or "") .. tostring(p) .. "%"
+    end
+    return pct(d.damage), (d.range > 0 and "+" or "") .. tostring(d.range), pct(d.wear)
+end
+
+--- The woods the game's trees give (not the rare ones), best first
+function F.woodList()
+    local ids = {}
+    for id, d in pairs(W) do
+        if not d.rare then ids[#ids + 1] = id end
+    end
+    table.sort(ids, function(a, b) return W[a].order < W[b].order end)
+    return ids
+end
+
+--- A wood's tooltip line: its name and effect ("Dogwood wood. Damage +5%, ...")
+function F.woodLine(id)
+    local spec = F.woodSpec(id)
+    if not spec then return nil end
+    return getText("IGUI_Fletcher_WoodLine", F.woodName(id)) .. " " .. spec
+end
+
+--- A stave's or limbs' tooltip with its wood's effect, after the item's own description (client: the server has no
+--- translations). Called when an inventory window lists it (FletchLookRefresh.lua)
+function F.refreshWoodTooltip(item)
+    local id = F.woodOf(item)
+    if not (id and F.WOOD_NAMED[item:getFullType()]) then return end
+    local line = F.woodLine(id)
+    local base = item:getScriptItem():getTooltip()
+    if base and base ~= "" then line = getText(base) .. " " .. line end
+    if item:getTooltip() ~= line then item:setTooltip(line) end
+end
+
 --- An item's wood id, or nil (mixed hardwood)
 function F.woodOf(item)
     if not (item and item.getModData) then return nil end

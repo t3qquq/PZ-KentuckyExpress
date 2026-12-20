@@ -20,6 +20,8 @@ local function refreshContainer(container, depth, seen)
             if F.fletchOf(item) then F.refreshArrowLook(item) end
         elseif F.BOW_DEFS[item:getFullType()] then
             if F.refreshMakerTooltip then F.refreshMakerTooltip(item) end   -- (its maker's mark: MakerMark.lua)
+        elseif F.WOOD_NAMED and F.WOOD_NAMED[item:getFullType()] then
+            if F.refreshWoodTooltip then F.refreshWoodTooltip(item) end     -- (its wood's effect: Woods.lua)
         elseif instanceof(item, "InventoryContainer") then
             refreshContainer(item:getInventory(), depth + 1, seen)
         end
