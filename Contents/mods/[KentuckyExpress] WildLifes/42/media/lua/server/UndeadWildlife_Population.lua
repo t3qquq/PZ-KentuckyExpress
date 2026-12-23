@@ -245,7 +245,7 @@ local function adminRemove(player, args)
     local cz = math.floor(tonumber(args.z) or (player and player:getZ()) or 0)
     local targets = {}
     local cell = getCell()
-    local objects = cell and cell:getObjectList()
+    local objects = cell and cell:getObjectListForLua()
     if objects then
         for i = 0, objects:size() - 1 do
             local animal = objects:get(i)

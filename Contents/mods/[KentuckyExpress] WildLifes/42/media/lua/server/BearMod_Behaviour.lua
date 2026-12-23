@@ -18274,7 +18274,7 @@ local function adminRemoveBears(player, args)
     local cy = tonumber(args.y) or (player and player:getY()) or 0
     local cz = math.floor(tonumber(args.z) or (player and player:getZ()) or 0)
     local targets = {}
-    local animals = getCell() and getCell():getObjectList()
+    local animals = getCell() and getCell():getObjectListForLua()
     if animals then
         for i = 0, animals:size() - 1 do
             local animal = animals:get(i)
