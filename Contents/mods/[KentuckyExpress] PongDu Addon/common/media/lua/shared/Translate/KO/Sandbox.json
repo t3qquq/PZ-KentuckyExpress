@@ -13,6 +13,6 @@
     "Sandbox_PongDu_Tier_charun_juice_tooltip": "차룬주스 후원이 발동하는 금액입니다. 0으로 두면 이 서버에서는 해당 기능을 사용하지 않으며, 퐁듀 런처의 리워드 목록에도 표시되지 않습니다. 퐁듀 기본 기능과 같은 금액을 지정하면 퐁듀 기본 기능이 우선합니다.",
     "Sandbox_PongDu_Delay_charun_juice": "발동 대기시간: 차룬주스 (초)",
     "Sandbox_PongDu_CharunJuice_Amount": "차룬주스 화장실 욕구 증가량",
-    "Sandbox_PongDu_CharunJuice_Amount_tooltip": "차룬주스 후원 1건당 Lifestyle 모드의 화장실 욕구(0~100)를 올리는 양입니다. 30 이상부터 무들이 표시되고 60/80/90에서 단계가 오르며, 100에 도달하면 매 분 10% 확률로 실수합니다. Lifestyle 모드와 Lifestyle 위생 기능이 켜져 있어야 동작합니다.",
+    "Sandbox_PongDu_CharunJuice_Amount_tooltip": "차룬주스 후원 1건당 Lifestyle 모드의 화장실 욕구(0~100)를 올리는 양입니다. 30 이상부터 무들이 표시되고 60/80/90에서 단계가 오르며, 100에 도달하면 매 분 10%% 확률로 실수합니다. Lifestyle 모드와 Lifestyle 위생 기능이 켜져 있어야 동작합니다.",
     "Sandbox_PongDu_Delay_charun_juice_tooltip": "차룬주스 후원이 대기열에 올라간 뒤 발동되기까지의 카운트다운(0~60초). 0이면 즉시 발동합니다."
 }
