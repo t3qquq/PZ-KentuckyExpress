@@ -1,0 +1,358 @@
+-- [KentuckyExpress] Fuel-burning lanterns warm the people around them.
+--
+-- A lit hurricane lantern (all metals) or propane lantern is a small heat source while it is
+--   * held in either hand,
+--   * hung on a belt / webbing slot (vanilla has no slot for lanterns, added below), or
+--   * standing on the ground (KentuckyExpress_LanternGround.lua, vanilla always puts it out).
+-- The strength is the same in all three cases. Electric lanterns give no heat.
+--
+-- Strength: the lantern closes a sandbox-set share of the gap between the surrounding air
+-- (wind chill included, other heat sources ignored) and 22 C. At -47 C and 30% that is -26 C.
+-- Vanilla never adds heat sources up, the warmest one wins, so lanterns do not stack.
+--
+-- Runs on every side: body temperature is simulated by the server (or SP), while the client
+-- copy only keeps the thermometer in agreement. IsoHeatSource cannot be moved, so the source
+-- is replaced whenever its carrier changes square, and dropped as soon as nobody needs it
+-- (the server never cleans up heat sources by itself).
+
+require "TimedActions/ISBaseTimedAction"
+
+KELantern = KELantern or {}
+
+local LOG = "[KE][Lantern] "
+local PROPANE = "Base.Lantern_Propane"
+local COMFORT = 22          -- C, the temperature vanilla insulation pulls towards
+local HEAT_RADIUS = 2       -- squares: full on the lantern's square, half next to it
+local SCAN_MS = 250
+
+KELantern.MOD_DATA = "KELanternGround"
+
+function KELantern.side()
+    return isServer() and "server" or (isClient() and "client" or "sp")
+end
+
+function KELantern.log(text)
+    print(LOG .. KELantern.side() .. " " .. text)
+end
+
+-- Items -----------------------------------------------------------------------------------
+
+function KELantern.isPropane(item)
+    return item:getFullType() == PROPANE
+end
+
+function KELantern.isLantern(item)
+    return KELantern.isPropane(item) or item:hasTag(ItemTag.LIT_LANTERN) or item:hasTag(ItemTag.UNLIT_LANTERN)
+end
+
+-- Lit while carried. The ground state is kept in the mod data table instead.
+function KELantern.isLit(item)
+    return (KELantern.isPropane(item) or item:hasTag(ItemTag.LIT_LANTERN)) and item:isEmittingLight()
+end
+
+function KELantern.findOnGround(id, x, y, z)
+    local square = getSquare(x, y, z)
+    if not square then return nil, nil end
+    local objects = square:getWorldObjects()
+    for i = 0, objects:size() - 1 do
+        local object = objects:get(i)
+        local item = object:getItem()
+        if item and item:getID() == id and KELantern.isLantern(item) then
+            return item, object
+        end
+    end
+    return nil, nil
+end
+
+function KELantern.groundTable()
+    return ModData.getOrCreate(KELantern.MOD_DATA)
+end
+
+function KELantern.isGroundLit(id)
+    return KELantern.groundTable()[tostring(id)] ~= nil
+end
+
+local function isUsableFire(item)
+    return item:hasTag(ItemTag.START_FIRE) and (not item:IsDrainable() or item:getCurrentUses() > 0)
+end
+
+function KELantern.findFire(character)
+    return character:getInventory():getFirstEvalRecurse(isUsableFire)
+end
+
+-- Heat ------------------------------------------------------------------------------------
+
+local function clamp(value, low, high)
+    return math.max(low, math.min(high, value))
+end
+
+local function warmthShare(propane)
+    local options = SandboxVars.KELantern
+    return (propane and options.PropaneWarmth or options.HurricaneWarmth) / 100
+end
+
+-- Same steps as ClimateManager.getAirTemperatureForSquare, without the heat sources. Reading
+-- the vanilla value instead would feed the lantern's own output back into itself.
+local function surroundingAir(square, indoors)
+    local climate = getClimateManager()
+    local air = climate:getTemperature()
+    if not indoors then
+        return Temperature.WindchillCelsiusKph(air, climate:getWindspeedKph())
+    end
+    if getWorld():isHydroPowerOn() or air >= COMFORT then return COMFORT end
+    local gap = COMFORT - air
+    if square:getZ() >= 1 then gap = gap * 0.85 end
+    return air + gap * (0.4 + 0.2 * clamp(climate:getDayLightStrength(), 0, 1))
+end
+
+-- Returns the IsoHeatSource temperature, or nil when there is nothing to warm up.
+-- IsoCell adds clamp(air - 30) to a source's temperature, so that is taken out here.
+local function sourceTemperature(square, propane)
+    local share = warmthShare(propane)
+    if share <= 0 then return nil end
+    local indoors = square:isInARoom()
+    local air = surroundingAir(square, indoors)
+    if air >= COMFORT then return nil end
+    local target = air + (COMFORT - air) * share
+    local correction = indoors and clamp(air - 30, -7, 7) or clamp(air - 30, -15, 5)
+    return math.floor(target - correction + 0.5), air, target
+end
+
+local sources = {}      -- [key] = { heat, square, temperature }
+
+local function removeSource(key)
+    local source = sources[key]
+    if not source then return end
+    getCell():removeHeatSource(source.heat)
+    sources[key] = nil
+end
+
+local function updateSource(key, square, propane)
+    local temperature, air, target = sourceTemperature(square, propane)
+    if not temperature then return false end
+    local source = sources[key]
+    if source and source.square == square then
+        if source.temperature ~= temperature then
+            source.heat:setTemperature(temperature)
+            source.temperature = temperature
+        end
+        return true
+    end
+    if not source then
+        KELantern.log("heat on key=" .. key .. " propane=" .. tostring(propane)
+            .. " pos=" .. square:getX() .. "," .. square:getY() .. "," .. square:getZ()
+            .. " air=" .. tostring(air) .. " target=" .. tostring(target))
+    end
+    removeSource(key)
+    local heat = IsoHeatSource.new(square:getX(), square:getY(), square:getZ(), HEAT_RADIUS, temperature)
+    getCell():addHeatSource(heat)
+    sources[key] = { heat = heat, square = square, temperature = temperature }
+    return true
+end
+
+-- The strongest lit lantern a character carries: true = propane, false = hurricane, nil = none.
+local function carriedLantern(character)
+    local found = nil
+    local function check(item)
+        if item and KELantern.isLit(item) then
+            local propane = KELantern.isPropane(item)
+            if found == nil or warmthShare(propane) > warmthShare(found) then found = propane end
+        end
+    end
+    check(character:getPrimaryHandItem())
+    check(character:getSecondaryHandItem())
+    local attached = character:getAttachedItems()
+    for i = 0, attached:size() - 1 do
+        check(attached:getItemByIndex(i))
+    end
+    return found
+end
+
+local function forEachPlayer(callback)
+    if isServer() or isClient() then
+        local players = getOnlinePlayers()
+        if not players then return end
+        for i = 0, players:size() - 1 do
+            local player = players:get(i)
+            callback(player, "player" .. tostring(player:getOnlineID()))
+        end
+    else
+        for i = 0, getNumActivePlayers() - 1 do
+            local player = getSpecificPlayer(i)
+            if player then callback(player, "player" .. tostring(i)) end
+        end
+    end
+end
+
+local nextScan = 0
+
+local function updateHeat()
+    local now = getTimestampMs()
+    if now < nextScan then return end
+    nextScan = now + SCAN_MS
+
+    local wanted = {}
+    forEachPlayer(function(player, key)
+        if player:isDead() then return end
+        local square = player:getCurrentSquare()
+        if not square then return end
+        local propane = carriedLantern(player)
+        if propane ~= nil and updateSource(key, square, propane) then wanted[key] = true end
+    end)
+    for id, entry in pairs(KELantern.groundTable()) do
+        local square = getSquare(entry.x, entry.y, entry.z)
+        local key = "ground" .. id
+        if square and updateSource(key, square, entry.propane == true) then wanted[key] = true end
+    end
+
+    local stale = {}
+    for key, _ in pairs(sources) do
+        if not wanted[key] then table.insert(stale, key) end
+    end
+    for _, key in ipairs(stale) do
+        removeSource(key)
+        KELantern.log("heat off key=" .. key)
+    end
+end
+
+Events.OnTick.Add(updateHeat)
+
+-- Belt slots ------------------------------------------------------------------------------
+
+-- "Walkie" is the vanilla attachment type accepted by both belt slots and the webbing slots.
+-- Lantern and walkie-talkie models share the same axes (origin at the base, +Y up), so the
+-- lantern only has to be lowered to hang by its handle and pushed clear of the body.
+local HANG_POINTS = { "walkie_belt_left", "walkie_belt_right", "webbing_left_walkie", "webbing_right_walkie" }
+local HANG_X, HANG_Y = 0.045, -0.15
+local METALS = { "", "_Copper", "_Forged", "_Gold", "_Silver" }
+
+local function allowAttach(fullType)
+    local item = getScriptManager():getItem(fullType)
+    if not item then
+        KELantern.log("ERROR item script missing: " .. fullType)
+        return
+    end
+    item:DoParam("AttachmentType = Walkie")
+end
+
+local function addHangPoints(modelName)
+    local model = getScriptManager():getModelScript(modelName)
+    if not model then
+        KELantern.log("ERROR model script missing: " .. modelName)
+        return
+    end
+    for _, name in ipairs(HANG_POINTS) do
+        if not model:getAttachmentById(name) then
+            local attachment = ModelAttachment.new(name)
+            attachment:getOffset():set(HANG_X, HANG_Y, 0)
+            model:addAttachment(attachment)
+        end
+    end
+end
+
+local function setupBelt()
+    allowAttach(PROPANE)
+    addHangPoints("Base.Lantern_Propane_HandleUp")
+    addHangPoints("Base.Lantern_Propane_HandleUpOn")
+    for _, metal in ipairs(METALS) do
+        allowAttach("Base.Lantern_Hurricane" .. metal)
+        allowAttach("Base.Lantern_Hurricane" .. metal .. "Lit")
+        addHangPoints("Base.Lantern_Hurricane" .. metal .. "_HandleUp")
+        addHangPoints("Base.Lantern_Hurricane" .. metal .. "_HandleUpOn")
+    end
+    KELantern.log("belt attachment ready")
+end
+
+Events.OnGameBoot.Add(setupBelt)
+
+-- Timed actions ---------------------------------------------------------------------------
+-- MP rebuilds these on the server from the constructor's parameter names, so they only carry
+-- plain values, and complete() (server / SP only) does the work.
+
+local function startLowAnim(action)
+    action:setActionAnim("Loot")
+    action.character:SetVariable("LootPosition", "Low")
+    action:setOverrideHandModels(nil, nil)
+end
+
+KELanternPlaceLitAction = ISBaseTimedAction:derive("KELanternPlaceLitAction")
+
+function KELanternPlaceLitAction:isValid()
+    if isServer() then return true end
+    local item = self.character:getInventory():getItemWithID(self.itemId)
+    local square = self.character:getCurrentSquare()
+    return item ~= nil and square ~= nil and not self.character:getVehicle()
+        and square:getTotalWeightOfItemsOnFloor() + item:getUnequippedWeight() <= 50
+end
+
+function KELanternPlaceLitAction:start()
+    startLowAnim(self)
+end
+
+function KELanternPlaceLitAction:perform()
+    -- Attached items are replicated by their owner's client, as in vanilla dropItem.
+    if self.lantern then
+        self.character:removeAttachedItem(self.lantern)
+        self.lantern:setAttachedSlot(-1)
+        self.lantern:setAttachedSlotType(nil)
+        self.lantern:setAttachedToModel(nil)
+    end
+    ISInventoryPage.renderDirty = true
+    ISBaseTimedAction.perform(self)
+end
+
+function KELanternPlaceLitAction:complete()
+    return KELantern.placeLit(self.character, self.itemId)
+end
+
+function KELanternPlaceLitAction:getDuration()
+    if self.character:isTimedActionInstant() then return 1 end
+    return 20
+end
+
+function KELanternPlaceLitAction:new(character, itemId)
+    local o = ISBaseTimedAction.new(self, character)
+    o.itemId = itemId
+    o.lantern = character:getInventory():getItemWithID(itemId)
+    o.stopOnWalk = true
+    o.stopOnRun = true
+    o.maxTime = o:getDuration()
+    return o
+end
+
+KELanternToggleGroundAction = ISBaseTimedAction:derive("KELanternToggleGroundAction")
+
+function KELanternToggleGroundAction:isValid()
+    if isServer() then return true end
+    return KELantern.findOnGround(self.itemId, self.x, self.y, self.z) ~= nil
+end
+
+function KELanternToggleGroundAction:start()
+    startLowAnim(self)
+end
+
+function KELanternToggleGroundAction:perform()
+    ISBaseTimedAction.perform(self)
+end
+
+function KELanternToggleGroundAction:complete()
+    return KELantern.setGroundLit(self.character, self.itemId, self.x, self.y, self.z, self.light)
+end
+
+function KELanternToggleGroundAction:getDuration()
+    if self.character:isTimedActionInstant() then return 1 end
+    return 40
+end
+
+function KELanternToggleGroundAction:new(character, itemId, x, y, z, light)
+    local o = ISBaseTimedAction.new(self, character)
+    o.itemId = itemId
+    o.x = x
+    o.y = y
+    o.z = z
+    o.light = light
+    o.stopOnWalk = true
+    o.stopOnRun = true
+    o.maxTime = o:getDuration()
+    return o
+end

@@ -434,5 +434,10 @@
     "Sandbox_SlingshotUsesAiming_tooltip": "켜면 새총이 궁술 대신 조준을 올리고(총기의 절반), 명중률과 치명타 확률도 조준 레벨을 따릅니다. 장전 속도와 팔 피로는 그대로 궁술을 따릅니다. 기본값은 꺼짐.",
     "Sandbox_KEBattery": "[KentuckyExpress] 배터리 설정",
     "Sandbox_KEBattery_CapacityMultiplier": "배터리 용량 배율",
-    "Sandbox_KEBattery_CapacityMultiplier_tooltip": "손전등·라디오·무전기 등 배터리로 켜는 물건이 오래 가는 정도. 2면 두 배 오래 갑니다. 차 배터리는 그대로입니다. 서버를 다시 켜야 적용됩니다."
+    "Sandbox_KEBattery_CapacityMultiplier_tooltip": "손전등·라디오·무전기 등 배터리로 켜는 물건이 오래 가는 정도. 2면 두 배 오래 갑니다. 차 배터리는 그대로입니다. 서버를 다시 켜야 적용됩니다.",
+    "Sandbox_KELantern": "[KentuckyExpress] 랜턴 설정",
+    "Sandbox_KELantern_HurricaneWarmth": "허리케인 랜턴 온기 (%%)",
+    "Sandbox_KELantern_HurricaneWarmth_tooltip": "불을 켠 허리케인 랜턴이 추위를 얼마나 덜어 주는지 정합니다. 손에 들거나 벨트에 걸거나 바닥에 놓아도 똑같습니다. 높을수록 따뜻하고, 0이면 꺼집니다.",
+    "Sandbox_KELantern_PropaneWarmth": "프로판 랜턴 온기 (%%)",
+    "Sandbox_KELantern_PropaneWarmth_tooltip": "불을 켠 프로판 랜턴이 추위를 얼마나 덜어 주는지 정합니다. 높을수록 따뜻하고, 0이면 꺼집니다."
 }

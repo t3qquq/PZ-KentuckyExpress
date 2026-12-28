@@ -171,5 +171,10 @@
     "Sandbox_ImmersiveSnow_Snow3DVehicles_tooltip": "Only in the 3D view of Viewpoint with the Immersive Snow - Viewpoint add-on: the snow on vehicles lies on top as a layer with a thickness (roof, bonnet, boot). Off: the snow on vehicles is flat, as in the isometric view.",
     "Sandbox_KEBattery": "[KentuckyExpress] Battery",
     "Sandbox_KEBattery_CapacityMultiplier": "Battery Capacity Multiplier",
-    "Sandbox_KEBattery_CapacityMultiplier_tooltip": "How long battery-powered items (flashlights, radios, walkie-talkies) last. 2 means twice as long. Car batteries are not affected. Takes effect after a restart."
+    "Sandbox_KEBattery_CapacityMultiplier_tooltip": "How long battery-powered items (flashlights, radios, walkie-talkies) last. 2 means twice as long. Car batteries are not affected. Takes effect after a restart.",
+    "Sandbox_KELantern": "[KentuckyExpress] Lanterns",
+    "Sandbox_KELantern_HurricaneWarmth": "Hurricane Lantern Warmth (%%)",
+    "Sandbox_KELantern_HurricaneWarmth_tooltip": "How much a lit hurricane lantern takes the edge off the cold, whether held, hung on a belt or set on the ground. Higher is warmer, 0 turns it off.",
+    "Sandbox_KELantern_PropaneWarmth": "Propane Lantern Warmth (%%)",
+    "Sandbox_KELantern_PropaneWarmth_tooltip": "How much a lit propane lantern takes the edge off the cold. Higher is warmer, 0 turns it off."
 }

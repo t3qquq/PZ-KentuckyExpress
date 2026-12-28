@@ -1,0 +1,6 @@
+{
+    "ContextMenu_KELantern_Light": "Light Lantern",
+    "ContextMenu_KELantern_Extinguish": "Put Out Lantern",
+    "ContextMenu_KELantern_NoFuel": "Out of fuel.",
+    "ContextMenu_KELantern_NoFire": "Requires a lighter or matches."
+}

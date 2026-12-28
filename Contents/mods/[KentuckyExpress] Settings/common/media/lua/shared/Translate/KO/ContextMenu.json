@@ -72,5 +72,9 @@
     "ContextMenu_Unrolled": "소매 내려 입기",
     "ContextMenu_Back": "등에 메기",
     "ContextMenu_Head": "머리에 쓰기",
-    "ContextMenu_Belt": "벨트에 걸기"
+    "ContextMenu_Belt": "벨트에 걸기",
+    "ContextMenu_KELantern_Light": "랜턴 불 켜기",
+    "ContextMenu_KELantern_Extinguish": "랜턴 불 끄기",
+    "ContextMenu_KELantern_NoFuel": "연료가 떨어졌습니다.",
+    "ContextMenu_KELantern_NoFire": "라이터나 성냥이 필요합니다."
 }
