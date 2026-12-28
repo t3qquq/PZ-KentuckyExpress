@@ -43,12 +43,13 @@ local function register(item, square)
     publish()
 end
 
--- Puts a carried lantern on the player's square and keeps it burning.
-function KELantern.placeLit(character, itemId)
+-- Puts a carried lantern on a square within reach and keeps it burning.
+function KELantern.placeLit(character, itemId, x, y, z, xoffset, yoffset, zoffset, rotation)
     local inventory = character:getInventory()
     local item = inventory:getItemWithID(itemId)
-    local square = character:getCurrentSquare()
-    if not item or not square or not KELantern.isLantern(item) or item:getCurrentUses() <= 0 then
+    local square = getSquare(x, y, z)
+    if not item or not square or not KELantern.isLantern(item) or item:getCurrentUses() <= 0
+            or character:DistToSquared(x + 0.5, y + 0.5) > REACH * REACH then
         KELantern.log("place rejected id=" .. tostring(itemId))
         return false
     end
@@ -68,7 +69,8 @@ function KELantern.placeLit(character, itemId)
     elseif item:canBeActivated() then
         item:setActivated(false)
     end
-    square:AddWorldInventoryItem(placed, 0.5, 0.5, 0, false)
+    square:AddWorldInventoryItem(placed, xoffset, yoffset, zoffset, false)
+    placed:setWorldZRotation(rotation)
     local object = placed:getWorldItem()
     if not object then
         KELantern.log("ERROR no world object after placing id=" .. tostring(itemId))

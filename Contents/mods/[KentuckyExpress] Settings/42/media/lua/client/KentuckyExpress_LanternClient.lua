@@ -4,6 +4,7 @@ if isServer() then return end
 
 require "KentuckyExpress_LanternHeat"
 require "Hotbar/ISHotbarAttachDefinition"
+require "TimedActions/ISDropWorldItemAction"
 require "ISUI/ISInventoryPaneContextMenu"
 require "ISUI/ISWorldObjectContextMenu"
 
@@ -29,17 +30,56 @@ end
 
 allowOnBelt()
 
--- Dropping a lit lantern keeps it burning ---------------------------------------------------
+-- Putting a lit lantern on the ground keeps it burning ---------------------------------------
+-- Only the light / put out options change the state, however the lantern gets there:
+--   * "drop", dragging it out of the window or onto the floor container all call dropItem,
+--   * "put in container" with the floor selected calls onPutItems,
+--   * "place item" queues an ISDropWorldItemAction for the chosen spot.
+
+local function canPlaceLit(character, item)
+    return KELantern.isLit(item) and item:getContainer() == character:getInventory()
+        and not character:getVehicle() and not getCore():isTutorial()
+end
 
 local vanillaDropItem = ISInventoryPaneContextMenu.dropItem
 ISInventoryPaneContextMenu.dropItem = function(item, player)
     local character = getSpecificPlayer(player)
-    if KELantern.isLit(item) and not character:getVehicle() and not getCore():isTutorial()
-            and (character:isHandItem(item) or character:isAttachedItem(item)) then
-        ISTimedActionQueue.add(KELanternPlaceLitAction:new(character, item:getID()))
+    local square = character:getCurrentSquare()
+    if square and canPlaceLit(character, item) then
+        ISTimedActionQueue.add(KELanternPlaceLitAction:new(character, item:getID(),
+            square:getX(), square:getY(), square:getZ(),
+            0.5, 0.5, square:getApparentZ(0.5, 0.5) - square:getZ(), 0))
         return
     end
     vanillaDropItem(item, player)
+end
+
+local vanillaPutItems = ISInventoryPaneContextMenu.onPutItems
+ISInventoryPaneContextMenu.onPutItems = function(items, player)
+    if getPlayerLoot(player).inventory:getType() ~= "floor" then
+        vanillaPutItems(items, player)
+        return
+    end
+    local character = getSpecificPlayer(player)
+    local others = {}
+    for _, item in ipairs(ISInventoryPane.getActualItems(items)) do
+        if not item:isFavorite() and canPlaceLit(character, item) then
+            ISInventoryPaneContextMenu.dropItem(item, player)
+        else
+            table.insert(others, item)
+        end
+    end
+    vanillaPutItems(others, player)
+end
+
+-- MP reads the parameter names of new() to rebuild an action on the server: keep the vanilla ones.
+local vanillaDropWorldNew = ISDropWorldItemAction.new
+function ISDropWorldItemAction:new(character, item, sq, xoffset, yoffset, zoffset, rotation, isMultiple)
+    if canPlaceLit(character, item) then
+        return KELanternPlaceLitAction:new(character, item:getID(), sq:getX(), sq:getY(), sq:getZ(),
+            xoffset, yoffset, zoffset, rotation)
+    end
+    return vanillaDropWorldNew(self, character, item, sq, xoffset, yoffset, zoffset, rotation, isMultiple)
 end
 
 -- Lighting / putting out a lantern on the ground --------------------------------------------

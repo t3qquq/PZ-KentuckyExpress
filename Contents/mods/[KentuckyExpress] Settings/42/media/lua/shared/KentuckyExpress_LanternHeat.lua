@@ -293,9 +293,11 @@ KELanternPlaceLitAction = ISBaseTimedAction:derive("KELanternPlaceLitAction")
 function KELanternPlaceLitAction:isValid()
     if isServer() then return true end
     local item = self.character:getInventory():getItemWithID(self.itemId)
-    local square = self.character:getCurrentSquare()
-    return item ~= nil and square ~= nil and not self.character:getVehicle()
-        and square:getTotalWeightOfItemsOnFloor() + item:getUnequippedWeight() <= 50
+    local current = self.character:getCurrentSquare()
+    local square = getSquare(self.x, self.y, self.z)
+    if not item or not current or not square or self.character:getVehicle() then return false end
+    if square ~= current and (not square:isAdjacentTo(current) or square:isBlockedTo(current)) then return false end
+    return square:getTotalWeightOfItemsOnFloor() + item:getUnequippedWeight() <= 50
 end
 
 function KELanternPlaceLitAction:start()
@@ -315,7 +317,8 @@ function KELanternPlaceLitAction:perform()
 end
 
 function KELanternPlaceLitAction:complete()
-    return KELantern.placeLit(self.character, self.itemId)
+    return KELantern.placeLit(self.character, self.itemId, self.x, self.y, self.z,
+        self.xoffset, self.yoffset, self.zoffset, self.rotation)
 end
 
 function KELanternPlaceLitAction:getDuration()
@@ -323,9 +326,16 @@ function KELanternPlaceLitAction:getDuration()
     return 20
 end
 
-function KELanternPlaceLitAction:new(character, itemId)
+function KELanternPlaceLitAction:new(character, itemId, x, y, z, xoffset, yoffset, zoffset, rotation)
     local o = ISBaseTimedAction.new(self, character)
     o.itemId = itemId
+    o.x = x
+    o.y = y
+    o.z = z
+    o.xoffset = xoffset
+    o.yoffset = yoffset
+    o.zoffset = zoffset
+    o.rotation = rotation
     o.lantern = character:getInventory():getItemWithID(itemId)
     o.stopOnWalk = true
     o.stopOnRun = true
