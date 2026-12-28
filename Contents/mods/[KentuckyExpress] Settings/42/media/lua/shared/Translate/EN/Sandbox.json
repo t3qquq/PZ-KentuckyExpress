@@ -173,8 +173,8 @@
     "Sandbox_KEBattery_CapacityMultiplier": "Battery Capacity Multiplier",
     "Sandbox_KEBattery_CapacityMultiplier_tooltip": "How long battery-powered items (flashlights, radios, walkie-talkies) last. 2 means twice as long. Car batteries are not affected. Takes effect after a restart.",
     "Sandbox_KELantern": "[KentuckyExpress] Lanterns",
-    "Sandbox_KELantern_HurricaneWarmth": "Hurricane Lantern Warmth (%%)",
-    "Sandbox_KELantern_HurricaneWarmth_tooltip": "How much a lit hurricane lantern takes the edge off the cold, whether held, hung on a belt or set on the ground. Higher is warmer, 0 turns it off.",
-    "Sandbox_KELantern_PropaneWarmth": "Propane Lantern Warmth (%%)",
-    "Sandbox_KELantern_PropaneWarmth_tooltip": "How much a lit propane lantern takes the edge off the cold. Higher is warmer, 0 turns it off."
+    "Sandbox_KELantern_HurricaneBelowZero": "Hurricane Lantern Temperature (C below zero)",
+    "Sandbox_KELantern_HurricaneBelowZero_tooltip": "How warm it gets right next to a lit hurricane lantern, held, hung on a belt or set on the ground. 10 means -10 C, however cold it is outside. A lower number is warmer. It stays below freezing, so warm clothes are still needed.",
+    "Sandbox_KELantern_PropaneBelowZero": "Propane Lantern Temperature (C below zero)",
+    "Sandbox_KELantern_PropaneBelowZero_tooltip": "How warm it gets right next to a lit propane lantern. 5 means -5 C. A lower number is warmer."
 }

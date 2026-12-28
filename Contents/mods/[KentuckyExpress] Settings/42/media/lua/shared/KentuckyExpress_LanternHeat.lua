@@ -6,9 +6,13 @@
 --   * standing on the ground (KentuckyExpress_LanternGround.lua, vanilla always puts it out).
 -- The strength is the same in all three cases. Electric lanterns give no heat.
 --
--- Strength: the lantern closes a sandbox-set share of the gap between the surrounding air
--- (wind chill included, other heat sources ignored) and 22 C. At -47 C and 30% that is -26 C.
--- Vanilla never adds heat sources up, the warmest one wins, so lanterns do not stack.
+-- Strength: a small campfire. The lantern's own square is held at a fixed, sandbox-set
+-- temperature below freezing (hurricane -15 C, propane -10 C by default) however cold it is
+-- outside, and the squares next to it sit halfway to the surrounding air. Staying below 0 C
+-- is deliberate: vanilla only takes health away while the air is below 0 C, so a lantern
+-- slows the cold down but never replaces warm clothing.
+-- Vanilla only uses a heat source that is warmer than the air and never adds them up, so a
+-- lantern cannot cool a warm room and lanterns do not stack.
 --
 -- Runs on every side: body temperature is simulated by the server (or SP), while the client
 -- copy only keeps the thermometer in agreement. IsoHeatSource cannot be moved, so the source
@@ -86,9 +90,10 @@ local function clamp(value, low, high)
     return math.max(low, math.min(high, value))
 end
 
-local function warmthShare(propane)
+-- Temperature on the lantern's own square. The options count degrees below zero.
+local function centerTemperature(propane)
     local options = SandboxVars.KELantern
-    return (propane and options.PropaneWarmth or options.HurricaneWarmth) / 100
+    return -(propane and options.PropaneBelowZero or options.HurricaneBelowZero)
 end
 
 -- Same steps as ClimateManager.getAirTemperatureForSquare, without the heat sources. Reading
@@ -108,12 +113,10 @@ end
 -- Returns the IsoHeatSource temperature, or nil when there is nothing to warm up.
 -- IsoCell adds clamp(air - 30) to a source's temperature, so that is taken out here.
 local function sourceTemperature(square, propane)
-    local share = warmthShare(propane)
-    if share <= 0 then return nil end
+    local target = centerTemperature(propane)
     local indoors = square:isInARoom()
     local air = surroundingAir(square, indoors)
-    if air >= COMFORT then return nil end
-    local target = air + (COMFORT - air) * share
+    if air >= target then return nil end
     local correction = indoors and clamp(air - 30, -7, 7) or clamp(air - 30, -15, 5)
     return math.floor(target - correction + 0.5), air, target
 end
@@ -156,7 +159,7 @@ local function carriedLantern(character)
     local function check(item)
         if item and KELantern.isLit(item) then
             local propane = KELantern.isPropane(item)
-            if found == nil or warmthShare(propane) > warmthShare(found) then found = propane end
+            if found == nil or centerTemperature(propane) > centerTemperature(found) then found = propane end
         end
     end
     check(character:getPrimaryHandItem())

@@ -427,12 +427,12 @@ option KEBattery.CapacityMultiplier = {
 	page = KEBattery, translation = KEBattery_CapacityMultiplier,
 }
 
-option KELantern.HurricaneWarmth = {
-	type = integer, min = 0, max = 100, default = 30,
-	page = KELantern, translation = KELantern_HurricaneWarmth,
+option KELantern.HurricaneBelowZero = {
+	type = integer, min = 1, max = 40, default = 15,
+	page = KELantern, translation = KELantern_HurricaneBelowZero,
 }
 
-option KELantern.PropaneWarmth = {
-	type = integer, min = 0, max = 100, default = 40,
-	page = KELantern, translation = KELantern_PropaneWarmth,
+option KELantern.PropaneBelowZero = {
+	type = integer, min = 1, max = 40, default = 10,
+	page = KELantern, translation = KELantern_PropaneBelowZero,
 }
