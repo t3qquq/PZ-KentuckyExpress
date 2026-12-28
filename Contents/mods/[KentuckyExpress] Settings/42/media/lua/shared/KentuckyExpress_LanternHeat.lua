@@ -2,7 +2,7 @@
 --
 -- A lit hurricane lantern (all metals) or propane lantern is a small heat source while it is
 --   * held in either hand,
---   * hung on a belt / webbing slot (vanilla has no slot for lanterns, added below), or
+--   * hung on a belt slot (vanilla has no slot for lanterns, added below), or
 --   * standing on the ground (KentuckyExpress_LanternGround.lua, vanilla always puts it out).
 -- The strength is the same in all three cases. Electric lanterns give no heat.
 --
@@ -222,11 +222,19 @@ Events.OnTick.Add(updateHeat)
 
 -- Belt slots ------------------------------------------------------------------------------
 
--- "Walkie" is the vanilla attachment type accepted by both belt slots and the webbing slots.
+-- Lanterns have their own attachment type, so only the two belt slots take them (added to the
+-- slot definitions in KentuckyExpress_LanternClient.lua) and not the webbing slots on the chest.
+-- They hang from the body points that vanilla uses for a walkie-talkie on the belt.
+KELantern.ATTACHMENT_TYPE = "KELantern"
+
 -- Lantern and walkie-talkie models share the same axes (origin at the base, +Y up), so the
 -- lantern only has to be lowered to hang by its handle and pushed clear of the body.
-local HANG_POINTS = { "walkie_belt_left", "walkie_belt_right", "webbing_left_walkie", "webbing_right_walkie" }
-local HANG_X, HANG_Y = 0.045, -0.15
+-- It is also turned 90 degrees so the top of the handle lies flat against the clothes, tilted
+-- 25 degrees outward and moved forward past the hand. Forward is -Z on the left, +Z on the right.
+local HANG_POINTS = {
+    { name = "walkie_belt_left", offset = { 0.1063, -0.1275, -0.06 }, rotate = { -90, 65, 90 } },
+    { name = "walkie_belt_right", offset = { 0.1013, -0.1275, 0.06 }, rotate = { -90, 65, 90 } },
+}
 local METALS = { "", "_Copper", "_Forged", "_Gold", "_Silver" }
 
 local function allowAttach(fullType)
@@ -235,7 +243,7 @@ local function allowAttach(fullType)
         KELantern.log("ERROR item script missing: " .. fullType)
         return
     end
-    item:DoParam("AttachmentType = Walkie")
+    item:DoParam("AttachmentType = " .. KELantern.ATTACHMENT_TYPE)
 end
 
 local function addHangPoints(modelName)
@@ -244,10 +252,11 @@ local function addHangPoints(modelName)
         KELantern.log("ERROR model script missing: " .. modelName)
         return
     end
-    for _, name in ipairs(HANG_POINTS) do
-        if not model:getAttachmentById(name) then
-            local attachment = ModelAttachment.new(name)
-            attachment:getOffset():set(HANG_X, HANG_Y, 0)
+    for _, point in ipairs(HANG_POINTS) do
+        if not model:getAttachmentById(point.name) then
+            local attachment = ModelAttachment.new(point.name)
+            attachment:getOffset():set(point.offset[1], point.offset[2], point.offset[3])
+            attachment:getRotate():set(point.rotate[1], point.rotate[2], point.rotate[3])
             model:addAttachment(attachment)
         end
     end

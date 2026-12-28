@@ -3,12 +3,31 @@
 if isServer() then return end
 
 require "KentuckyExpress_LanternHeat"
+require "Hotbar/ISHotbarAttachDefinition"
 require "ISUI/ISInventoryPaneContextMenu"
 require "ISUI/ISWorldObjectContextMenu"
 
 local LIGHT_RADIUS = 8
 local LIGHT_R, LIGHT_G, LIGHT_B = 0.9, 0.7, 0.4
 local LIGHT_MS = 500
+
+-- Belt slots --------------------------------------------------------------------------------
+
+local BELT_LOCATIONS = { SmallBeltLeft = "Walkie Belt Left", SmallBeltRight = "Walkie Belt Right" }
+
+local function allowOnBelt()
+    local count = 0
+    for _, slot in ipairs(ISHotbarAttachDefinition) do
+        local location = BELT_LOCATIONS[slot.type]
+        if location then
+            slot.attachments[KELantern.ATTACHMENT_TYPE] = location
+            count = count + 1
+        end
+    end
+    KELantern.log("belt slots accepting lanterns: " .. count)
+end
+
+allowOnBelt()
 
 -- Dropping a lit lantern keeps it burning ---------------------------------------------------
 
