@@ -229,11 +229,12 @@ KELantern.ATTACHMENT_TYPE = "KELantern"
 
 -- Lantern and walkie-talkie models share the same axes (origin at the base, +Y up), so the
 -- lantern only has to be lowered to hang by its handle and pushed clear of the body.
--- It is also turned 90 degrees so the top of the handle lies flat against the clothes, tilted
--- 25 degrees outward and moved forward past the hand. Forward is -Z on the left, +Z on the right.
+-- The lantern hangs on the back of the hip (placed by hand in the attachment viewer). Both sides
+-- mirror each other on the body. The numbers differ because the vanilla body points themselves
+-- are not symmetrical: change both together.
 local HANG_POINTS = {
-    { name = "walkie_belt_left", offset = { 0.1063, -0.1275, -0.06 }, rotate = { -90, 65, 90 } },
-    { name = "walkie_belt_right", offset = { 0.1013, -0.1275, 0.06 }, rotate = { -90, 65, 90 } },
+    { name = "walkie_belt_left", offset = { -0.0429, -0.1003, 0.1262 }, rotate = { -16.82, 17.80, -1.85 } },
+    { name = "walkie_belt_right", offset = { 0.0016, -0.1187, -0.1183 }, rotate = { -169.55, 39.56, 177.73 } },
 }
 local METALS = { "", "_Copper", "_Forged", "_Gold", "_Silver" }
 
