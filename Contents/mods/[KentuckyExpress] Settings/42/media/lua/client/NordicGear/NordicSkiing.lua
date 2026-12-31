@@ -40,12 +40,27 @@ local function finish(player, state)
     clearPose(player)
 end
 
+local nextRefusalLog = 0
+
+-- every refusal says why: these used to return silently
+local function refused(what, reason)
+    local now = getTimestampMs()
+    if now < nextRefusalLog then return false end
+    nextRefusalLog = now + 1000
+    print("[NordicGear] " .. what .. " refused: " .. reason)
+    return false
+end
+
 local function requestMount(player, itemId)
     local now = getTimestampMs()
     if now < (mountRequests[player] or 0) then return end
-    if not shared.canRide(player) or not shared.hasFreeHands(player) then return end
+    if not shared.canRide(player) then return refused("mount request", "cannot ride (dead, in vehicle, on floor or climbing)") end
+    if not shared.hasFreeHands(player) then
+        player:Say(getText("IGUI_Nordic_FreeHands"))
+        return refused("mount request", "hands not free")
+    end
     local item = player:getInventory():getItemWithID(itemId)
-    if not Nordic.isKit(item) then return end
+    if not Nordic.isKit(item) then return refused("mount request", "ski kit id=" .. tostring(itemId) .. " not in main inventory") end
     mountRequests[player] = now + 1000
     print("[NordicGear] mount request id=" .. tostring(itemId))
     sendClientCommand(player, shared.channel, "Mount", { itemId = itemId })
@@ -80,15 +95,16 @@ function Nordic.dismount(player)
 end
 
 function Nordic.mount(player, item)
-    if isServer() or not Nordic.isKit(item) or not shared.canRide(player) then return false end
-    if player:isBlockMovement() then return false end
-    if not ownsItem(player, item) then return false end
+    if isServer() or not Nordic.isKit(item) then return false end
+    if not shared.canRide(player) then return refused("mount", "cannot ride (dead, in vehicle, on floor or climbing)") end
+    if player:isBlockMovement() then return refused("mount", "movement blocked") end
+    if not ownsItem(player, item) then return refused("mount", "ski kit not in inventory") end
     if not shared.hasFreeHands(player) then
         player:Say(getText("IGUI_Nordic_FreeHands"))
-        return false
+        return refused("mount", "hands not free")
     end
     if isClient() then
-        if dismountRequests[player] then return false end
+        if dismountRequests[player] then return refused("mount", "still waiting for the server to take the skis off") end
         local inventory = player:getInventory()
         if item:getContainer() == inventory then
             requestMount(player, item:getID())
@@ -239,8 +255,13 @@ local function update(player)
         end
         return
     end
-    if not shared.canRide(player) or not shared.hasFreeHands(player) or
-            (isClient() and player:getInventory():getItemWithID(item:getID()) ~= item) then
+    -- worn through vanilla's Wear option too, so say why the skis come straight off again
+    local reason = not shared.canRide(player) and "cannot ride (dead, in vehicle, on floor or climbing)"
+        or not shared.hasFreeHands(player) and "hands not free"
+        or isClient() and player:getInventory():getItemWithID(item:getID()) ~= item and "worn kit is not the one in main inventory"
+    if reason then
+        print("[NordicGear] taking skis off: " .. reason)
+        if reason == "hands not free" then player:Say(getText("IGUI_Nordic_FreeHands")) end
         Nordic.dismount(player)
         return
     end
