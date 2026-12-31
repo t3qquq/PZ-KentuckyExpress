@@ -85,6 +85,8 @@ F.DIAG_KNOWN = {
         end },
     TacHoldFork = { "Tactical Hold Complete puts a rifle hold on the right arm of anyone holding a two-handed ranged weapon, bows and crossbows too; Fletcher has it skip launchers (Compat.lua).",
         function() return TacHold ~= nil and TacHold.fl_wrapped == true end },
+    ["TacHold Complete"] = { "Tactical Hold Complete puts a rifle hold on the arms of anyone holding a two-handed ranged weapon, bows and crossbows too; KE Archery has it skip launchers (Compat.lua) and clears its poses off other players' (TacHoldMask.lua).",
+        function() return TacHold ~= nil and TacHold.fl_wrapped == true and Fletcher.tacHoldSweep ~= nil end },
     RET_LethalStealth = { "Lethal Stealth's sneaking aim and shot played long-gun clips on bows; Fletcher ships sneaking copies of its aim and shot nodes that win (not in its prone mode).",
         function() return true end },
 }

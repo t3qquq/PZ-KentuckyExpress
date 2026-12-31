@@ -27,7 +27,7 @@ local LOG = "[KE][Lantern] "
 local PROPANE = "Base.Lantern_Propane"
 local COMFORT = 22          -- C, the temperature vanilla insulation pulls towards
 local HEAT_RADIUS = 2       -- squares: full on the lantern's square, half next to it
-local SCAN_MS = 250
+local GROUND_SCAN_MS = 250    -- ground lanterns do not move, carried ones are followed every tick
 
 KELantern.MOD_DATA = "KELanternGround"
 
@@ -121,16 +121,17 @@ local function sourceTemperature(square, propane)
     return math.floor(target - correction + 0.5), air, target
 end
 
-local sources = {}      -- [key] = { heat, square, temperature }
+local carriedSources = {}   -- [key] = { heat, square, temperature }
+local groundSources = {}
 
-local function removeSource(key)
+local function removeSource(sources, key)
     local source = sources[key]
     if not source then return end
     getCell():removeHeatSource(source.heat)
     sources[key] = nil
 end
 
-local function updateSource(key, square, propane)
+local function updateSource(sources, key, square, propane)
     local temperature, air, target = sourceTemperature(square, propane)
     if not temperature then return false end
     local source = sources[key]
@@ -146,7 +147,7 @@ local function updateSource(key, square, propane)
             .. " pos=" .. square:getX() .. "," .. square:getY() .. "," .. square:getZ()
             .. " air=" .. tostring(air) .. " target=" .. tostring(target))
     end
-    removeSource(key)
+    removeSource(sources, key)
     local heat = IsoHeatSource.new(square:getX(), square:getY(), square:getZ(), HEAT_RADIUS, temperature)
     getCell():addHeatSource(heat)
     sources[key] = { heat = heat, square = square, temperature = temperature }
@@ -187,35 +188,49 @@ local function forEachPlayer(callback)
     end
 end
 
-local nextScan = 0
+local function dropStale(sources, wanted)
+    local stale = {}
+    for key, _ in pairs(sources) do
+        if not wanted[key] then table.insert(stale, key) end
+    end
+    for _, key in ipairs(stale) do
+        removeSource(sources, key)
+        KELantern.log("heat off key=" .. key)
+    end
+end
 
-local function updateHeat()
-    local now = getTimestampMs()
-    if now < nextScan then return end
-    nextScan = now + SCAN_MS
-
+-- Every tick: a source left on the previous square only gives half of its warmth, which in this
+-- climate means tens of degrees less for somebody who is walking.
+local function updateCarried()
     local wanted = {}
     forEachPlayer(function(player, key)
         if player:isDead() then return end
         local square = player:getCurrentSquare()
         if not square then return end
         local propane = carriedLantern(player)
-        if propane ~= nil and updateSource(key, square, propane) then wanted[key] = true end
+        if propane ~= nil and updateSource(carriedSources, key, square, propane) then wanted[key] = true end
     end)
+    dropStale(carriedSources, wanted)
+end
+
+local function updateGround()
+    local wanted = {}
     for id, entry in pairs(KELantern.groundTable()) do
         local square = getSquare(entry.x, entry.y, entry.z)
         local key = "ground" .. id
-        if square and updateSource(key, square, entry.propane == true) then wanted[key] = true end
+        if square and updateSource(groundSources, key, square, entry.propane == true) then wanted[key] = true end
     end
+    dropStale(groundSources, wanted)
+end
 
-    local stale = {}
-    for key, _ in pairs(sources) do
-        if not wanted[key] then table.insert(stale, key) end
-    end
-    for _, key in ipairs(stale) do
-        removeSource(key)
-        KELantern.log("heat off key=" .. key)
-    end
+local nextGroundScan = 0
+
+local function updateHeat()
+    updateCarried()
+    local now = getTimestampMs()
+    if now < nextGroundScan then return end
+    nextGroundScan = now + GROUND_SCAN_MS
+    updateGround()
 end
 
 Events.OnTick.Add(updateHeat)

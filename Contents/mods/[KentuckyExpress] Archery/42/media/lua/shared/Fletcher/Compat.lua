@@ -33,7 +33,8 @@
     tools/anim_check.py). Its update is local, but it asks the global TacHold.getRequiredAiming() for the Aiming
     level the pose needs: wrapped to answer more than anyone has while a local player holds a Fletcher launcher, so
     TacHold clears its own mask for bows and crossbows and guns keep it. (It can't tell which local player asked: in
-    split screen, only when no local player holds a two-handed gun.)
+    split screen, only when no local player holds a two-handed gun.) KE: poses it puts on other players, and leftover
+    ones, are taken off in client/Fletcher/TacHoldMask.lua (replaces the separate DTG Bow Fix mod).
 ]]
 require "Fletcher/Core"
 local F = Fletcher
